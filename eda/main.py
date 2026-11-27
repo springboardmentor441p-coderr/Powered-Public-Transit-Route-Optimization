@@ -72,7 +72,7 @@ PALETTE = {"Weekday": "#2563eb", "Saturday": "#f59e0b", "Sunday": "#10b981",
 
 
 def _save(fig, name: str) -> str:
-    """Save a matplotlib figure to reports/figures and return its relative path."""
+    """Save a matplotlib figure to eda/figures and return its path relative to the project root."""
     path = FIGURES_DIR / name
     fig.tight_layout()
     fig.savefig(path, dpi=130)
