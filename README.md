@@ -10,11 +10,11 @@
 
 **RouteRanker** is an end-to-end transit analytics, route-ranking and schedule-optimisation platform built on real-world **MTA (New York City) hourly bus ridership** and **GTFS-derived schedule, route, stop and speed data** from the NY Open Data portal.
 
-It reconciles **4,354,344 raw hourly ridership records** with scheduled service, operating speeds, reliability and fare-evasion rates into an hourly **route x clock-hour** analytical table. On top of that it runs **K-Means + DBSCAN route clustering**, a **Random Forest / XGBoost performance classifier** (Underutilized / Balanced / Overcrowded), a **Random Forest / XGBoost hourly demand forecaster**, a **RouteRank scoring engine** that picks the best route for any date and time in **IST** and explains why, a **frequency optimiser**, a **what-if scenario simulator**, and an **11-page Streamlit dashboard + FastAPI REST backend**.
+It reconciles **4,354,344 raw hourly ridership records** with scheduled service, operating speeds, reliability and fare-evasion rates into an hourly **route x clock-hour** analytical table. On top of that it runs **K-Means + DBSCAN route clustering**, a **Random Forest / XGBoost performance classifier** (Underutilized / Balanced / Overcrowded), a **Random Forest / XGBoost hourly demand forecaster**, a **RouteRank scoring engine** that picks the best route for any date and time in **IST** and explains why, a **frequency optimiser**, a **what-if scenario simulator**, and a **12-page Streamlit dashboard (black theme) + FastAPI REST backend**.
 
 ### Key Performance Highlights
 * **Analytical dataset (hourly granularity):** **3,370,080** route-hour observations across **413 calendar days** and **340 active routes** (`2025-10-01` to `2026-11-17`), **425.7 million** boardings.
-* **Demand forecasting (Random Forest, selected):** **13.35% WAPE**, **R² 0.964**, MAE **18.4** boardings per route-hour on a strict 28-day chronological hold-out. The seasonal-profile baseline scores **20.15% WAPE**, R² 0.921.
+* **Demand forecasting (XGBoost, selected):** **13.34% WAPE**, **R² 0.964**, MAE **18.3** boardings per route-hour on a strict 28-day chronological hold-out, in a **6 MB** model (the equally accurate Random Forest needs ~884 MB). The seasonal-profile baseline scores **20.15% WAPE**, R² 0.921.
 * **Performance classification (XGBoost, selected):** **88.7% accuracy**, **0.871 macro-F1**, **91.4% balanced accuracy** across Underutilized / Balanced / Overcrowded.
 * **Structural network segmentation:** K-Means (**k = 7**, silhouette 0.216) groups the 340 routes into 7 operational segments. DBSCAN flags **13 atypical routes** as density outliers.
 * **Optimisation impact (hold-out period):** overcrowded route-hours **13.0% → 0.0%**, underutilised route-hours **21.8% → 10.8%**, balanced route-hours **65.3% → 89.2%**. The trade-off is **+12.4% vehicle-hours**.
@@ -31,7 +31,7 @@ It reconciles **4,354,344 raw hourly ridership records** with scheduled service,
 |---|---|---|
 | `backend/` | `backend/main.py` | configuration, data collection, cleaning, feature engineering, preprocessing, clustering, classification & forecasting models, optimisation, inference service (`RouteRankerService`), GTFS analyser, diagrams, training pipeline, **FastAPI REST API**, CLI |
 | `eda/` | `eda/main.py` | all exploratory data analysis → `eda/figures/*.png`, `eda/eda_summary.json` |
-| `frontend/` | `frontend/main.py` | UI helpers + all **11 Streamlit pages** + navigation |
+| `frontend/` | `frontend/main.py` | UI helpers (black theme) + all **12 Streamlit pages** + navigation |
 
 A batch ML pipeline (offline training) feeds the shared service layer, which serves the Streamlit frontend and the REST API. Storage is file-based (Parquet, joblib, JSON), so the whole system runs on a laptop.
 
@@ -55,12 +55,12 @@ flowchart TD
         I["Chronological split + Profile Encoder<br/>(train to 2026-10-20 · validate last 28 days)"]
         J["K-Means (k=7) + DBSCAN<br/>(route segments + 13 outliers)"]
         K["RF / XGBoost Classifier<br/>(macro-F1 0.871)"]
-        L["RF / XGBoost Forecaster<br/>(WAPE 13.35%, R² 0.964)"]
+        L["RF / XGBoost Forecaster<br/>(WAPE 13.34%, R² 0.964)"]
     end
 
     subgraph App ["4. Service & Application Layer"]
         M["backend/main.py: RouteRankerService<br/>(predict · rank · explain · validate · optimise · simulate)"]
-        N["frontend/main.py: Streamlit Dashboard<br/>(11 pages, IST clock)"]
+        N["frontend/main.py: Streamlit Dashboard<br/>(12 pages, IST clock, black theme)"]
         O["backend/main.py: FastAPI REST API<br/>(/api/best-route, /api/predict ...)"]
     end
 
@@ -179,10 +179,12 @@ The target is log1p(boardings) per route-hour. The chronological split trains on
 | Model | MAE | RMSE | R² | WAPE |
 |---|:---:|:---:|:---:|:---:|
 | Seasonal-profile baseline | 27.72 | 57.93 | 0.921 | 20.15% |
-| **Random Forest (selected)** | **18.36** | **39.22** | **0.964** | **13.35%** |
-| XGBoost | 18.51 | 40.06 | 0.962 | 13.46% |
+| Random Forest (150 trees, depth 22; ~884 MB) | 18.36 | 39.22 | 0.964 | 13.35% |
+| **XGBoost (selected; ~6 MB)** | **18.34** | **39.32** | **0.964** | **13.34%** |
 
-Top forecaster features: route x day-type x hour profile, route x weekday x hour profile, scheduled trips, route x hour profile.
+**Selection rule (deployment-aware):** lowest MAE, but the Random Forest is only chosen if it beats XGBoost by at least 2%, because it is ~140x larger in memory and would not fit comfortably next to the dashboard and API on an 8 GB machine.
+
+Top forecaster features: route x day-type x hour profile, route x weekday x hour profile, scheduled trips, weekend flag, route x hour profile.
 
 | | |
 |---|---|
@@ -210,7 +212,7 @@ The app then writes a plain-language **"why it's the best"** explanation (winner
 
 ## 4. User Interface & Operational Modules
 
-The Streamlit dashboard has **11 pages** in 4 groups. A live **IST clock** (with the matching New York time) sits in the sidebar, and every forecast is stamped with its IST generation time.
+The Streamlit dashboard has **12 pages** in 4 groups. It uses a **black background** with **highlighted (amber) section headings**, accent-bordered metric tiles, a shared black chart template and dark basemaps. A live **IST clock** (with the matching New York time) sits in the sidebar, and every forecast is stamped with its IST generation time.
 
 ### 4.1 Network Overview
 KPIs, route map coloured by K-Means segment, predicted status, borough or route type, a segment table, borough share, today's forecast curve and the predicted class mix by hour.
@@ -222,32 +224,45 @@ Pick any date and time in IST: today gives a real-time forecast, past dates are 
 
 ![](reports/figures/screens/best_route.png)
 
-### 4.3 Productivity Ranking
+### 4.3 Ridership Insights
+Everything about **how many people ride, when, where and on which routes**, filterable by period, borough and route type:
+* KPI tiles: total boardings, average per day / weekday / weekend day, weekday peak hour, **year-over-year** change.
+* Auto-generated **key insights**: busiest and quietest days, strongest weekday, busiest route, transfer share, fastest-growing and fastest-declining routes, largest holiday dip (data-gap days are detected and excluded).
+* **Trends:** daily boardings with 7-day average and holiday markers, monthly average with month-on-month %, year-over-year comparison (same weekday 52 weeks earlier), day-of-week box plot.
+* **Time patterns:** hourly profile by day type, hour x weekday heatmap, calendar heatmap, transfer share by hour.
+* **Boroughs & route types:** monthly stacked area by borough, route-type share, borough totals.
+* **Routes:** top routes, biggest movers (last 28 vs previous 28 days), borough → route treemap, sortable table.
+* **Holidays:** impact of each public holiday vs a typical same weekday.
+* **Route drill-down:** daily trend, hourly profile and weekday pattern of any single route.
+
+![](reports/figures/screens/ridership_insights.png)
+
+### 4.4 Productivity Ranking
 A league table by forecast date or historical average, top/bottom N routes, an efficiency vs comfort bubble chart and CSV export.
 
 ![](reports/figures/screens/productivity_ranking.png)
 
-### 4.4 Route Comparison
+### 4.5 Route Comparison
 Compare 2 to 6 routes side by side: indicator table, radar, map, hourly forecasts, occupancy, speed, trips, daily history, weekday profile and class mix.
 
 ![](reports/figures/screens/route_comparison.png)
 
-### 4.5 Historical Replay
+### 4.6 Historical Replay
 An animated map (▶) of any past day, hour by hour, with actual boardings and status, plus network actual vs forecast and an hour inspector.
 
 ![](reports/figures/screens/historical_replay.png)
 
-### 4.6 Scenario Simulator
+### 4.7 Scenario Simulator
 What-if sliders for demand, frequency, speed and vehicle size, with current vs simulated occupancy, class mix, waits and vehicle-hours.
 
 ![](reports/figures/screens/scenario_simulator.png)
 
-### 4.7 Optimisation Actions
+### 4.8 Optimisation Actions
 Network impact, action mix, trips per hour (current vs optimised), a prioritised action table with rationale, route drill-down and overlapping pairs.
 
 ![](reports/figures/screens/recommendations.png)
 
-### 4.8 Model Performance · EDA Insights · Data & Coverage · Pipeline & Architecture
+### 4.9 Model Performance · EDA Insights · Data & Coverage · Pipeline & Architecture
 Clustering, classifier and forecaster diagnostics; interactive EDA; data sources, freshness check against the live API and a completeness heatmap; a **GTFS upload analyser** for any city feed (e.g. Indian Lepton feeds); and the architecture/pipeline diagrams.
 
 | | |
@@ -279,7 +294,7 @@ Start it with `python backend/main.py serve`; interactive docs are at `http://lo
 * **Machine learning:** scikit-learn (K-Means, DBSCAN, Random Forest, PCA, scalers), XGBoost
 * **Visualisation & UI:** Streamlit, Plotly (MapLibre / OpenStreetMap maps), Matplotlib, Seaborn
 * **Backend API:** FastAPI, Uvicorn, Pydantic
-* **Quality & docs:** pytest (18 unit tests + headless smoke test of all 11 pages), python-docx, Playwright (screenshots)
+* **Quality & docs:** pytest (18 unit tests + headless smoke test of all 12 pages), python-docx, Playwright (screenshots)
 
 ```text
 Route Ranker/
@@ -296,7 +311,7 @@ Route Ranker/
 │   ├── eda_summary.json        # statistics, peak windows, outliers, correlations ...
 │   └── README.md
 ├── frontend/
-│   ├── main.py                 # ALL frontend code: UI helpers + 11 Streamlit pages + navigation
+│   ├── main.py                 # ALL frontend code: UI helpers + black theme + 12 Streamlit pages + navigation
 │   └── README.md
 ├── tests/                      # unit tests (backend) + headless smoke test of every page
 ├── reports/figures/            # model + architecture figures, app screenshots

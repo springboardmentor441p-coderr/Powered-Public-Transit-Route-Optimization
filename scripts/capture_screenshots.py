@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "reports" / "figures" / "screens"
 OUT.mkdir(parents=True, exist_ok=True)
 PORT = 8599
-PAGES = ["", "best_route", "productivity_ranking", "route_comparison", "historical_replay", "eda_insights",
+PAGES = ["", "best_route", "ridership_insights", "productivity_ranking", "route_comparison", "historical_replay", "eda_insights",
          "scenario_simulator", "recommendations", "model_performance", "data_coverage", "pipeline_architecture"]
 BROWSERS = [r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
             r"C:\Program Files\Google\Chrome\Application\chrome.exe",

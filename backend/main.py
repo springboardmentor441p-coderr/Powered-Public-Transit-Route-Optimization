@@ -168,6 +168,7 @@ AM_PEAK = range(6, 10)
 PM_PEAK = range(16, 20)
 
 VALIDATION_DAYS = 28      # last N days held out for time-based validation
+FORECAST_RF_MARGIN = 0.02 # Random Forest forecaster must beat XGBoost MAE by >= 2% (it is ~40x larger)
 RANDOM_STATE = 42
 
 
@@ -1195,8 +1196,17 @@ def regression_metrics(y_true, y_pred) -> dict:
             "wape": float(np.abs(y_true - y_pred).sum() / max(y_true.sum(), 1))}
 
 
+def model_size_mb(model) -> float:
+    """Approximate in-memory size of a fitted tree ensemble (without serialising it)."""
+    if hasattr(model, "estimators_"):  # scikit-learn forest: ~72 bytes per node incl. value array
+        return round(sum(int(e.tree_.node_count) for e in model.estimators_) * 72 / 1e6, 1)
+    if hasattr(model, "get_booster"):
+        return round(len(model.get_booster().save_raw()) / 1e6, 1)
+    return 0.0
+
+
 def train_forecasters(Xtr: pd.DataFrame, ytr_log: pd.Series, Xva: pd.DataFrame, yva: pd.Series,
-                      rf_rows: int = 500_000) -> dict:
+                      rf_rows: int = 500_000, xgb_rows: int = 2_000_000) -> dict:
     """Train XGBRegressor and RandomForestRegressor on log1p(boardings); compare to the
     seasonal-profile baseline exp(te_route_dow_hour) - 1."""
     out = {}
@@ -1207,7 +1217,10 @@ def train_forecasters(Xtr: pd.DataFrame, ytr_log: pd.Series, Xva: pd.DataFrame, 
     xgb = XGBRegressor(n_estimators=1500, max_depth=9, learning_rate=0.05, subsample=0.8,
                        colsample_bytree=0.8, min_child_weight=10, reg_lambda=2.0, tree_method="hist",
                        n_jobs=-1, random_state=C.RANDOM_STATE, early_stopping_rounds=60)
-    xgb.fit(Xtr, ytr_log, eval_set=[(Xva, np.log1p(yva))], verbose=False)
+    Xs, ys = _sample(Xtr, ytr_log, xgb_rows)  # bounded sample keeps memory < ~1.5 GB on 8 GB machines
+    xgb.fit(Xs, ys, eval_set=[(Xva, np.log1p(yva))], verbose=False)
+    del Xs, ys
+    gc.collect()
     p = np.clip(np.expm1(xgb.predict(Xva)), 0, None)
     out["XGBoost"] = {"model": xgb, "train_seconds": round(time.time() - t0, 1),
                       "best_iteration": int(xgb.best_iteration), **regression_metrics(yva, p)}
@@ -1223,8 +1236,15 @@ def train_forecasters(Xtr: pd.DataFrame, ytr_log: pd.Series, Xva: pd.DataFrame, 
                            "train_rows": int(len(Xs)), **regression_metrics(yva, p_rf)}
     log.info("RF regressor MAE %.2f", out["RandomForest"]["mae"])
 
-    best = min(("RandomForest", "XGBoost"), key=lambda k: out[k]["mae"])
+    # Deployment-aware selection: the Random Forest is ~40x larger in memory (~900 MB vs ~20 MB),
+    # so it is only chosen when it is clearly more accurate (MAE at least FORECAST_RF_MARGIN better).
+    for k in ("RandomForest", "XGBoost"):
+        out[k]["model_size_mb"] = model_size_mb(out[k]["model"])
+    rf_better = out["RandomForest"]["mae"] < (1 - FORECAST_RF_MARGIN) * out["XGBoost"]["mae"]
+    best = "RandomForest" if rf_better else "XGBoost"
     out["best"] = best
+    out["selection_rule"] = (f"lowest MAE, but Random Forest must beat XGBoost by >= {FORECAST_RF_MARGIN:.0%} "
+                             f"to justify its memory footprint")
     out["feature_importance"] = {
         k: pd.Series(out[k]["model"].feature_importances_, index=MODEL_FEATURES)
               .sort_values(ascending=False).round(5).to_dict()
@@ -1492,7 +1512,13 @@ class RouteRankerService:
     @cached_property
     def history(self) -> pd.DataFrame:
         """Slim historical route-hour table (actuals) - loaded lazily."""
-        return pd.read_parquet(C.PROCESSED_DIR / "route_hour.parquet")
+        h = pd.read_parquet(C.PROCESSED_DIR / "route_hour.parquet")
+        # compact numeric dtypes (strings are already compact Arrow-backed in pandas 3)
+        for c in h.select_dtypes("float64").columns:
+            h[c] = h[c].astype("float32")
+        for c in ("hour", "dow", "is_holiday"):
+            h[c] = h[c].astype("int8")
+        return h
 
     @property
     def data_start(self) -> pd.Timestamp:
@@ -1864,7 +1890,7 @@ def architecture_diagram() -> str:
                                                "RF / XGBoost forecaster", "(hourly demand)"], "#7e22ce")
     _box(ax, 11.3, 2.1, 1.9, 2.9, "SERVICE", ["backend/main.py §8-10", "RouteRankerService", "rank + explain",
                                               "validate, optimise", "simulate, GTFS"], "#be185d")
-    _box(ax, 13.6, 3.65, 1.65, 1.35, "FRONTEND", ["frontend/main.py", "Streamlit · 11 pages"], "#047857")
+    _box(ax, 13.6, 3.65, 1.65, 1.35, "FRONTEND", ["frontend/main.py", "Streamlit · 12 pages"], "#047857")
     _box(ax, 13.6, 2.1, 1.65, 1.35, "BACKEND API", ["backend/main.py §13", "FastAPI /api/*"], "#0f766e")
     for x1, x2, lab in [(2.4, 2.9, "raw"), (5.1, 5.6, "parquet"), (7.9, 8.4, "features"), (10.8, 11.3, "models")]:
         _arrow(ax, x1, 3.55, x2, 3.55, lab)
@@ -2118,6 +2144,12 @@ def run_pipeline(download: bool = True, refresh: bool = False) -> dict:
     # ---- classification (route-hours with service only)
     mtr, mva = train_y["perf_class"].notna().to_numpy(), valid_e["perf_class"].notna().to_numpy()
     clf = train_classifiers(Xtr[mtr], train_y.loc[mtr, "perf_class"], Xva[mva], valid_e.loc[mva, "perf_class"])
+    # save both classifiers now and release them before the memory-hungry forecasting stage
+    joblib.dump(clf[clf["best"]]["model"], C.MODELS_DIR / "classifier.joblib")
+    other_clf = "XGBoost" if clf["best"] == "RandomForest" else "RandomForest"
+    joblib.dump(clf[other_clf]["model"], C.MODELS_DIR / f"classifier_{other_clf.lower()}.joblib", compress=3)
+    for k in ("RandomForest", "XGBoost"):
+        clf[k].pop("model", None)
     gc.collect()
     mark("7_classification")
 
@@ -2147,12 +2179,8 @@ def run_pipeline(download: bool = True, refresh: bool = False) -> dict:
     valid_e[["route_id", "ts", "hour", "ridership", "pred", "perf_class"]].to_parquet(P / "validation_predictions.parquet", index=False)
 
     joblib.dump(enc, C.MODELS_DIR / "profile_encoder.joblib")
-    joblib.dump(clf[clf["best"]]["model"], C.MODELS_DIR / "classifier.joblib")
     joblib.dump(reg[reg["best"]]["model"], C.MODELS_DIR / "forecaster.joblib")
     joblib.dump({k: cl[k] for k in ("kmeans", "dbscan", "scaler", "pca")}, C.MODELS_DIR / "clustering.joblib")
-    # alternates kept for comparison in the app
-    other_clf = "XGBoost" if clf["best"] == "RandomForest" else "RandomForest"
-    joblib.dump(clf[other_clf]["model"], C.MODELS_DIR / f"classifier_{other_clf.lower()}.joblib", compress=3)
 
     figs = model_figures(cl_prof, cl["metrics"], clf, reg, valid_e)
     figs["architecture"] = architecture_diagram()
@@ -2165,7 +2193,8 @@ def run_pipeline(download: bool = True, refresh: bool = False) -> dict:
                            "XGBoost": strip(clf["XGBoost"]), "feature_importance": clf["feature_importance"],
                            "class_distribution_train": train_y["perf_class"].value_counts().to_dict(),
                            "class_distribution_valid": valid_e["perf_class"].value_counts().to_dict()},
-        "forecasting": {"best": reg["best"], "SeasonalProfileBaseline": reg["SeasonalProfileBaseline"],
+        "forecasting": {"best": reg["best"], "selection_rule": reg["selection_rule"],
+                        "SeasonalProfileBaseline": reg["SeasonalProfileBaseline"],
                         "RandomForest": strip(reg["RandomForest"]), "XGBoost": strip(reg["XGBoost"]),
                         "feature_importance": reg["feature_importance"]},
         "optimisation_impact_validation": impact,

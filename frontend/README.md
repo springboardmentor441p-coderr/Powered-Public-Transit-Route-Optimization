@@ -2,14 +2,15 @@
 
 The whole Streamlit dashboard is in **one file**, `main.py`:
 
-* **Shared UI helpers:** theme/CSS, cached backend service, live **IST clock**, IST date/time picker
+* **Shared UI helpers:** black theme (CSS + Plotly template, highlighted headings), cached backend service, live **IST clock**, IST date/time picker
   (converted to the bus network's New York time), scoring-weight picker, route map.
-* **11 pages**, one function each:
+* **12 pages**, one function each:
 
 | Group | Page function | Page |
 |---|---|---|
 | Overview | `page_network_overview` | Network Overview |
 | Overview | `page_best_route` | Best Route Today (Live): best route, why, validation |
+| Analysis | `page_ridership_insights` | Ridership Insights: trends, YoY, time patterns, boroughs, routes, holidays, drill-down |
 | Analysis | `page_productivity_ranking` | Productivity Ranking |
 | Analysis | `page_route_comparison` | Route Comparison |
 | Analysis | `page_historical_replay` | Historical Replay |

@@ -1,10 +1,10 @@
 """RouteRanker - FRONTEND (single main file, Streamlit).
 
 All user-interface code lives here: shared UI helpers (theme, IST clock, IST date/time
-picker, scoring-weight picker, route map) and the 11 dashboard pages:
+picker, scoring-weight picker, route map) and the 12 dashboard pages:
 
   Overview       Network Overview · Best Route Today (Live)
-  Analysis       Productivity Ranking · Route Comparison · Historical Replay · EDA Insights
+  Analysis       Ridership Insights · Productivity Ranking · Route Comparison · Historical Replay · EDA Insights
   Optimisation   Scenario Simulator · Optimisation Actions
   Models & Data  Model Performance · Data & Coverage · Pipeline & Architecture
 
@@ -17,6 +17,7 @@ Usage (from the project root, after ``python backend/main.py train`` and ``pytho
 from __future__ import annotations
 
 import json
+import re
 import sys
 import textwrap
 from datetime import datetime
@@ -25,6 +26,7 @@ from pathlib import Path
 import pandas as pd
 import plotly.express as px
 import plotly.graph_objects as go
+import plotly.io as pio
 import streamlit as st
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -39,27 +41,59 @@ from backend.main import (COMPONENTS, PRESETS, RouteRankerService, analyse_gtfs,
 # ====================================================================================================
 # SHARED UI HELPERS
 # ====================================================================================================
-CLASS_COLORS = {"Underutilized": "#94a3b8", "Balanced": "#22c55e", "Overcrowded": "#ef4444", "No service": "#e2e8f0"}
-SEQ = ["#2563eb", "#f97316", "#16a34a", "#a855f7", "#e11d48", "#0891b2", "#ca8a04", "#4f46e5"]
+CLASS_COLORS = {"Underutilized": "#94a3b8", "Balanced": "#22c55e", "Overcrowded": "#ef4444", "No service": "#374151"}
+SEQ = ["#38bdf8", "#f97316", "#22c55e", "#a855f7", "#f43f5e", "#2dd4bf", "#fbbf24", "#818cf8"]
 
+# ---- dark theme: black background, highlighted headings -------------------------------------
+BG, PANEL, ACCENT, HEAD = "#000000", "#111418", "#38bdf8", "#fbbf24"
 CSS = """
 <style>
+.stApp, [data-testid="stAppViewContainer"], [data-testid="stHeader"] {background: #000000;}
+[data-testid="stSidebar"] {background: #07090c; border-right: 1px solid #1f2937;}
 .block-container {padding-top: 1.4rem; max-width: 1400px;}
-div[data-testid="stMetric"] {background: var(--secondary-background-color); border-radius: 12px;
-     padding: 12px 16px; border: 1px solid rgba(128,128,128,.18);}
-div[data-testid="stMetricValue"] {font-size: 1.6rem;}
+/* highlighted headings */
+[data-testid="stMain"] h2, [data-testid="stMain"] h3, [data-testid="stMain"] h4, [data-testid="stMain"] h5 {
+     color: #fbbf24 !important; border-left: 4px solid #38bdf8; padding: 4px 0 4px 12px !important;
+     background: linear-gradient(90deg, rgba(56,189,248,.16), rgba(56,189,248,0) 70%); border-radius: 4px;}
+[data-testid="stSidebar"] h3 {color: #fbbf24 !important;}
+[data-testid="stMain"] strong {color: #f8fafc;}
+div[data-testid="stMetric"] {background: #111418; border-radius: 12px; padding: 12px 16px;
+     border: 1px solid #1f2937; border-top: 3px solid #38bdf8;}
+div[data-testid="stMetricLabel"] p {color: #fbbf24 !important; font-weight: 600;}
+div[data-testid="stMetricValue"] {font-size: 1.6rem; color: #f8fafc;}
+.stTabs [data-baseweb="tab"] p {font-weight: 600;}
+.stTabs [aria-selected="true"] p {color: #fbbf24 !important;}
 .rr-hero {background: linear-gradient(120deg,#1e3a8a 0%,#7e22ce 60%,#be185d 100%); color: white;
-     padding: 18px 24px; border-radius: 16px; margin-bottom: 14px;}
-.rr-hero h1 {color: white; margin: 0; font-size: 1.9rem;}
-.rr-hero p {margin: 4px 0 0 0; opacity: .9;}
-.rr-card {border: 1px solid rgba(128,128,128,.25); border-radius: 14px; padding: 14px 18px; margin-bottom: 10px;
-     background: var(--secondary-background-color);}
-.rr-win {border-left: 6px solid #16a34a;}
+     padding: 18px 24px; border-radius: 16px; margin-bottom: 14px; box-shadow: 0 0 24px rgba(126,34,206,.35);}
+.rr-hero h1 {color: #ffffff !important; margin: 0; font-size: 1.9rem; border: none !important; background: none !important;}
+.rr-hero p {margin: 4px 0 0 0; opacity: .92;}
+.rr-card {border: 1px solid #1f2937; border-radius: 14px; padding: 14px 18px; margin-bottom: 10px; background: #111418;}
+.rr-card h2 {background: none !important; border: none !important; padding-left: 0 !important;}
+.rr-win {border-left: 6px solid #22c55e;}
 .rr-pill {display:inline-block; padding: 2px 10px; border-radius: 999px; font-size: .78rem; font-weight: 600;
-     margin-right: 6px; background: rgba(37,99,235,.12); color: #2563eb;}
+     margin-right: 6px; background: rgba(56,189,248,.15); color: #38bdf8;}
+.rr-insight {border: 1px solid #1f2937; border-left: 5px solid #fbbf24; border-radius: 10px; padding: 10px 16px;
+     background: #0b0d10; margin-bottom: 12px;}
 .rr-clock {font-variant-numeric: tabular-nums; font-size: .95rem;}
+[data-testid="stImage"] img {border-radius: 10px;}
 </style>
 """
+
+# Plotly: one black template for every chart in the app
+pio.templates["routeranker_dark"] = go.layout.Template(pio.templates["plotly_dark"])
+pio.templates["routeranker_dark"].layout.update(
+    paper_bgcolor=BG, plot_bgcolor="#07090c", font=dict(color="#e5e7eb"),
+    title=dict(font=dict(color=HEAD, size=16)), colorway=SEQ,
+    xaxis=dict(gridcolor="#1f2937", zerolinecolor="#1f2937"), yaxis=dict(gridcolor="#1f2937", zerolinecolor="#1f2937"),
+    legend=dict(bgcolor="rgba(0,0,0,0)"))
+pio.templates.default = "routeranker_dark"
+MAP_STYLE = "carto-darkmatter"
+
+
+def chart(container, fig, **kwargs):
+    """Render a Plotly figure with the app's black template (not Streamlit's theme override)."""
+    kwargs.setdefault("theme", None)
+    return container.plotly_chart(fig, **kwargs)
 
 
 def setup_page(title: str, subtitle: str, icon: str = "🚌"):
@@ -171,9 +205,9 @@ def route_map(svc: RouteRankerService, color_by: dict[str, str] | None = None, h
         col = palette.get(cat) or (info.at[cat, "route_color"] if (not color_by and cat in info.index) else SEQ[i % len(SEQ)])
         fig.add_trace(go.Scattermap(lat=lats, lon=lons, mode="lines", line=dict(width=3 if highlight else 1.6, color=col),
                                     name=str(cat), text=texts, hoverinfo="text"))
-    fig.update_layout(map=dict(style="carto-positron", center=dict(lat=40.70, lon=-73.93), zoom=9.6),
+    fig.update_layout(map=dict(style=MAP_STYLE, center=dict(lat=40.70, lon=-73.93), zoom=9.6),
                       height=height, margin=dict(l=0, r=0, t=0, b=0), legend_title_text=legend_title,
-                      legend=dict(bgcolor="rgba(255,255,255,.75)", font=dict(size=10)))
+                      legend=dict(bgcolor="rgba(0,0,0,.6)", font=dict(size=10, color="#e5e7eb")))
     return fig
 
 
@@ -220,7 +254,7 @@ def page_network_overview():
             cmap = dict(zip(ri["route_id"], ri["borough"]))
         else:
             cmap = dict(zip(ri["route_id"], ri["route_type"]))
-        st.plotly_chart(route_map(svc, cmap, height=540), width="stretch")
+        chart(st, route_map(svc, cmap, height=540), width="stretch")
     with right:
         seg = ri.groupby("cluster_name").agg(routes=("route_id", "count"),
                                              daily_riders=("avg_daily_ridership", "sum"),
@@ -232,8 +266,11 @@ def page_network_overview():
                                     "productivity": st.column_config.NumberColumn("riders/veh-h", format="%.0f"),
                                     "occupancy": st.column_config.ProgressColumn(min_value=0, max_value=1, format="%.2f")})
         b = ri.groupby("borough")["avg_daily_ridership"].sum().reset_index()
-        st.plotly_chart(px.pie(b, names="borough", values="avg_daily_ridership", hole=.55,
-                               title="Daily ridership by borough").update_layout(height=300, margin=dict(t=40, b=0)),
+        chart(st, px.pie(b, names="borough", values="avg_daily_ridership", hole=.55,
+                               title="Daily ridership by borough")
+                        .update_traces(textposition="inside", textinfo="percent")
+                        .update_layout(height=300, margin=dict(t=40, b=0), uniformtext_minsize=10,
+                                       uniformtext_mode="hide"),
                         width="stretch")
 
     st.subheader(f"Today's network forecast - {local:%A %d %b %Y} (local)")
@@ -245,10 +282,10 @@ def page_network_overview():
     if "ridership_actual" in today:
         act = today.groupby("hour")["ridership_actual"].sum().reset_index()
         fig.add_scatter(x=act["hour"], y=act["ridership_actual"], name="Actual", mode="lines+markers")
-    st.plotly_chart(fig.update_layout(height=320), width="stretch")
+    chart(st, fig.update_layout(height=320), width="stretch")
 
     cls = today[today["trips"] > 0].groupby(["hour", "pred_class"]).size().reset_index(name="route_hours")
-    st.plotly_chart(px.bar(cls, x="hour", y="route_hours", color="pred_class", color_discrete_map=CLASS_COLORS,
+    chart(st, px.bar(cls, x="hour", y="route_hours", color="pred_class", color_discrete_map=CLASS_COLORS,
                            title="Predicted performance class by hour (classifier)").update_layout(height=320),
                     width="stretch")
 
@@ -322,7 +359,7 @@ def page_best_route():
         with t1:
             for line in svc.explain(rank, weights):
                 st.markdown(line)
-            st.plotly_chart(route_map(svc, {r: ("Best" if r == top["route_id"] else "Alternative") for r in candidates},
+            chart(st, route_map(svc, {r: ("Best" if r == top["route_id"] else "Alternative") for r in candidates},
                                       highlight=candidates[:40], height=380), width="stretch")
         with t2:
             show = rank.head(12)
@@ -335,11 +372,11 @@ def page_best_route():
             fig.update_layout(polar=dict(radialaxis=dict(range=[0, 100])), height=420,
                               title="Percentile profile - top 5 (higher is better)")
             c1, c2 = st.columns([1, 1.2])
-            c1.plotly_chart(fig, width="stretch")
+            chart(c1, fig, width="stretch")
             bar = px.bar(show, x="score", y="route_id", orientation="h", color="score", color_continuous_scale="Viridis",
                          hover_data=["route_long_name", "riders", "productivity", "speed", "reliability"],
                          title="RouteRank score")
-            c2.plotly_chart(bar.update_layout(yaxis=dict(autorange="reversed"), height=420), width="stretch")
+            chart(c2, bar.update_layout(yaxis=dict(autorange="reversed"), height=420), width="stretch")
             st.dataframe(rank[["rank", "route_id", "route_long_name", "score", "riders", "productivity", "speed",
                                "reliability", "frequency", "avg_wait_min", "mean_occupancy", "comfort"]],
                          hide_index=True, width="stretch",
@@ -365,11 +402,11 @@ def page_best_route():
                     a = p[p["route_id"] == rid]
                     fig.add_scatter(x=a["hour"], y=a["ridership_actual"], mode="markers", name=f"{rid} actual",
                                     marker=dict(symbol="x", color=SEQ[i]))
-            st.plotly_chart(fig, width="stretch")
+            chart(st, fig, width="stretch")
             fig2 = px.line(p, x="hour", y="occupancy", color="route_id", title="Predicted occupancy (load / capacity)")
             fig2.add_hline(y=0.85, line_dash="dash", line_color="red", annotation_text="overcrowded")
             fig2.add_hline(y=0.25, line_dash="dash", line_color="gray", annotation_text="underutilised")
-            st.plotly_chart(fig2, width="stretch")
+            chart(st, fig2, width="stretch")
         with t4:
             st.caption("For the previous same-weekday dates in the historical data, all candidates are re-scored using "
                        "ACTUAL ridership. A good recommendation keeps a top rank on real data, and the forecast error "
@@ -384,7 +421,7 @@ def page_best_route():
                 k[2].metric("Top-3 hit rate", f"{(v['rank_on_actuals'] <= 3).mean():.0%}")
                 k[3].metric("Mean abs % error", f"{v['abs_pct_error'].mean():.1f}%")
                 st.dataframe(v, hide_index=True, width="stretch")
-                st.plotly_chart(px.bar(v, x="date", y=["predicted_riders", "actual_riders"], barmode="group",
+                chart(st, px.bar(v, x="date", y=["predicted_riders", "actual_riders"], barmode="group",
                                        title=f"{top['route_id']}: predicted vs actual riders in the window"),
                                 width="stretch")
 
@@ -426,23 +463,23 @@ def page_productivity_ranking():
 
     n = st.slider("Show top / bottom N", 5, 40, 15)
     a, b = st.columns(2)
-    a.plotly_chart(px.bar(rank.nlargest(n, val_col), x=val_col, y="route_id", orientation="h", color="route_type",
+    chart(a, px.bar(rank.nlargest(n, val_col), x=val_col, y="route_id", orientation="h", color="route_type",
                           title=f"🟢 Most productive - {val_name}").update_layout(yaxis=dict(autorange="reversed"), height=480),
                    width="stretch")
-    b.plotly_chart(px.bar(rank.nsmallest(n, val_col), x=val_col, y="route_id", orientation="h", color="route_type",
+    chart(b, px.bar(rank.nsmallest(n, val_col), x=val_col, y="route_id", orientation="h", color="route_type",
                           title=f"🔴 Least productive - {val_name}").update_layout(yaxis=dict(autorange="reversed"), height=480),
                    width="stretch")
 
     if basis.startswith("Forecast"):
         fig = px.scatter(rank, x="productivity", y="comfort", size="riders", color="borough", hover_name="route_id",
                          hover_data=["route_long_name", "score"], title="Efficiency vs comfort (bubble = predicted riders)")
-        st.plotly_chart(fig, width="stretch")
+        chart(st, fig, width="stretch")
         cols = ["rank", "route_id", "route_long_name", "borough", "route_type", "cluster_name", "score", "riders",
                 "productivity", "speed", "reliability", "frequency", "mean_occupancy", "comfort"]
     else:
         fig = px.scatter(rank, x="productivity", y="mean_occupancy", size="avg_daily_ridership", color="cluster_name",
                          hover_name="route_id", title="Productivity vs average occupancy (bubble = daily riders)")
-        st.plotly_chart(fig, width="stretch")
+        chart(st, fig, width="stretch")
         cols = ["rank", "route_id", "route_long_name", "borough", "route_type", "cluster_name", "score",
                 "avg_daily_ridership", "productivity", "mean_speed_mph", "reliability", "mean_occupancy",
                 "pct_hours_overcrowded", "pct_hours_underutilized", "trend_4w_pct"]
@@ -487,36 +524,36 @@ def page_route_comparison():
                                       name=f"{r['route_id']} ({r['score']:.0f})", line=dict(color=SEQ[i % 8])))
     fig.update_layout(title="Score components for the window (rank among selected)", height=420,
                       polar=dict(radialaxis=dict(range=[0, 100])))
-    c1.plotly_chart(fig, width="stretch")
-    c2.plotly_chart(route_map(svc, {r: r for r in sel}, highlight=sel, height=420), width="stretch")
+    chart(c1, fig, width="stretch")
+    chart(c2, route_map(svc, {r: r for r in sel}, highlight=sel, height=420), width="stretch")
 
     c1, c2 = st.columns(2)
-    c1.plotly_chart(px.line(p, x="hour", y="ridership", color="route_id", markers=True,
+    chart(c1, px.line(p, x="hour", y="ridership", color="route_id", markers=True,
                             title=f"Forecast boardings - {local:%a %d %b}"), width="stretch")
-    c2.plotly_chart(px.line(p, x="hour", y="occupancy", color="route_id", markers=True,
+    chart(c2, px.line(p, x="hour", y="occupancy", color="route_id", markers=True,
                             title="Predicted occupancy").add_hline(y=.85, line_dash="dash", line_color="red"),
                     width="stretch")
     c1, c2 = st.columns(2)
-    c1.plotly_chart(px.line(p, x="hour", y="speed_mph", color="route_id", title="Expected speed by hour (mph)"),
+    chart(c1, px.line(p, x="hour", y="speed_mph", color="route_id", title="Expected speed by hour (mph)"),
                     width="stretch")
-    c2.plotly_chart(px.bar(p, x="hour", y="trips", color="route_id", barmode="group",
+    chart(c2, px.bar(p, x="hour", y="trips", color="route_id", barmode="group",
                            title="Scheduled buses per hour"), width="stretch")
 
     st.subheader("Historical behaviour")
     h = svc.history[svc.history["route_id"].isin(sel)]
     daily = h.groupby(["route_id", "date"])["ridership"].sum().reset_index()
     daily["7-day avg"] = daily.groupby("route_id")["ridership"].transform(lambda s: s.rolling(7, min_periods=1).mean())
-    st.plotly_chart(px.line(daily, x="date", y="7-day avg", color="route_id", title="Daily ridership (7-day average)"),
+    chart(st, px.line(daily, x="date", y="7-day avg", color="route_id", title="Daily ridership (7-day average)"),
                     width="stretch")
     dow = h.groupby(["route_id", "dow"])["ridership"].sum() / h.groupby(["route_id", "dow"])["date"].nunique()
     dow = dow.reset_index(name="avg_riders")
     dow["day"] = dow["dow"].map(dict(enumerate(["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"])))
     c1, c2 = st.columns(2)
-    c1.plotly_chart(px.bar(dow, x="day", y="avg_riders", color="route_id", barmode="group",
+    chart(c1, px.bar(dow, x="day", y="avg_riders", color="route_id", barmode="group",
                            title="Average daily riders by weekday"), width="stretch")
     cls = h.dropna(subset=["perf_class"]).groupby(["route_id", "perf_class"]).size().reset_index(name="n")
     cls["share"] = cls["n"] / cls.groupby("route_id")["n"].transform("sum")
-    c2.plotly_chart(px.bar(cls, x="route_id", y="share", color="perf_class",
+    chart(c2, px.bar(cls, x="route_id", y="share", color="perf_class",
                            color_discrete_map={"Underutilized": "#94a3b8", "Balanced": "#22c55e", "Overcrowded": "#ef4444"},
                            title="Share of service hours by performance class"), width="stretch")
 
@@ -557,12 +594,12 @@ def page_historical_replay():
                          hover_name="route_id", hover_data={"route_long_name": True, "ridership_actual": ":.0f",
                                                             "ridership": ":.0f", "IST": True, "size": False},
                          color_discrete_map=CLASS_COLORS, size_max=28, zoom=9.6, height=600,
-                         center=dict(lat=40.70, lon=-73.93), map_style="carto-positron",
+                         center=dict(lat=40.70, lon=-73.93), map_style=MAP_STYLE,
                          title="Press ▶ to replay: bubble = actual boardings, colour = actual status")
-    st.plotly_chart(fig, width="stretch")
+    chart(st, fig, width="stretch")
 
     net = pred.groupby("hour")[["ridership_actual", "ridership"]].sum().reset_index()
-    st.plotly_chart(px.line(net, x="hour", y=["ridership_actual", "ridership"], markers=True,
+    chart(st, px.line(net, x="hour", y=["ridership_actual", "ridership"], markers=True,
                             title="Network boardings: actual vs forecast",
                             labels={"value": "boardings", "variable": ""}), width="stretch")
 
@@ -598,13 +635,13 @@ def page_eda_insights():
                     "Statistics", "Static figures"])
     with tabs[0]:
         curve = h.groupby(["day_type", "hour"])["ridership"].sum() / h.groupby(["day_type", "hour"])["date"].nunique()
-        st.plotly_chart(px.line(curve.reset_index(name="avg"), x="hour", y="avg", color="day_type", markers=True,
+        chart(st, px.line(curve.reset_index(name="avg"), x="hour", y="avg", color="day_type", markers=True,
                                 title="Hourly ridership curve by day type"), width="stretch")
         pw = pd.DataFrame(eda["peak_windows"]).T
         st.dataframe(pw, width="stretch")
         daily = h.groupby("date")["ridership"].sum().reset_index()
         daily["7-day mean"] = daily["ridership"].rolling(7, center=True).mean()
-        st.plotly_chart(px.line(daily, x="date", y=["ridership", "7-day mean"], title="Daily network ridership"),
+        chart(st, px.line(daily, x="date", y=["ridership", "7-day mean"], title="Daily network ridership"),
                         width="stretch")
     with tabs[1]:
         dt = st.radio("Day type", ["Weekday", "Saturday", "Sunday"], horizontal=True)
@@ -612,18 +649,18 @@ def page_eda_insights():
         sub = h[h["day_type"] == dt]
         mat = sub.pivot_table(index="route_id", columns="hour", values="ridership", aggfunc="mean")
         mat = mat.loc[mat.sum(axis=1).nlargest(top).index]
-        st.plotly_chart(px.imshow(mat, aspect="auto", color_continuous_scale="YlOrRd", height=24 * top + 120,
+        chart(st, px.imshow(mat, aspect="auto", color_continuous_scale="YlOrRd", height=24 * top + 120,
                                   title=f"Route density heatmap ({dt})"), width="stretch")
     with tabs[2]:
         smp = h.dropna(subset=["occupancy"]).sample(min(200000, len(h)), random_state=1)
         f = px.histogram(smp, x=smp["occupancy"].clip(upper=2), nbins=80, color="perf_class",
                          title="Occupancy distribution (sample)")
-        st.plotly_chart(f, width="stretch")
-        st.plotly_chart(px.box(svc.route_info, x="route_type", y="productivity", color="route_type", points="all",
+        chart(st, f, width="stretch")
+        chart(st, px.box(svc.route_info, x="route_type", y="productivity", color="route_type", points="all",
                                hover_name="route_id", title="Productivity by route type"), width="stretch")
     with tabs[3]:
         corr = pd.DataFrame(eda["spearman_correlation"])
-        st.plotly_chart(px.imshow(corr, text_auto=".2f", color_continuous_scale="RdBu_r", zmin=-1, zmax=1,
+        chart(st, px.imshow(corr, text_auto=".2f", color_continuous_scale="RdBu_r", zmin=-1, zmax=1,
                                   title="Spearman correlation of route KPIs", height=620), width="stretch")
     with tabs[4]:
         st.markdown("**Most overlapping route pairs (stop-set Jaccard)**")
@@ -701,15 +738,15 @@ def page_scenario_simulator():
     fig.add_hline(y=.85, line_dash="dash", line_color="red", annotation_text="overcrowded")
     fig.add_hline(y=.25, line_dash="dash", line_color="gray", annotation_text="underutilised")
     fig.update_layout(title="Current vs simulated mean occupancy by hour", height=380)
-    st.plotly_chart(fig, width="stretch")
+    chart(st, fig, width="stretch")
 
     c1, c2 = st.columns(2)
     dist = (s.melt(value_vars=["perf_class", "perf_class_sim"], var_name="scenario", value_name="class")
             .replace({"perf_class": "Current", "perf_class_sim": "Simulated"}))
-    c1.plotly_chart(px.histogram(dist, x="scenario", color="class", barnorm="percent", color_discrete_map=CLASS_COLORS,
+    chart(c1, px.histogram(dist, x="scenario", color="class", barnorm="percent", color_discrete_map=CLASS_COLORS,
                                  title="Route-hour class mix"), width="stretch")
     r = s.groupby("route_id").agg(now=("occupancy", "max"), sim=("occupancy_sim", "max")).reset_index().nlargest(25, "now")
-    c2.plotly_chart(px.bar(r, x="route_id", y=["now", "sim"], barmode="group",
+    chart(c2, px.bar(r, x="route_id", y=["now", "sim"], barmode="group",
                            title="Peak occupancy per route: current vs simulated"), width="stretch")
     st.dataframe(s[["route_id", "hour", "ridership", "ridership_sim", "trips", "trips_sim", "occupancy", "occupancy_sim",
                     "perf_class", "perf_class_sim", "avg_wait_min", "avg_wait_min_sim"]],
@@ -741,12 +778,12 @@ def page_recommendations():
 
     acts = rec["action"].str.split(" \\+ ").explode().str.replace(r"Merge with .*", "Merge", regex=True)
     c1, c2 = st.columns([1, 1.6])
-    c1.plotly_chart(px.pie(acts.value_counts().reset_index(), names="action", values="count", hole=.5,
+    chart(c1, px.pie(acts.value_counts().reset_index(), names="action", values="count", hole=.5,
                            title="Recommended actions"), width="stretch")
     hr = opt[opt["trips"] > 0].groupby("hour")[["trips", "trips_opt"]].sum().reset_index()
     fig = go.Figure([go.Bar(x=hr["hour"], y=hr["trips"], name="Current schedule", marker_color="#94a3b8"),
                      go.Bar(x=hr["hour"], y=hr["trips_opt"], name="Optimised", marker_color="#2563eb")])
-    c2.plotly_chart(fig.update_layout(title="Network trips per hour: current vs optimised", barmode="group"),
+    chart(c2, fig.update_layout(title="Network trips per hour: current vs optimised", barmode="group"),
                     width="stretch")
 
     flt = st.multiselect("Filter actions", sorted(acts.unique()))
@@ -767,10 +804,10 @@ def page_recommendations():
     rid = st.selectbox("Route", rec["route_id"], format_func=svc.route_label)
     o = opt[opt["route_id"] == rid]
     c1, c2 = st.columns(2)
-    c1.plotly_chart(px.bar(o, x="hour", y=["trips", "trips_opt"], barmode="group", title=f"{rid}: trips per hour"),
+    chart(c1, px.bar(o, x="hour", y=["trips", "trips_opt"], barmode="group", title=f"{rid}: trips per hour"),
                     width="stretch")
     f2 = px.line(o, x="hour", y=["occupancy", "occupancy_opt"], markers=True, title=f"{rid}: occupancy current vs optimised")
-    c2.plotly_chart(f2.add_hline(y=.85, line_dash="dash", line_color="red"), width="stretch")
+    chart(c2, f2.add_hline(y=.85, line_dash="dash", line_color="red"), width="stretch")
 
     st.subheader("Overlapping route pairs (merge screening)")
     st.dataframe(svc.overlap.head(40), hide_index=True, width="stretch")
@@ -796,9 +833,9 @@ def page_model_performance():
         k[3].metric("DBSCAN clusters", db["n_clusters"]); k[4].metric("DBSCAN outlier routes", db["n_outliers"])
         ks = pd.DataFrame(M["clustering"]["k_selection"])
         c1, c2 = st.columns(2)
-        c1.plotly_chart(px.line(ks, x="k", y=["silhouette"], markers=True, title="Silhouette vs k"), width="stretch")
-        c2.plotly_chart(px.line(ks, x="k", y="inertia", markers=True, title="Elbow - inertia vs k"), width="stretch")
-        st.plotly_chart(px.scatter(ri, x="pc1", y="pc2", color="cluster_name", symbol=ri["dbscan_outlier"].map({0: "core", 1: "DBSCAN outlier"}),
+        chart(c1, px.line(ks, x="k", y=["silhouette"], markers=True, title="Silhouette vs k"), width="stretch")
+        chart(c2, px.line(ks, x="k", y="inertia", markers=True, title="Elbow - inertia vs k"), width="stretch")
+        chart(st, px.scatter(ri, x="pc1", y="pc2", color="cluster_name", symbol=ri["dbscan_outlier"].map({0: "core", 1: "DBSCAN outlier"}),
                                    hover_name="route_id", size="avg_daily_ridership", height=520,
                                    title="Route segments in PCA space (symbol = DBSCAN outlier)"), width="stretch")
         prof = ri.groupby("cluster_name")[["avg_daily_ridership", "productivity", "mean_occupancy", "mean_speed_mph",
@@ -815,31 +852,35 @@ def page_model_performance():
         c1, c2 = st.columns(2)
         for c, m in zip((c1, c2), ("RandomForest", "XGBoost")):
             cm = pd.DataFrame(cl[m]["confusion_matrix"], index=C.CLASS_LABELS, columns=C.CLASS_LABELS)
-            c.plotly_chart(px.imshow(cm.div(cm.sum(axis=1), axis=0), text_auto=".2f", color_continuous_scale="Blues",
+            chart(c, px.imshow(cm.div(cm.sum(axis=1), axis=0), text_auto=".2f", color_continuous_scale="Blues",
                                      title=f"{m} - normalised confusion matrix", labels=dict(x="Predicted", y="Actual")),
                            width="stretch")
             c.dataframe(pd.DataFrame(cl[m]["report"]).T.round(3), width="stretch")
         imp = pd.Series(cl["feature_importance"][cl["best"]]).head(20).reset_index()
         imp.columns = ["feature", "importance"]
-        st.plotly_chart(px.bar(imp, x="importance", y="feature", orientation="h", title="Feature importance")
+        chart(st, px.bar(imp, x="importance", y="feature", orientation="h", title="Feature importance")
                         .update_layout(yaxis=dict(autorange="reversed"), height=520), width="stretch")
     with t3:
         fc = M["forecasting"]
-        st.success(f"Selected model: **{fc['best']}** (lowest MAE on the hold-out).")
+        st.success(f"Selected model: **{fc['best']}** - " + fc.get("selection_rule", "lowest MAE on the hold-out") + ".")
+        sizes = {m: fc[m].get("model_size_mb") for m in ("RandomForest", "XGBoost")}
+        if all(sizes.values()):
+            st.caption(f"Model size in memory: Random Forest ≈ {sizes['RandomForest']:,.0f} MB · "
+                       f"XGBoost ≈ {sizes['XGBoost']:,.0f} MB")
         rows = [{"model": m, **{k: fc[m][k] for k in ("mae", "rmse", "r2", "wape")}}
                 for m in ("SeasonalProfileBaseline", "RandomForest", "XGBoost")]
         st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch")
         vp = pd.read_parquet(C.PROCESSED_DIR / "validation_predictions.parquet")
         rid = st.selectbox("Route", sorted(vp["route_id"].unique()), format_func=svc.route_label)
         r = vp[vp["route_id"] == rid]
-        st.plotly_chart(px.line(r, x="ts", y=["ridership", "pred"], title=f"{rid}: validation actual vs forecast"),
+        chart(st, px.line(r, x="ts", y=["ridership", "pred"], title=f"{rid}: validation actual vs forecast"),
                         width="stretch")
         net = vp.groupby("ts")[["ridership", "pred"]].sum().reset_index()
-        st.plotly_chart(px.line(net, x="ts", y=["ridership", "pred"], title="Network: validation actual vs forecast"),
+        chart(st, px.line(net, x="ts", y=["ridership", "pred"], title="Network: validation actual vs forecast"),
                         width="stretch")
         imp = pd.Series(fc["feature_importance"][fc["best"]]).head(20).reset_index()
         imp.columns = ["feature", "importance"]
-        st.plotly_chart(px.bar(imp, x="importance", y="feature", orientation="h", title="Forecaster feature importance")
+        chart(st, px.bar(imp, x="importance", y="feature", orientation="h", title="Forecaster feature importance")
                         .update_layout(yaxis=dict(autorange="reversed"), height=520), width="stretch")
         for f in ("forecast_fit", "forecast_comparison"):
             if f in M["figures"]:
@@ -887,17 +928,17 @@ def page_data_coverage():
         st.json(man["assumptions"], expanded=False)
     with c2:
         st.subheader("Route coverage map")
-        st.plotly_chart(route_map(svc, dict(zip(svc.route_info["route_id"], svc.route_info["borough"])), height=360),
+        chart(st, route_map(svc, dict(zip(svc.route_info["route_id"], svc.route_info["borough"])), height=360),
                         width="stretch")
 
     st.subheader("Completeness")
     h = svc.history
     cov = h.groupby(["route_id", pd.Grouper(key="date", freq="W")])["ridership"].apply(lambda s: (s > 0).mean()).reset_index()
     mat = cov.pivot(index="route_id", columns="date", values="ridership")
-    st.plotly_chart(px.imshow(mat, aspect="auto", color_continuous_scale="Greens", height=900,
+    chart(st, px.imshow(mat, aspect="auto", color_continuous_scale="Greens", height=900,
                               title="Share of hours with recorded boardings (route x week)"), width="stretch")
     b = svc.route_info.groupby(["borough", "route_type"]).size().reset_index(name="routes")
-    st.plotly_chart(px.bar(b, x="borough", y="routes", color="route_type", title="Routes by borough and type"),
+    chart(st, px.bar(b, x="borough", y="routes", color="route_type", title="Routes by borough and type"),
                     width="stretch")
 
     st.divider()
@@ -917,13 +958,13 @@ def page_data_coverage():
         k[0].metric("Routes", len(p)); k[1].metric("KMeans k", res["k"])
         k[2].metric("Silhouette", f"{res['silhouette']:.2f}"); k[3].metric("Overlapping pairs", len(res["overlap"]))
         st.json(res["tables"], expanded=False)
-        st.plotly_chart(px.scatter(p, x="route_length_km", y="trips_per_day", color=p["kmeans_cluster"].astype(str),
+        chart(st, px.scatter(p, x="route_length_km", y="trips_per_day", color=p["kmeans_cluster"].astype(str),
                                    size="n_stops", hover_name="route_id", hover_data=["route_long_name", "flags"]
                                    if "route_long_name" in p else ["flags"],
                                    title="Uploaded routes - clusters"), width="stretch")
         s = res["stops"]
-        st.plotly_chart(px.scatter_map(s, lat="latitude", lon="longitude", color="route_id", hover_name="stop_name",
-                                       zoom=10, height=480, map_style="carto-positron").update_layout(showlegend=False),
+        chart(st, px.scatter_map(s, lat="latitude", lon="longitude", color="route_id", hover_name="stop_name",
+                                       zoom=10, height=480, map_style=MAP_STYLE).update_layout(showlegend=False),
                         width="stretch")
         st.dataframe(p, hide_index=True, width="stretch")
         st.dataframe(res["overlap"], hide_index=True, width="stretch")
@@ -958,13 +999,320 @@ def page_pipeline_architecture():
     st.subheader("Last pipeline run")
     t = pd.Series(svc.manifest["stage_seconds"]).reset_index()
     t.columns = ["stage", "seconds"]
-    st.plotly_chart(px.bar(t, x="seconds", y="stage", orientation="h", title=f"Stage timings "
+    chart(st, px.bar(t, x="seconds", y="stage", orientation="h", title=f"Stage timings "
                            f"(total {svc.manifest['total_seconds'] / 60:.1f} min, built {svc.manifest['built_at_ist']})")
                     .update_layout(yaxis=dict(autorange="reversed")), width="stretch")
     st.subheader("Model figures")
     for k in ("k_selection", "clusters_pca", "confusion", "importance"):
         if k in figs:
             st.image(str(ROOT / figs[k]), width="stretch")
+
+
+# ====================================================================================================
+# PAGE: Ridership Insights
+# ====================================================================================================
+DOW_NAMES = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
+
+
+@st.cache_data(show_spinner="Aggregating hourly ridership ...", max_entries=16)
+def ridership_aggregates(start: str, end: str, boroughs: tuple, rtypes: tuple) -> dict:
+    """Aggregate the hourly history for the selected period / boroughs / route types into chart-ready tables."""
+    svc = get_service()
+    ri = svc.route_info[["route_id", "borough", "route_type", "route_long_name"]]
+    h = svc.history[["route_id", "date", "hour", "dow", "day_type", "is_holiday", "ridership", "transfers"]]
+    keep = ri
+    if boroughs:
+        keep = keep[keep["borough"].isin(boroughs)]
+    if rtypes:
+        keep = keep[keep["route_type"].isin(rtypes)]
+    h = h[h["route_id"].isin(keep["route_id"])]
+    full = h  # all dates for the selection (used for year-over-year and holiday baselines)
+    h = h[h["date"].between(pd.Timestamp(start), pd.Timestamp(end))]
+    out = {}
+    daily = h.groupby("date").agg(ridership=("ridership", "sum"), transfers=("transfers", "sum"),
+                                  is_holiday=("is_holiday", "max"), dow=("dow", "first")).reset_index()
+    daily["day"] = daily["dow"].map(dict(enumerate(DOW_NAMES)))
+    daily["7-day average"] = daily["ridership"].rolling(7, min_periods=1).mean()
+    out["daily"] = daily
+    # same weekday 52 weeks earlier (year-over-year)
+    fd = full.groupby("date")["ridership"].sum()
+    daily["last_year"] = (daily["date"] - pd.Timedelta(days=364)).map(fd)
+    out["yoy"] = daily.dropna(subset=["last_year"]).copy()
+    m = h.assign(month=h["date"].dt.to_period("M").dt.to_timestamp()).groupby("month").agg(
+        ridership=("ridership", "sum"), days=("date", "nunique")).reset_index()
+    m["avg_daily"] = m["ridership"] / m["days"]
+    m["mom_pct"] = m["avg_daily"].pct_change() * 100
+    out["monthly"] = m
+    n_days = h.groupby("day_type")["date"].nunique()
+    hp = h.groupby(["day_type", "hour"])["ridership"].sum().reset_index()
+    hp["avg_boardings"] = hp["ridership"] / hp["day_type"].map(n_days)
+    out["hourly"] = hp
+    hw = h.groupby(["dow", "hour"])["ridership"].sum() / h.groupby(["dow", "hour"])["date"].nunique()
+    out["heat"] = hw.unstack("hour").rename(index=dict(enumerate(DOW_NAMES)))
+    th = h.groupby("hour")[["transfers", "ridership"]].sum()
+    out["transfer_hour"] = (th["transfers"] / th["ridership"].replace(0, pd.NA)).astype(float).reset_index(name="rate")
+    hb = h.merge(keep[["route_id", "borough", "route_type"]], on="route_id")
+    bm = hb.assign(month=hb["date"].dt.to_period("M").dt.to_timestamp()).groupby(["month", "borough"])["ridership"].sum()
+    out["borough_month"] = bm.reset_index()
+    out["borough"] = hb.groupby("borough")["ridership"].sum().sort_values().reset_index()
+    out["rtype"] = hb.groupby("route_type")["ridership"].sum().reset_index()
+    n_all = h["date"].nunique() or 1
+    rt = hb.groupby(["route_id", "borough", "route_type"])["ridership"].sum().reset_index()
+    rt["avg_daily"] = rt["ridership"] / n_all
+    out["routes"] = rt.merge(keep[["route_id", "route_long_name"]], on="route_id").sort_values("ridership", ascending=False)
+    # movers: last 28 days vs previous 28 days within the selection
+    end_ts = h["date"].max()
+    last = h[h["date"] > end_ts - pd.Timedelta(days=28)].groupby("route_id")["ridership"].sum()
+    prev = h[(h["date"] <= end_ts - pd.Timedelta(days=28)) & (h["date"] > end_ts - pd.Timedelta(days=56))] \
+        .groupby("route_id")["ridership"].sum()
+    mv = pd.DataFrame({"last_28d": last, "prev_28d": prev}).dropna()
+    mv = mv[mv["prev_28d"] > 28 * 200]  # ignore tiny routes (< 200 riders/day)
+    mv["change_pct"] = (mv["last_28d"] / mv["prev_28d"] - 1) * 100
+    out["movers"] = mv.reset_index()
+    # holiday impact vs the average of the same weekday +/- 1 and 2 weeks (non-holidays)
+    hol = daily[daily["is_holiday"] == 1]
+    rows = []
+    for _, r in hol.iterrows():
+        refs = [fd.get(r["date"] + pd.Timedelta(days=7 * k)) for k in (-2, -1, 1, 2)]
+        refs = [x for x in refs if x is not None and not pd.isna(x)]
+        if refs:
+            base = sum(refs) / len(refs)
+            rows.append({"date": r["date"].date(), "day": r["day"], "ridership": r["ridership"],
+                         "typical_same_weekday": base, "impact_pct": (r["ridership"] / base - 1) * 100})
+    out["holidays"] = pd.DataFrame(rows)
+    out["totals"] = {
+        "boardings": float(h["ridership"].sum()), "days": int(n_all),
+        "transfers": float(h["transfers"].sum()),
+        "weekday_avg": float(daily.loc[daily["dow"] < 5, "ridership"].mean()) if (daily["dow"] < 5).any() else 0.0,
+        "weekend_avg": float(daily.loc[daily["dow"] >= 5, "ridership"].mean()) if (daily["dow"] >= 5).any() else 0.0,
+    }
+    return out
+
+
+@st.cache_data(show_spinner=False, max_entries=32)
+def route_ridership(route_id: str, start: str, end: str) -> pd.DataFrame:
+    """Hourly history of one route within the selected period."""
+    h = get_service().history
+    h = h[(h["route_id"] == route_id) & h["date"].between(pd.Timestamp(start), pd.Timestamp(end))]
+    return h[["date", "hour", "dow", "day_type", "ridership", "transfers", "trips", "occupancy"]].copy()
+
+
+def page_ridership_insights():
+    """Ridership Insights page."""
+    setup_page("Ridership Insights", "How many people ride, when, where and on which routes - trends, "
+                                     "patterns, growth and holiday effects from the hourly MTA data.", "👥")
+    svc = require_service()
+    ri = svc.route_info
+
+    c1, c2, c3 = st.columns([1.4, 1, 1])
+    rng = c1.date_input("Period (network local dates)", value=(svc.data_start.date(), svc.data_end.date()),
+                        min_value=svc.data_start.date(), max_value=svc.data_end.date())
+    if not isinstance(rng, (list, tuple)) or len(rng) != 2:
+        st.info("Select a start and an end date.")
+        st.stop()
+    boro = c2.multiselect("Borough", sorted(ri["borough"].unique()))
+    rtype = c3.multiselect("Route type", sorted(ri["route_type"].unique()))
+    start, end = str(rng[0]), str(rng[1])
+    A = ridership_aggregates(start, end, tuple(sorted(boro)), tuple(sorted(rtype)))
+    d, T = A["daily"], A["totals"]
+    if d.empty:
+        st.warning("No ridership for this selection.")
+        st.stop()
+    st.caption("Hourly MTA bus ridership (paid boardings). Hours are New York local time; "
+               "IST is 10 h 30 min ahead in winter (9 h 30 min in summer).")
+
+    hp = A["hourly"]
+    wk = hp[hp["day_type"] == "Weekday"]
+    peak = wk.loc[wk["avg_boardings"].idxmax()] if not wk.empty else hp.loc[hp["avg_boardings"].idxmax()]
+    yoy = A["yoy"]
+    yoy_pct = (yoy["ridership"].sum() / yoy["last_year"].sum() - 1) * 100 if not yoy.empty else None
+    k = st.columns(6)
+    k[0].metric("Total boardings", f"{T['boardings'] / 1e6:,.1f} M", help=f"{T['days']} days")
+    k[1].metric("Avg per day", f"{T['boardings'] / T['days']:,.0f}")
+    k[2].metric("Avg weekday", f"{T['weekday_avg']:,.0f}")
+    k[3].metric("Avg weekend day", f"{T['weekend_avg']:,.0f}",
+                f"{(T['weekend_avg'] / T['weekday_avg'] - 1) * 100:+.0f}% vs wkday" if T["weekday_avg"] else None)
+    k[4].metric("Weekday peak hour", f"{int(peak['hour']):02d}:00", f"{peak['avg_boardings'] / 1000:,.0f}k/h",
+                delta_color="off")
+    k[5].metric("Year-over-year", f"{yoy_pct:+.1f}%" if yoy_pct is not None else "n/a",
+                help="Same weekday 52 weeks earlier, over the dates where both years exist")
+
+    # ---- key insights
+    gap = d["ridership"] < 0.2 * d["ridership"].median()  # outages in the published data, not real quiet days
+    dv = d[~gap]
+    busiest = dv.loc[dv["ridership"].idxmax()]
+    quietest = dv.loc[dv["ridership"].idxmin()]
+    top = A["routes"].iloc[0]
+    mv = A["movers"].sort_values("change_pct")
+    dow_avg = dv.groupby("day")["ridership"].mean().reindex(DOW_NAMES).dropna()
+    lines = [
+        f"Busiest day: **{busiest['date']:%a %d %b %Y}** with **{busiest['ridership']:,.0f}** boardings; quietest: "
+        f"**{quietest['date']:%a %d %b %Y}** ({quietest['ridership']:,.0f}).",
+        f"Strongest weekday on average: **{dow_avg.idxmax()}** ({dow_avg.max():,.0f}/day); weakest: "
+        f"**{dow_avg.idxmin()}** ({dow_avg.min():,.0f}/day).",
+        f"Busiest route: **{top['route_id']} - {top['route_long_name']}** with **{top['avg_daily']:,.0f}** boardings/day "
+        f"({top['ridership'] / T['boardings']:.1%} of the selection).",
+        f"Transfers make up **{T['transfers'] / max(T['boardings'], 1):.1%}** of boardings.",
+    ]
+    if gap.any():
+        lines.append(f"**{int(gap.sum())}** day(s) look like gaps in the published data (e.g. "
+                     f"**{d.loc[gap, 'date'].iloc[0]:%d %b %Y}**, under 20% of a normal day) and are excluded "
+                     f"from the busiest/quietest figures.")
+    if len(mv) >= 2:
+        lines.append(f"Fastest growing route (last 28 vs previous 28 days): **{mv.iloc[-1]['route_id']}** "
+                     f"({mv.iloc[-1]['change_pct']:+.1f}%); largest decline: **{mv.iloc[0]['route_id']}** "
+                     f"({mv.iloc[0]['change_pct']:+.1f}%).")
+    if not A["holidays"].empty:
+        hmin = A["holidays"].loc[A["holidays"]["impact_pct"].idxmin()]
+        lines.append(f"Largest holiday dip: **{hmin['date']:%d %b %Y}** at **{hmin['impact_pct']:+.0f}%** vs a "
+                     f"typical {hmin['day']}.")
+    st.markdown("<div class='rr-insight'><b style='color:#fbbf24'>💡 Key insights</b><ul>" +
+                "".join(f"<li>{_md_bold(x)}</li>" for x in lines) + "</ul></div>", unsafe_allow_html=True)
+
+    tabs = st.tabs(["📈 Trends", "🕒 Time patterns", "🗺️ Boroughs & route types", "🚌 Routes",
+                    "🎉 Holidays", "🔎 Route drill-down"])
+    with tabs[0]:
+        st.subheader("Daily ridership trend")
+        f = go.Figure()
+        f.add_bar(x=d["date"], y=d["ridership"], name="Daily boardings", marker_color="#1e3a8a", opacity=.85)
+        f.add_scatter(x=d["date"], y=d["7-day average"], name="7-day average", line=dict(color="#fbbf24", width=3))
+        hol = d[d["is_holiday"] == 1]
+        f.add_scatter(x=hol["date"], y=hol["ridership"], mode="markers", name="Public holiday",
+                      marker=dict(color="#f43f5e", size=10, symbol="star"))
+        chart(st, f.update_layout(height=420, hovermode="x unified", legend=dict(orientation="h", y=1.08)),
+              width="stretch")
+        c1, c2 = st.columns(2)
+        with c1:
+            st.subheader("Monthly average per day")
+            m = A["monthly"]
+            fm = px.bar(m, x="month", y="avg_daily", text=m["mom_pct"].map(lambda v: "" if pd.isna(v) else f"{v:+.1f}%"),
+                        color="avg_daily", color_continuous_scale="Turbo", labels={"avg_daily": "boardings/day"})
+            chart(st, fm.update_traces(textposition="outside").update_layout(height=380, coloraxis_showscale=False),
+                  width="stretch")
+        with c2:
+            st.subheader("Year-over-year (same weekday, 52 weeks earlier)")
+            if yoy.empty:
+                st.info("No overlapping dates one year earlier for this period.")
+            else:
+                y = yoy.assign(this_year=yoy["ridership"].rolling(7, min_periods=1).mean(),
+                               previous_year=yoy["last_year"].rolling(7, min_periods=1).mean())
+                fy = px.line(y, x="date", y=["this_year", "previous_year"],
+                             labels={"value": "boardings/day (7-day avg)", "variable": ""},
+                             color_discrete_sequence=["#38bdf8", "#94a3b8"])
+                chart(st, fy.update_layout(height=380, legend=dict(orientation="h", y=1.1)), width="stretch")
+        st.subheader("Day-of-week distribution")
+        chart(st, px.box(d, x="day", y="ridership", color="day", category_orders={"day": DOW_NAMES}, points="all")
+              .update_layout(height=360, showlegend=False), width="stretch")
+    with tabs[1]:
+        st.subheader("Average hourly ridership by day type")
+        fh = px.line(hp, x="hour", y="avg_boardings", color="day_type", markers=True,
+                     color_discrete_map={"Weekday": "#38bdf8", "Saturday": "#fbbf24", "Sunday": "#22c55e"},
+                     labels={"hour": "Hour (New York local)", "avg_boardings": "avg boardings"})
+        chart(st, fh.update_layout(height=380, xaxis=dict(dtick=2)), width="stretch")
+        st.subheader("Hour x weekday heatmap")
+        chart(st, px.imshow(A["heat"], aspect="auto", color_continuous_scale="Inferno",
+                            labels=dict(x="Hour", y="", color="avg boardings")).update_layout(height=360),
+              width="stretch")
+        c1, c2 = st.columns(2)
+        with c1:
+            st.subheader("Calendar heatmap")
+            cal = d.assign(week=d["date"] - pd.to_timedelta(d["dow"], unit="D"))
+            pv = cal.pivot_table(index="day", columns="week", values="ridership").reindex(DOW_NAMES)
+            chart(st, px.imshow(pv, aspect="auto", color_continuous_scale="Viridis",
+                                labels=dict(x="Week starting", y="", color="boardings")).update_layout(height=340),
+                  width="stretch")
+        with c2:
+            st.subheader("Transfer share by hour")
+            chart(st, px.area(A["transfer_hour"], x="hour", y="rate", labels={"rate": "transfers / boardings"},
+                              color_discrete_sequence=["#a855f7"]).update_layout(height=340, yaxis_tickformat=".0%"),
+                  width="stretch")
+    with tabs[2]:
+        c1, c2 = st.columns([1.5, 1])
+        with c1:
+            st.subheader("Monthly ridership by borough")
+            chart(st, px.area(A["borough_month"], x="month", y="ridership", color="borough")
+                  .update_layout(height=420), width="stretch")
+        with c2:
+            st.subheader("Share by route type")
+            chart(st, px.pie(A["rtype"], names="route_type", values="ridership", hole=.55)
+                  .update_traces(textposition="inside", textinfo="percent+label")
+                  .update_layout(height=420, uniformtext_minsize=10, uniformtext_mode="hide"), width="stretch")
+        st.subheader("Total boardings by borough")
+        chart(st, px.bar(A["borough"], x="ridership", y="borough", orientation="h", color="ridership",
+                         color_continuous_scale="Blues").update_layout(height=380, coloraxis_showscale=False),
+              width="stretch")
+    with tabs[3]:
+        n = st.slider("Number of routes", 5, 40, 15, key="ri_n")
+        rt = A["routes"]
+        c1, c2 = st.columns(2)
+        with c1:
+            st.subheader(f"Top {n} routes by boardings/day")
+            chart(st, px.bar(rt.head(n), x="avg_daily", y="route_id", orientation="h", color="borough",
+                             hover_data=["route_long_name", "route_type"])
+                  .update_layout(height=520, yaxis=dict(autorange="reversed")), width="stretch")
+        with c2:
+            st.subheader("Biggest movers (last 28 vs previous 28 days)")
+            mvs = pd.concat([mv.head(n // 2), mv.tail(n - n // 2)]).drop_duplicates("route_id")
+            fmv = px.bar(mvs, x="change_pct", y="route_id", orientation="h",
+                         color=mvs["change_pct"] > 0, color_discrete_map={True: "#22c55e", False: "#f43f5e"},
+                         labels={"change_pct": "% change", "color": "growing"})
+            chart(st, fmv.update_layout(height=520, showlegend=False), width="stretch")
+        st.subheader("Ridership treemap (borough → route)")
+        chart(st, px.treemap(rt, path=["borough", "route_id"], values="ridership", color="avg_daily",
+                             color_continuous_scale="Turbo").update_layout(height=520, margin=dict(t=30, l=0, r=0, b=0)),
+              width="stretch")
+        st.dataframe(rt.head(60), hide_index=True, width="stretch",
+                     column_config={"ridership": st.column_config.NumberColumn("boardings", format="%d"),
+                                    "avg_daily": st.column_config.ProgressColumn(
+                                        "boardings/day", format="%d", min_value=0, max_value=float(rt["avg_daily"].max()))})
+    with tabs[4]:
+        st.subheader("Holiday impact vs a typical same weekday")
+        hd = A["holidays"]
+        if hd.empty:
+            st.info("No public holidays in the selected period.")
+        else:
+            fh = px.bar(hd, x=hd["date"].astype(str), y="impact_pct", color="impact_pct",
+                        color_continuous_scale="RdYlGn", range_color=[-60, 20], hover_data=["day", "ridership",
+                                                                                           "typical_same_weekday"],
+                        labels={"x": "holiday", "impact_pct": "% vs typical"})
+            chart(st, fh.update_layout(height=400), width="stretch")
+            st.dataframe(hd, hide_index=True, width="stretch",
+                         column_config={"ridership": st.column_config.NumberColumn(format="%d"),
+                                        "typical_same_weekday": st.column_config.NumberColumn(format="%d"),
+                                        "impact_pct": st.column_config.NumberColumn("% impact", format="%.1f")})
+    with tabs[5]:
+        rid = st.selectbox("Route", A["routes"]["route_id"], format_func=svc.route_label, key="ri_route")
+        r = route_ridership(rid, start, end)
+        rd = r.groupby("date")["ridership"].sum().reset_index()
+        share = rd["ridership"].sum() / max(T["boardings"], 1)
+        k = st.columns(4)
+        k[0].metric("Boardings", f"{rd['ridership'].sum():,.0f}")
+        k[1].metric("Avg per day", f"{rd['ridership'].mean():,.0f}")
+        k[2].metric("Share of selection", f"{share:.2%}")
+        k[3].metric("Mean occupancy", f"{r['occupancy'].mean():.2f}")
+        st.subheader(f"{rid}: daily ridership")
+        rd["7-day average"] = rd["ridership"].rolling(7, min_periods=1).mean()
+        chart(st, px.line(rd, x="date", y=["ridership", "7-day average"],
+                          color_discrete_sequence=["#1e40af", "#fbbf24"]).update_layout(height=360), width="stretch")
+        c1, c2 = st.columns(2)
+        with c1:
+            st.subheader("Hourly profile by day type")
+            rp = r.groupby(["day_type", "hour"])["ridership"].mean().reset_index()
+            chart(st, px.line(rp, x="hour", y="ridership", color="day_type", markers=True,
+                              color_discrete_map={"Weekday": "#38bdf8", "Saturday": "#fbbf24", "Sunday": "#22c55e"})
+                  .update_layout(height=360), width="stretch")
+        with c2:
+            st.subheader("Average day of week")
+            rw = r.groupby(["date", "dow"])["ridership"].sum().reset_index().groupby("dow")["ridership"].mean()
+            rw.index = rw.index.map(dict(enumerate(DOW_NAMES)))
+            chart(st, px.bar(rw.reset_index(), x="dow", y="ridership", color="ridership",
+                             color_continuous_scale="Teal").update_layout(height=360, coloraxis_showscale=False),
+                  width="stretch")
+
+
+def _md_bold(text: str) -> str:
+    """Convert **bold** markdown to <b> tags for use inside raw HTML blocks."""
+    return re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", text)
 
 
 # ====================================================================================================
@@ -980,6 +1328,7 @@ def run_app() -> None:
             st.Page(page_best_route, title="Best Route Today (Live)", icon=":material/emoji_events:", url_path="best_route")
         ],
         "Analysis": [
+            st.Page(page_ridership_insights, title="Ridership Insights", icon=":material/groups:", url_path="ridership_insights"),
             st.Page(page_productivity_ranking, title="Productivity Ranking", icon=":material/leaderboard:", url_path="productivity_ranking"),
             st.Page(page_route_comparison, title="Route Comparison", icon=":material/compare_arrows:", url_path="route_comparison"),
             st.Page(page_historical_replay, title="Historical Replay", icon=":material/history:", url_path="historical_replay"),

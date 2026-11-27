@@ -233,7 +233,7 @@ H("1. Executive Summary")
 P("RouteRanker is an end-to-end machine-learning system that analyses public bus transit data, identifies "
   "under-performing and overcrowded routes, recommends optimisation actions (frequency changes, merging, "
   "splitting) and predicts the best route for any selected date and time. Results are delivered through a "
-  "Streamlit dashboard (11 pages) and a FastAPI REST backend, both running on localhost. All user-facing dates "
+  "Streamlit dashboard (12 pages) and a FastAPI REST backend, both running on localhost. All user-facing dates "
   "and times are shown in Indian Standard Time (IST).")
 T(["Item", "Result"], [
     ["Data granularity", "**Hourly** - boardings per route per clock hour (daily = sum of hours)"],
@@ -469,7 +469,10 @@ P("A regression model predicts log1p(boardings) for any route, date and hour, en
 T(["Model", "MAE", "RMSE", "R²", "WAPE"],
   [[m, f(fc[m]["mae"], 2), f(fc[m]["rmse"], 2), f(fc[m]["r2"]), f"{fc[m]['wape']:.1%}"]
    for m in ("SeasonalProfileBaseline", "RandomForest", "XGBoost")], [5.6, 2.6, 2.6, 2.6, 3.2])
-P(f"Selected forecaster: **{fc['best']}** (lowest MAE). XGBoost: 1,500 max rounds, early stopping 60, depth 9, "
+P(f"Selected forecaster: **{fc['best']}**. Selection rule: " + fc.get("selection_rule", "lowest MAE") +
+  (f" (Random Forest ≈ {fc['RandomForest'].get('model_size_mb', 0):,.0f} MB vs XGBoost ≈ "
+   f"{fc['XGBoost'].get('model_size_mb', 0):,.0f} MB in memory)." if fc['RandomForest'].get('model_size_mb') else ".")
+  + " XGBoost: 1,500 max rounds, early stopping 60, depth 9, "
   "learning-rate 0.05, subsample/colsample 0.8, L2 2.0. Random Forest: 150 trees, depth 22, max_features 0.5 "
   "on a 500k-row sample.")
 IMG("importance", "Figure 8.4 - Top features (classifier and forecaster)")
@@ -552,6 +555,7 @@ T(["Pipeline stage", "Seconds"], [[k, v] for k, v in st.items()], [10, 6.6])
 H("12. Frontend Development and UI/UX")
 T(["Page", "What it does"], [
     ["Network Overview", "KPI tiles, route map coloured by segment/predicted status/borough/type, segments table, today's forecast curve (IST hover), class mix by hour"],
+    ["Ridership Insights", "KPIs and auto-generated key insights; daily trend with 7-day average and holidays, monthly averages, year-over-year (same weekday 52 weeks earlier), day-of-week box plot, hourly profile by day type, hour x weekday and calendar heatmaps, transfer share by hour, borough and route-type breakdowns, top routes, biggest movers, treemap, holiday impact, single-route drill-down"],
     ["Best Route Today (Live)", "IST date & time picker, candidate set (journey A→B, borough/type, manual), weight presets; winner card, explanation, radar & score charts, hourly forecast, back-test validation; auto-refresh every 5 min for today"],
     ["Productivity Ranking", "league table by forecast date or historical average, top/bottom N, efficiency-vs-comfort bubble chart, CSV export"],
     ["Route Comparison", "2-6 routes: indicator table, radar, map, hourly forecasts, occupancy, speed, trips, history, weekday profile, class mix"],
@@ -564,7 +568,9 @@ T(["Page", "What it does"], [
     ["Pipeline & Architecture", "architecture & pipeline diagrams, stage timings, model figures"],
 ], [4.2, 12.4], size=8.5)
 P("UI/UX principles applied:")
-B(["Consistent gradient hero header per page, metric tiles at the top, details in tabs and expanders "
+B(["Black application background with highlighted (amber) section headings and accent-bordered metric "
+   "tiles; every Plotly chart uses one shared black template and maps use a dark basemap.",
+   "Consistent gradient hero header per page, metric tiles at the top, details in tabs and expanders "
    "(progressive disclosure).",
    "Colour semantics fixed app-wide: grey = underutilised, green = balanced, red = overcrowded.",
    "Every chart is interactive (Plotly hover, zoom, legend toggle); tables use progress-bar columns.",
@@ -574,6 +580,7 @@ B(["Consistent gradient hero header per page, metric tiles at the top, details i
 
 SCREENS = ROOT / "reports" / "figures" / "screens"
 shots = [("network_overview", "Network Overview"), ("best_route", "Best Route Today (Live) - IST date/time selection"),
+         ("ridership_insights", "Ridership Insights"),
          ("productivity_ranking", "Productivity Ranking"), ("route_comparison", "Route Comparison"),
          ("historical_replay", "Historical Replay"), ("scenario_simulator", "Scenario Simulator"),
          ("recommendations", "Optimisation Actions"), ("model_performance", "Model Performance"),
@@ -643,7 +650,7 @@ T(["Milestone / week", "Delivered"], [
     ["M2 W4 - scaling, encoding, train/validation split", "backend/main.py §5"],
     ["M3 W5 - KMeans, DBSCAN, XGBoost, Random Forest, evaluation", "backend/main.py §6-7, Model Performance page"],
     ["M3 W6 - inference, merge/split/frequency suggestions, current vs optimised", "backend/main.py §8-9, Optimisation Actions page"],
-    ["M4 W7 - Streamlit dashboard, GTFS upload, clusters, scenarios", "frontend/main.py (11 pages), GTFS analyser, Scenario Simulator"],
+    ["M4 W7 - Streamlit dashboard, GTFS upload, clusters, scenarios", "frontend/main.py (12 pages), GTFS analyser, Scenario Simulator"],
     ["M4 W8 - architecture docs, recommendations", "architecture & pipeline diagrams, README, this report"],
 ], [6.6, 10.0], size=8.5)
 
