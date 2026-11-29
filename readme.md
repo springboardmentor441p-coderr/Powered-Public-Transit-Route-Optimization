@@ -1,8 +1,4 @@
-# RouteRanker (CTA v3.8): Chicago Transit Authority Demand Forecasting & Schedule Optimization Platform
-
-**Author:** Md Zaid Hamid Khan  
-**Program:** Infosys Springboard Virtual Internship  
-**Domain:** Transit Data Engineering, Unsupervised Route Profiling & Time-Series Demand Forecasting  
+# RouteRanker (CTA v3.8): Chicago Transit Authority Demand Forecasting & Schedule Optimization Platform 
 
 ---
 
