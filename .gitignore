@@ -12,3 +12,17 @@ venv/
 
 # Logs
 *.log
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Visual Studio workspace files
+.vs/
+
+# Extracted GTFS feed files (retain original archives)
+data/gtfs/extracted/
+
+# Large trained model artifact (retain locally)
+models/*.joblib

@@ -1,19 +1,38 @@
 
+import json
+from pathlib import Path
+
+import joblib
+import numpy as np
 import pandas as pd
 
 from sklearn.compose import ColumnTransformer
 from sklearn.ensemble import RandomForestRegressor, ExtraTreesRegressor
-from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
+from sklearn.metrics import (
+    mean_absolute_error,
+    mean_squared_error,
+    r2_score
+)
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder
 
 
+# ============================================================
+# 1. CONFIGURATION
+# ============================================================
+
 INPUT_FILE = "data/demand_forecasting_features.csv"
 
-VALIDATION_FILE = "data/model_validation_results_v2.csv"
-PREDICTIONS_FILE = "data/demand_forecasting_predictions_v2.csv"
-COMPARISON_FILE = "data/model_comparison_results_v2.csv"
-ROUTE_RESULTS_FILE = "data/model_performance_by_route_v2.csv"
+VALIDATION_FILE = "data/model_validation_results_availability_v1.csv"
+PREDICTIONS_FILE = "data/demand_forecasting_predictions_availability_v1.csv"
+COMPARISON_FILE = "data/model_comparison_results_availability_v1.csv"
+ROUTE_RESULTS_FILE = "data/model_performance_by_route_availability_v1.csv"
+
+MODEL_DIR = Path("models")
+MODEL_FILE = MODEL_DIR / "extra_trees_demand_model.joblib"
+METADATA_FILE = MODEL_DIR / "demand_model_metadata.json"
+
+PUBLICATION_DELAY_DAYS = 7
 
 FEATURES = [
     "bus_route",
@@ -22,51 +41,82 @@ FEATURES = [
     "day_of_month",
     "month",
     "is_weekend",
-    "demand_previous_hour",
-    "demand_previous_day",
-    "demand_previous_week"
+    "demand_latest_available",
+    "historical_observation_age_hours"
+]
+
+CATEGORICAL_FEATURES = [
+    "bus_route"
+]
+
+NUMERIC_FEATURES = [
+    feature for feature in FEATURES
+    if feature not in CATEGORICAL_FEATURES
 ]
 
 TARGET = "total_passengers"
-RANDOM_STATE = 42
 
+
+# ============================================================
+# 2. METRIC FUNCTION
+# ============================================================
 
 def calculate_metrics(actual, predicted):
 
+    actual = np.asarray(actual, dtype=float)
+    predicted = np.asarray(predicted, dtype=float)
+
     mae = mean_absolute_error(actual, predicted)
 
-    rmse = mean_squared_error(actual, predicted) ** 0.5
-
-    total_actual = actual.sum()
-
-    wape = (
-        abs(actual - predicted).sum() / total_actual * 100
-        if total_actual != 0 else 0
+    rmse = np.sqrt(
+        mean_squared_error(actual, predicted)
     )
+
+    total_actual = np.sum(np.abs(actual))
+
+    if total_actual == 0:
+        wape = np.nan
+    else:
+        wape = (
+            np.sum(np.abs(actual - predicted))
+            / total_actual
+        ) * 100
 
     r2 = r2_score(actual, predicted)
 
     return {
-        "mae": round(mae, 2),
-        "rmse": round(rmse, 2),
-        "wape_percent": round(wape, 2),
-        "r2": round(r2, 4)
+        "mae": mae,
+        "rmse": rmse,
+        "wape_percent": wape,
+        "r2": r2
     }
 
+
+# ============================================================
+# 3. PREPROCESSOR
+# ============================================================
 
 def create_preprocessor():
 
     return ColumnTransformer(
         transformers=[
             (
-                "route",
+                "categorical",
                 OneHotEncoder(handle_unknown="ignore"),
-                ["bus_route"]
+                CATEGORICAL_FEATURES
+            ),
+            (
+                "numeric",
+                "passthrough",
+                NUMERIC_FEATURES
             )
-        ],
-        remainder="passthrough"
+        ]
     )
 
+
+# ============================================================
+# 4. MODEL DEFINITIONS
+# ============================================================
 
 def create_models():
 
@@ -75,7 +125,7 @@ def create_models():
             n_estimators=100,
             max_depth=15,
             min_samples_split=5,
-            random_state=RANDOM_STATE,
+            random_state=42,
             n_jobs=-1
         ),
 
@@ -83,115 +133,314 @@ def create_models():
             n_estimators=100,
             max_depth=15,
             min_samples_split=5,
-            random_state=RANDOM_STATE,
+            random_state=42,
             n_jobs=-1
         )
     }
 
 
-print("PASSENGER-DEMAND MODEL TRAINING AND EVALUATION")
-print("=" * 65)
+# ============================================================
+# 5. LOAD DATA
+# ============================================================
 
-
-# 1. Load dataset
+print("\nAVAILABILITY-AWARE PASSENGER-DEMAND MODEL EVALUATION")
+print("=" * 70)
 
 df = pd.read_csv(INPUT_FILE)
 
-df["timestamp"] = pd.to_datetime(df["timestamp"])
+required_columns = list(set(
+    FEATURES
+    + [
+        TARGET,
+        "timestamp",
+        "forecast_issue_time",
+        "historical_observation_time",
+        "observation_available_time"
+    ]
+))
+
+missing_columns = [
+    column for column in required_columns
+    if column not in df.columns
+]
+
+if missing_columns:
+    raise ValueError(
+        f"Missing required columns: {missing_columns}"
+    )
+
+datetime_columns = [
+    "timestamp",
+    "forecast_issue_time",
+    "historical_observation_time",
+    "observation_available_time"
+]
+
+for column in datetime_columns:
+    df[column] = pd.to_datetime(
+        df[column],
+        errors="coerce"
+    )
+
+if df[datetime_columns].isna().any().any():
+    raise ValueError(
+        "Missing or invalid timestamps detected."
+    )
 
 df = df.sort_values(
     ["timestamp", "bus_route"]
 ).reset_index(drop=True)
 
 
-# 2. Chronological 70/15/15 split
+# ============================================================
+# 6. AVAILABILITY POLICY VALIDATION
+# ============================================================
 
-timestamps = sorted(df["timestamp"].unique())
+print("\nAVAILABILITY POLICY VALIDATION")
+print("-" * 70)
 
-total_timestamps = len(timestamps)
+expected_availability = (
+    df["historical_observation_time"]
+    + pd.Timedelta(hours=1)
+    + pd.Timedelta(days=PUBLICATION_DELAY_DAYS)
+)
 
-train_end = int(total_timestamps * 0.70)
+df["calculated_historical_age"] = (
+    df["forecast_issue_time"]
+    - df["historical_observation_time"]
+).dt.total_seconds() / 3600
 
-validation_end = int(total_timestamps * 0.85)
+df["calculated_availability_age"] = (
+    df["forecast_issue_time"]
+    - df["observation_available_time"]
+).dt.total_seconds() / 3600
 
-train_end_timestamp = timestamps[train_end]
+if not (
+    df["forecast_issue_time"] == df["timestamp"]
+).all():
+    raise ValueError(
+        "Forecast issue time does not match target timestamp."
+    )
 
-validation_end_timestamp = timestamps[validation_end]
+if not (
+    df["observation_available_time"] == expected_availability
+).all():
+    raise ValueError(
+        "Historical observation availability timestamp mismatch."
+    )
 
+if not (
+    df["observation_available_time"]
+    <= df["forecast_issue_time"]
+).all():
+    raise ValueError(
+        "Unavailable historical observations detected."
+    )
+
+if not (
+    df["historical_observation_age_hours"]
+    >= 169
+).all():
+    raise ValueError(
+        "Historical observation age below 169 hours."
+    )
+
+if not np.allclose(
+    df["historical_observation_age_hours"],
+    df["calculated_historical_age"],
+    atol=0.001
+):
+    raise ValueError(
+        "Historical observation age calculation mismatch."
+    )
+
+duplicate_count = df.duplicated(
+    subset=["timestamp", "bus_route"]
+).sum()
+
+if duplicate_count != 0:
+    raise ValueError(
+        f"Duplicate route-hour records: {duplicate_count}"
+    )
+
+unavailable_count = (
+    df["observation_available_time"]
+    > df["forecast_issue_time"]
+).sum()
+
+if unavailable_count != 0:
+    raise ValueError(
+        f"Unavailable observations: {unavailable_count}"
+    )
+
+if df[FEATURES + [TARGET]].isna().any().any():
+    raise ValueError(
+        "Missing values found in model features or target."
+    )
+
+print(
+    "Publication delay assumption:",
+    PUBLICATION_DELAY_DAYS,
+    "days"
+)
+
+print(
+    "Forecast issue time: Beginning of target hour"
+)
+
+print(
+    "Minimum historical age:",
+    df["historical_observation_age_hours"].min(),
+    "hours"
+)
+
+print(
+    "Maximum historical age:",
+    df["historical_observation_age_hours"].max(),
+    "hours"
+)
+
+print(
+    "Unavailable historical observations:",
+    unavailable_count
+)
+
+print(
+    "Duplicate route-hour records:",
+    duplicate_count
+)
+
+print("AVAILABILITY VALIDATION: PASSED")
+
+print("\nRecords:", len(df))
+print("Routes:", df["bus_route"].nunique())
+
+
+# ============================================================
+# 7. CHRONOLOGICAL TRAIN / VALIDATION / TEST SPLIT
+# ============================================================
+
+unique_timestamps = np.sort(
+    df["timestamp"].unique()
+)
+
+number_of_timestamps = len(unique_timestamps)
+
+train_end = int(number_of_timestamps * 0.70)
+
+validation_end = (
+    train_end
+    + int(number_of_timestamps * 0.15)
+)
+
+train_timestamps = unique_timestamps[:train_end]
+
+validation_timestamps = unique_timestamps[
+    train_end:validation_end
+]
+
+test_timestamps = unique_timestamps[
+    validation_end:
+]
 
 train = df[
-    df["timestamp"] < train_end_timestamp
+    df["timestamp"].isin(train_timestamps)
 ].copy()
 
 validation = df[
-    (df["timestamp"] >= train_end_timestamp) &
-    (df["timestamp"] < validation_end_timestamp)
+    df["timestamp"].isin(validation_timestamps)
 ].copy()
 
 test = df[
-    df["timestamp"] >= validation_end_timestamp
+    df["timestamp"].isin(test_timestamps)
 ].copy()
 
-
 print("\nDATA SPLIT")
-print("-" * 65)
+print("-" * 70)
 
-for name, section in [
+for name, part in [
     ("Training", train),
     ("Validation", validation),
     ("Testing", test)
 ]:
 
-    print(f"{name} records:", len(section))
+    print(f"{name} records:", len(part))
 
     print(
         f"{name} dates:",
-        section["timestamp"].min(),
+        part["timestamp"].min(),
         "to",
-        section["timestamp"].max()
+        part["timestamp"].max()
     )
 
-print("\nUnique timestamps:", total_timestamps)
+print(
+    "Unique timestamps:",
+    number_of_timestamps
+)
+
+if (
+    train["timestamp"].max()
+    >= validation["timestamp"].min()
+):
+    raise ValueError("Training and validation periods overlap.")
+
+if (
+    validation["timestamp"].max()
+    >= test["timestamp"].min()
+):
+    raise ValueError("Validation and test periods overlap.")
 
 
-# 3. Prepare training and validation data
+# ============================================================
+# 8. PREPARE FEATURES AND TARGET
+# ============================================================
 
 X_train = train[FEATURES]
-
 y_train = train[TARGET]
 
 X_validation = validation[FEATURES]
-
 y_validation = validation[TARGET]
 
+X_combined = pd.concat(
+    [X_train, X_validation],
+    axis=0
+)
 
-# 4. Train and compare candidate models
+y_combined = pd.concat(
+    [y_train, y_validation],
+    axis=0
+)
+
+
+# ============================================================
+# 9. TRAIN AND COMPARE MODELS
+# ============================================================
 
 validation_results = []
 
-trained_models = {}
+models = create_models()
 
-for model_name, model in create_models().items():
+for model_name, estimator in models.items():
 
     print(f"\nTraining {model_name}...")
 
-    pipeline = Pipeline([
+    model_pipeline = Pipeline([
         ("preprocessor", create_preprocessor()),
-        ("model", model)
+        ("model", estimator)
     ])
 
-    pipeline.fit(X_train, y_train)
+    model_pipeline.fit(
+        X_train,
+        y_train
+    )
 
-    predictions = pipeline.predict(X_validation)
-
-    predictions = pd.Series(
-        predictions,
-        index=validation.index
+    validation_predictions = model_pipeline.predict(
+        X_validation
     )
 
     metrics = calculate_metrics(
         y_validation,
-        predictions
+        validation_predictions
     )
 
     validation_results.append({
@@ -199,12 +448,10 @@ for model_name, model in create_models().items():
         **metrics
     })
 
-    trained_models[model_name] = model
 
-
-# 5. Save validation comparison
-
-validation_df = pd.DataFrame(validation_results)
+validation_df = pd.DataFrame(
+    validation_results
+)
 
 validation_df = validation_df.sort_values(
     "mae"
@@ -216,48 +463,28 @@ validation_df.to_csv(
 )
 
 print("\nVALIDATION RESULTS")
-print("-" * 65)
+print("-" * 70)
 
-print(validation_df.to_string(index=False))
+print(
+    validation_df.round(4).to_string(index=False)
+)
 
-
-# 6. Select the best model
-
-best_model_name = validation_df.loc[
-    validation_df["mae"].idxmin(),
-    "model"
-]
+best_model_name = validation_df.iloc[0]["model"]
 
 print("\nSelected model:", best_model_name)
-
 print("Selection criterion: Lowest validation MAE")
 
 
-# 7. Combine training and validation data
-
-combined_train = pd.concat(
-    [train, validation],
-    ignore_index=True
-)
-
-X_combined = combined_train[FEATURES]
-
-y_combined = combined_train[TARGET]
-
+# ============================================================
+# 10. RETRAIN SELECTED MODEL
+# ============================================================
 
 print("\nRETRAINING SELECTED MODEL")
-print("-" * 65)
-
-print("Selected model:", best_model_name)
-
-print("Combined training records:", len(combined_train))
-
-
-# 8. Retrain selected model on combined data
+print("-" * 70)
 
 final_model = Pipeline([
     ("preprocessor", create_preprocessor()),
-    ("model", trained_models[best_model_name])
+    ("model", create_models()[best_model_name])
 ])
 
 final_model.fit(
@@ -266,20 +493,80 @@ final_model.fit(
 )
 
 
-# 9. Evaluate on untouched test data
+# ============================================================
+# 10A. SAVE FINAL TRAINED MODEL
+# ============================================================
+
+MODEL_DIR.mkdir(
+    parents=True,
+    exist_ok=True
+)
+
+joblib.dump(
+    final_model,
+    MODEL_FILE
+)
+
+metadata = {
+    "model_name": best_model_name,
+    "model_file": str(MODEL_FILE),
+    "target": TARGET,
+    "features": FEATURES,
+    "categorical_features": CATEGORICAL_FEATURES,
+    "numeric_features": NUMERIC_FEATURES,
+    "publication_delay_assumption_days": PUBLICATION_DELAY_DAYS,
+    "forecast_issue_time_definition": "Beginning of target hour",
+    "minimum_historical_observation_age_hours": 169,
+    "training_records": int(len(train)),
+    "validation_records": int(len(validation)),
+    "retraining_records": int(len(X_combined)),
+    "test_records": int(len(test)),
+    "training_start": str(train["timestamp"].min()),
+    "training_end": str(train["timestamp"].max()),
+    "validation_start": str(validation["timestamp"].min()),
+    "validation_end": str(validation["timestamp"].max()),
+    "test_start": str(test["timestamp"].min()),
+    "test_end": str(test["timestamp"].max()),
+    "validation_selection_criterion": "Lowest validation MAE",
+    "publication_delay_note": (
+        "Seven-day delay is an experimental assumption, "
+        "not a verified MTA publication guarantee."
+    )
+}
+
+with open(
+    METADATA_FILE,
+    "w",
+    encoding="utf-8"
+) as metadata_file:
+
+    json.dump(
+        metadata,
+        metadata_file,
+        indent=4
+    )
+
+print("\nSAVED MODEL")
+print("-" * 70)
+print("Model:", MODEL_FILE)
+print("Metadata:", METADATA_FILE)
+
+
+# ============================================================
+# 11. TEST EVALUATION
+# ============================================================
 
 X_test = test[FEATURES]
-
 y_test = test[TARGET]
 
-test_predictions = final_model.predict(X_test)
-
 test_predictions = pd.Series(
-    test_predictions,
+    final_model.predict(X_test),
     index=test.index
 )
 
-baseline_predictions = test["demand_previous_week"]
+baseline_predictions = test[
+    "demand_latest_available"
+]
 
 model_metrics = calculate_metrics(
     y_test,
@@ -291,21 +578,15 @@ baseline_metrics = calculate_metrics(
     baseline_predictions
 )
 
-
-# 10. Overall test comparison
-
 comparison_df = pd.DataFrame([
-
     {
         "model": best_model_name,
         **model_metrics
     },
-
     {
-        "model": "Previous Week Baseline",
+        "model": "Latest Available Demand Baseline",
         **baseline_metrics
     }
-
 ])
 
 comparison_df.to_csv(
@@ -313,29 +594,78 @@ comparison_df.to_csv(
     index=False
 )
 
+improvement = (
+    (
+        baseline_metrics["mae"]
+        - model_metrics["mae"]
+    )
+    / baseline_metrics["mae"]
+) * 100
+
 print("\nFINAL TEST RESULTS")
-print("-" * 65)
+print("-" * 70)
 
-print(comparison_df.to_string(index=False))
+print(
+    comparison_df.round(4).to_string(index=False)
+)
+
+print(
+    f"\nMAE improvement over baseline: {improvement:.2f} %"
+)
 
 
-# 11. Save test predictions
+# ============================================================
+# 12. SAVE TEST PREDICTIONS AND PROVENANCE
+# ============================================================
 
 prediction_df = test[
-    ["timestamp", "bus_route", TARGET]
+    [
+        "timestamp",
+        "forecast_issue_time",
+        "bus_route",
+        "historical_observation_time",
+        "observation_available_time",
+        "historical_observation_age_hours"
+    ]
 ].copy()
 
-prediction_df = prediction_df.rename(
-    columns={
-        TARGET: "actual_passengers"
-    }
+prediction_df["actual_passengers"] = y_test
+
+prediction_df["baseline_predictions"] = (
+    baseline_predictions
+)
+
+prediction_df["target_period_end"] = (
+    prediction_df["timestamp"]
+    + pd.Timedelta(hours=1)
 )
 
 prediction_df["selected_model"] = best_model_name
 
-prediction_df["predicted_passengers"] = test_predictions
+prediction_df["predicted_passengers"] = (
+    test_predictions
+)
 
-prediction_df["baseline_predictions"] = baseline_predictions
+prediction_df[
+    "publication_delay_assumption_days"
+] = PUBLICATION_DELAY_DAYS
+
+prediction_df = prediction_df[
+    [
+        "timestamp",
+        "forecast_issue_time",
+        "bus_route",
+        "actual_passengers",
+        "historical_observation_time",
+        "observation_available_time",
+        "historical_observation_age_hours",
+        "baseline_predictions",
+        "target_period_end",
+        "selected_model",
+        "predicted_passengers",
+        "publication_delay_assumption_days"
+    ]
+]
 
 prediction_df.to_csv(
     PREDICTIONS_FILE,
@@ -343,7 +673,9 @@ prediction_df.to_csv(
 )
 
 
-# 12. Route-wise test evaluation
+# ============================================================
+# 13. ROUTE-WISE TEST EVALUATION
+# ============================================================
 
 route_results = []
 
@@ -396,30 +728,31 @@ route_df = route_df.sort_values(
     "model_mae"
 ).reset_index(drop=True)
 
-
 route_df.to_csv(
     ROUTE_RESULTS_FILE,
     index=False
 )
 
-
 print("\nROUTE-WISE TEST PERFORMANCE")
-print("-" * 65)
+print("-" * 70)
 
-print(route_df.to_string(index=False))
+print(
+    route_df.round(4).to_string(index=False)
+)
 
 
-# 13. Output summary
+# ============================================================
+# 14. OUTPUT SUMMARY
+# ============================================================
 
 print("\nOUTPUT FILES")
-print("-" * 65)
+print("-" * 70)
 
 print("Validation results:", VALIDATION_FILE)
-
 print("Test predictions:", PREDICTIONS_FILE)
-
 print("Model comparison:", COMPARISON_FILE)
-
 print("Route-wise performance:", ROUTE_RESULTS_FILE)
+print("Trained model:", MODEL_FILE)
+print("Model metadata:", METADATA_FILE)
 
-print("\nMODEL TRAINING AND EVALUATION COMPLETED.")
+print("\nAvailability-aware model evaluation completed.")

@@ -1,0 +1,2 @@
+records,model_prediction_count,model_coverage_percent,baseline_prediction_count,baseline_coverage_percent,model_mae,model_rmse,model_wape_percent,model_mean_error,baseline_mae,baseline_rmse,baseline_wape_percent,mae_improvement_percent
+17168,17168,100.0,17168,100.0,63.77033235191074,100.06551808397026,11.926648297706237,22.069671093358558,142.1085740913327,220.72899875192647,26.577860280276095,55.12562647280821

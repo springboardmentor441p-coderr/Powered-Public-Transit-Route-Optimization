@@ -1,0 +1,42 @@
+{
+    "model_name": "Extra Trees",
+    "model_file": "models\\extra_trees_demand_model.joblib",
+    "target": "total_passengers",
+    "features": [
+        "bus_route",
+        "hour",
+        "day_of_week",
+        "day_of_month",
+        "month",
+        "is_weekend",
+        "demand_latest_available",
+        "historical_observation_age_hours"
+    ],
+    "categorical_features": [
+        "bus_route"
+    ],
+    "numeric_features": [
+        "hour",
+        "day_of_week",
+        "day_of_month",
+        "month",
+        "is_weekend",
+        "demand_latest_available",
+        "historical_observation_age_hours"
+    ],
+    "publication_delay_assumption_days": 7,
+    "forecast_issue_time_definition": "Beginning of target hour",
+    "minimum_historical_observation_age_hours": 169,
+    "training_records": 80096,
+    "validation_records": 17160,
+    "retraining_records": 97256,
+    "test_records": 17168,
+    "training_start": "2025-01-08 01:00:00",
+    "training_end": "2026-03-07 04:00:00",
+    "validation_start": "2026-03-07 05:00:00",
+    "validation_end": "2026-06-04 13:00:00",
+    "test_start": "2026-06-04 14:00:00",
+    "test_end": "2026-09-01 23:00:00",
+    "validation_selection_criterion": "Lowest validation MAE",
+    "publication_delay_note": "Seven-day delay is an experimental assumption, not a verified MTA publication guarantee."
+}

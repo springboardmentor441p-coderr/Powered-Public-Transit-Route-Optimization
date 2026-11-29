@@ -1,0 +1,6 @@
+service_id,monday,tuesday,wednesday,thursday,friday,saturday,sunday,start_date,end_date
+UP_D6-Weekday-SDon,1,1,1,1,1,0,0,20261009,20261223
+UP_D6-Saturday,0,0,0,0,0,1,0,20261010,20270102
+UP_D6-Sunday,0,0,0,0,0,0,1,20261011,20270101
+UP_O6-Weekday,1,1,1,1,1,0,0,20261012,20261231
+UP_D6-Weekday,1,1,1,1,1,0,0,20261103,20261111

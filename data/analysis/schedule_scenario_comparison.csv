@@ -1,0 +1,5 @@
+adjustment_rate_percent,adjusted_hours,mean_absolute_gap,mean_positive_gap,positive_gap_hours,high_gap_hours
+0.0,0,22.87,11.44,209,30
+5.0,30,22.44,11.22,209,22
+10.0,30,22.01,11.01,209,15
+15.0,30,21.6,10.8,210,13
