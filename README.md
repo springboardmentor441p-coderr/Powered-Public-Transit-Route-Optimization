@@ -77,15 +77,7 @@ Read the [capability contract](documentation/CAPABILITY_CONTRACT.md) and
 
 ## System architecture
 
-```mermaid
-flowchart LR
-    UI["React and TypeScript dashboard"] <-->|"Same-origin /api requests"| API["FastAPI"]
-    API <-->|"Query evidence and save records"| DB[("PostgreSQL")]
-    API -->|"Load verified forecast pipeline"| Model["Frozen model bundle"]
-    API -->|"Read dated stop times and patterns"| GTFS["Historical GTFS ZIPs"]
-    MTA["MTA Bus Time"] -->|"Current vehicle reports"| API
-    API -->|"Write downloadable replay snapshots"| Files["Persistent snapshot files"]
-```
+![System architecture](documentation/diagrams/system-architecture.svg)
 
 React renders the workspaces and passes the route, period, and other selections
 to the API. FastAPI applies date eligibility and availability rules, queries
@@ -95,21 +87,7 @@ fitted model files are restored with the validated data bundle.
 
 ## Data and model workflow
 
-```mermaid
-flowchart TD
-    R["MTA ridership estimates"] --> V["Validate inputs and preserve fingerprints"]
-    G["Dated GTFS captures"] --> V
-    V --> S["Apply service calendars and exceptions"]
-    S --> J["Match route identity and date"]
-    J --> F["Daily and hourly evidence, profiles, and audit"]
-    F --> I["Versioned PostgreSQL import"]
-    F --> T["Chronological forecast experiment"]
-    T --> B["Compare against seasonal references on common rows"]
-    B --> P["Freeze selected pipeline and evaluation"]
-    P --> Q["Dated forecast in the dashboard"]
-    F --> C["Exploratory route groups and named review indicators"]
-    I --> W["Timetables, route comparison, and planning scenarios"]
-```
+![Data workflow](documentation/diagrams/data-workflow.svg)
 
 Historical reconstruction keeps the selected schedule version, source coverage
 and eligibility flags. Forecast features follow a defined issue-time cutoff.
@@ -123,17 +101,7 @@ The diagram shows selected relationships enforced by the schema. Daily and
 hourly evidence use the composite route key `(data_version, route)`, so a route
 identifier stays tied to the imported dataset version.
 
-```mermaid
-erDiagram
-    rr_dataset_versions ||--o{ rr_routes : catalogs
-    rr_routes ||--o{ rr_daily : daily_evidence
-    rr_routes ||--o{ rr_hourly : hourly_evidence
-    rr_dataset_versions o|--o{ rr_models : versions
-    rr_models ||--o{ rr_evaluation_evidence : evaluated_by
-    rr_models o|--o{ rr_forecasts : used_for
-    rr_replays o|--o{ rr_forecasts : provides_context
-    rr_replays o|--o{ rr_scenarios : provides_context
-```
+![Database relationships](documentation/diagrams/database-relationships.svg)
 
 | Records | Key or scope | Dashboard use |
 |---|---|---|
@@ -229,7 +197,7 @@ All interns added as collaborators to this repository must follow the branch wor
 
 ```bash
 # Clone the repository
-git clone https://github.com/springboardmentor441p-coder/Powered-Public-Transit-Route-Optimization.git
+git clone https://github.com/springboardmentor441p-coderr/Powered-Public-Transit-Route-Optimization.git
 
 # Move into the project folder
 cd Powered-Public-Transit-Route-Optimization
