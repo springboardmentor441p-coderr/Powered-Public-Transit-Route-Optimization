@@ -1,510 +1,841 @@
-# Powered Public Transit Route Optimization
+# RouteRanker – Powered Public Transit Route Optimization
 
-An AI-based public transportation analysis project focused on understanding passenger demand, evaluating bus travel speeds, identifying potential bottlenecks, and developing predictive insights for New York City (NYC) bus routes.
+**An intelligent public transportation analytics and decision-support platform for passenger demand forecasting, service alignment analysis, and potential transit bottleneck identification.**
 
-## 1. Project Overview
+---
 
-Public transportation systems experience variations in passenger demand and road travel conditions throughout the day. Understanding these patterns can help identify areas where service planning and resource allocation may be improved.
+## 1. Introduction
 
-This project focuses on NYC bus transportation by combining passenger ridership analysis, bus-speed analysis, data quality checks, and machine learning-based demand forecasting.
+Public transportation plays an important role in the daily lives of millions of people. However, planning an efficient transportation system is challenging because passenger demand changes throughout the day, traffic conditions affect vehicle movement, and planned services may not always reflect passenger requirements.
 
-The project aims to build a data-driven foundation for identifying demand patterns, examining potential slow-moving bus segments, and supporting future route optimization decisions.
+**RouteRanker** is a data-driven public transportation analysis and route optimization project developed using New York City (NYC) bus transportation data.
 
-### Current Project Scope
+The project combines historical passenger ridership, machine learning, planned bus schedules, and bus-speed observations to understand transportation patterns and support better service-planning decisions.
 
-- City: New York City, USA
-- Transport mode: Bus
-- Analysis focus: Passenger demand and bus travel speed
-- Predictive focus: Hourly passenger-demand forecasting
-- Current stage: Data analysis, forecasting, and model evaluation
+It provides an interactive web dashboard where users can explore passenger demand, compare forecasting methods, examine demand and schedule profiles, investigate potential bottlenecks, and explore hypothetical service-adjustment scenarios.
+
+The main purpose of RouteRanker is to transform transportation data into understandable analytical insights that can support evidence-based public transit planning.
+
+### Project at a Glance
+
+| Item | Description |
+|---|---|
+| Project name | RouteRanker |
+| Project domain | Public Transportation Analytics |
+| Geographical scope | New York City, USA |
+| Transport mode | Bus transportation |
+| Selected routes | 8 NYC bus routes |
+| Forecasting target | Hourly passenger demand |
+| Frontend | React, TypeScript, Vite |
+| Backend | Python, FastAPI |
+| Database | PostgreSQL |
+| Machine learning | Scikit-learn |
+| Visualization | Recharts |
+
+---
 
 ## 2. Project Objectives
 
-- Analyze hourly passenger demand across NYC bus routes.
-- Identify peak travel hours and demand variations.
-- Examine bus travel-speed patterns across boroughs and routes.
-- Identify potentially slow-moving bus segments.
-- Investigate data quality issues and unusual ridership observations.
-- Develop machine learning models to forecast hourly passenger demand.
-- Compare forecasting performance against a historical baseline.
-- Establish a foundation for future route optimization and service-planning recommendations.
+The main objectives of RouteRanker are:
 
-## 3. Data Sources
+1. Analyze historical passenger ridership across selected NYC bus routes.
+2. Understand passenger demand patterns by hour, day, and month.
+3. Identify peak-demand and low-demand periods.
+4. Develop an availability-aware passenger demand forecasting system.
+5. Compare machine-learning predictions with statistical forecasting baselines.
+6. Evaluate model performance using appropriate forecasting metrics.
+7. Investigate the relationship between passenger demand and planned bus schedules.
+8. Identify matched and unmatched demand and schedule profiles.
+9. Examine bus-speed information to identify potential traffic bottlenecks.
+10. Explore hypothetical service-adjustment scenarios.
+11. Present analytical results through an interactive web application.
+12. Provide backend API and database support for transportation data and forecasting functionality.
 
-### 3.1 MTA Bus Hourly Ridership
+---
 
-**Source:** NYC Open Data – MTA Bus Hourly Ridership Beginning 2025
+## 3. Main Features
 
-Dataset: [MTA Bus Hourly Ridership Beginning 2025](https://data.ny.gov/)
+### 3.1 Passenger Demand Analysis
 
-This dataset provides hourly passenger ridership information for NYC bus routes.
+Passenger demand analysis is one of the primary components of RouteRanker.
 
-Fields used in the project include:
-
-- Timestamp
-- Bus route
-- Total passengers
-
-The ridership field is used as provided by the dataset. Transfer counts are not added separately.
-
-### 3.2 MTA Bus Speeds
-
-**Source:** NYC Open Data – MTA Bus Speeds
-
-The bus-speed dataset provides information such as:
-
-- Timestamp
-- Route ID
-- Borough
-- Average travel time
-- Average road speed
-- Bus trip count
-
-This dataset is used to examine travel-speed patterns and identify potentially slow-moving segments.
-
-The raw bus-speed export is large and is excluded from Git version control.
-
-### 3.3 MTA Developer Resources
-
-**Source:** [MTA Developer Resources](https://www.mta.info/developers)
-
-MTA developer resources and GTFS feeds are relevant for future route and service information integration.
-
-## 4. Passenger Demand Analysis
-
-Passenger ridership data was processed to understand demand patterns across bus routes and time periods.
+The system processes historical hourly ridership data to understand how passenger usage changes across different routes and time periods.
 
 The analysis includes:
 
-- Hourly passenger-demand patterns
-- Monthly demand patterns
-- Weekday demand patterns
-- Weekday versus weekend comparisons
-- Route-wise demand comparisons
-- Identification of peak demand hours and routes
+- Hourly passenger demand patterns.
+- Weekday passenger demand.
+- Weekend passenger demand.
+- Monthly demand patterns.
+- Route-level passenger demand comparisons.
+- Peak and off-peak demand periods.
+- High-demand and low-demand periods.
 
-### Key Findings
+These analyses help identify when and where passengers use public transportation most frequently.
 
-The earlier ridership analysis identified the following high-demand routes based on cumulative passenger counts:
+### 3.2 Passenger Demand Forecasting
 
-| Bus Route | Cumulative Passengers |
-|---|---:|
-| M15+ | 12,891,630 |
-| Q25 | 9,469,397 |
-| B6 | 9,377,700 |
-| Q58 | 9,234,004 |
-| Q44+ | 8,847,952 |
+RouteRanker uses machine learning to estimate hourly passenger demand for selected bus routes.
 
-The busiest hours identified in the analysis include:
+The forecasting target is:
 
-- 7 AM
-- 8 AM
-- 5 PM
-- 4 PM
-- 3 PM
+`total_passengers`
 
-These findings describe the analyzed dataset and should not be interpreted as live passenger-demand measurements.
+The project uses an Extra Trees Regressor as its selected machine-learning model.
 
-## 5. Bus Speed Analysis
+The model uses the following features:
 
-Bus-speed data was examined to understand travel-speed variations across routes and boroughs.
+| Feature | Description |
+|---|---|
+| `bus_route` | Selected bus route |
+| `hour` | Hour of the target day |
+| `day_of_week` | Day of the week |
+| `day_of_month` | Calendar day of the month |
+| `month` | Month of the year |
+| `is_weekend` | Indicates whether the target date is a weekend |
+| `demand_latest_available` | Latest eligible historical passenger demand |
+| `historical_observation_age_hours` | Age of the latest eligible historical observation |
 
-The analysis includes:
+The forecasting system follows an availability-aware approach. This means it considers when historical observations would have become available instead of assuming that every recorded observation could be used immediately.
 
-- Route-wise speed comparisons
-- Borough-wise speed patterns
-- Identification of potentially slow-moving segments
-- Filtering and evaluation of reliable segment observations
-- Comparison of passenger-demand and bus-speed patterns
+### 3.3 Availability-Aware Forecasting
 
-### Dataset Inspection
+In real transportation systems, historical data may be published after a delay.
 
-The inspected bus-speed dataset contained:
+Using information that was not available at the time of prediction can lead to unrealistic forecasting results.
 
-- 1,250,851 records
-- 304 unique bus routes
-- Data ranging from January 1, 2025, to September 1, 2026
-- Records across the Bronx, Brooklyn, Manhattan, Queens, Staten Island, and Other
+To address this issue, RouteRanker applies a seven-day publication-delay assumption.
 
-The dataset also contained missing values and inconsistencies in the reported day-of-week field. Timestamp information was used as the more reliable reference for date-related analysis.
+The forecasting approach follows these rules:
 
-The bus-speed dataset contains irregular observations and should not be treated as a continuous record of every bus journey.
+- The prediction issue time is defined as the beginning of the target hour.
+- Historical observations are selected using their availability timestamps.
+- The latest eligible historical demand is used as a model feature.
+- The age of the selected historical observation is also included.
+- The model does not simply use the previous row as its historical lag.
 
-## 6. Potential Bottleneck Identification
+The seven-day delay is an experimental assumption used in this project. It is not a verified guarantee of the actual MTA publication schedule.
 
-Potentially slow-moving bus segments were identified using the available bus-speed observations.
+### 3.4 Forecasting Model Comparison
 
-The following segments were among the slowest identified in the analysis:
+A machine-learning model should not be considered effective only because it produces predictions. Its performance should also be compared with simpler forecasting approaches.
 
-| Route | Segment | Average Speed |
-|---|---|---:|
-| M15 | 2 AV / E 50 ST → 2 AV / E 33 ST | 4.94 mph |
-| Q58 | CORONA AV / JUNCTION BLVD → GRAND AV / QUEENS BLVD | 5.05 mph |
-| M101 | 3 AV / E 42 ST → 3 AV / E 67 ST | 5.36 mph |
-| M101 | 3 AV / E 67 ST → 3 AV / E 97 ST | 6.58 mph |
-| M101 | 3 AV / E 99 ST → E 125 ST / 3 AV | 6.96 mph |
+RouteRanker evaluates four methods:
 
-These are potential slow-speed segments based on the available observations. Low average speed alone does not establish the cause of a delay or prove traffic congestion.
+1. Extra Trees Regressor.
+2. Latest Available Baseline.
+3. Two-Week Same-Hour Baseline.
+4. Availability-Aware Seasonal Average.
 
-## 7. Passenger Demand Forecasting
+All four methods are evaluated on the same common test records.
 
-A machine learning-based passenger-demand forecasting experiment was developed using hourly ridership data.
+The following metrics are used:
 
-The objective was to predict hourly passenger counts for selected NYC bus routes using historical demand and time-related features.
+| Metric | Explanation |
+|---|---|
+| MAE | Mean Absolute Error. Measures the average absolute difference between actual and predicted passenger demand. |
+| RMSE | Root Mean Squared Error. Gives greater importance to larger prediction errors. |
+| WAPE | Weighted Absolute Percentage Error. Measures total absolute prediction error relative to total actual demand. |
+| Mean Error | Measures average signed prediction error. Positive values indicate overprediction on average, while negative values indicate underprediction. |
 
-### 7.1 Data Preparation and Cleaning
+#### Test-set forecasting results
 
-The original hourly ridership training dataset contained:
+The four forecasting methods were compared using 17,168 common test records.
 
-- 116,928 records
-- 8 bus routes
-- Hourly observations from January 1, 2025, to September 1, 2026
-
-During data-quality investigation, six dates from January 10 to January 15, 2026, were identified with complete blocks of zero-ridership observations across the selected routes.
-
-These 1,152 records were separated for auditing as suspected reporting anomalies. They were not treated as confirmed errors or silently deleted.
-
-After separating these records:
-
-- Cleaned records: 115,776
-- Routes: 8
-- Missing values: 0
-- Duplicate records: 0
-- Negative passenger counts: 0
-
-### 7.2 Feature Engineering
-
-Historical and time-based features were created to support forecasting.
-
-Features include:
-
-- Bus route
-- Hour
-- Day of week
-- Day of month
-- Month
-- Weekend indicator
-- Previous-hour passenger count
-- Previous-day passenger count
-- Previous-week passenger count
-
-After creating historical lag features, the forecasting dataset contained 113,088 records.
-
-### 7.3 Model Training and Evaluation
-
-Two tree-based machine learning models were compared:
-
-1. Random Forest Regressor
-2. Extra Trees Regressor
-
-The data was divided chronologically to avoid using future observations to predict earlier observations.
-
-| Dataset Split | Percentage |
-|---|---:|
-| Training | 70% |
-| Validation | 15% |
-| Testing | 15% |
-
-The validation dataset was used for model selection. The final test dataset was kept separate for evaluating the selected model.
-
-### 7.4 Model Performance
-
-Extra Trees achieved the better validation performance and was selected for final evaluation.
-
-Final test results:
-
-| Metric | Extra Trees | Previous-Week Baseline |
-|---|---:|---:|
-| MAE | 43.12 | 66.57 |
-| RMSE | 65.23 | 111.45 |
-| WAPE | 8.08% | 12.47% |
-| R² | 0.9771 | 0.9331 |
-
-The Extra Trees model achieved a **35.23% reduction in MAE** compared with the previous-week baseline on the test dataset.
-
-MAE represents the average absolute prediction error in passenger counts. RMSE gives greater weight to larger errors, while WAPE expresses the total absolute error relative to actual passenger volume.
-
-These are retrospective test results, not evidence of live forecasting performance or actual operational improvements.
-
-### 7.5 Route-wise Model Evaluation
-
-The selected model was also evaluated separately across the eight bus routes.
-
-The evaluation includes:
-
-- Route-wise MAE
-- Route-wise RMSE
-- Route-wise WAPE
-- Route-wise R²
-- Comparison against the previous-week baseline
-
-The results are available in:
-
-`data/model_performance_by_route_v2.csv`
-
-### 7.6 Evening-Hour Evaluation
-
-Additional evaluation was performed for the evening peak period, covering 4 PM to 6 PM.
-
-The results showed:
-
-- Extra Trees evening MAE: 68.33 passengers
-- Previous-week baseline evening MAE: 107.75 passengers
-- MAE improvement: 36.58%
-
-Extra Trees achieved lower MAE than the baseline across all 24 evaluated route-hour combinations in this period.
-
-Evening-hour evaluation helps examine model performance during a higher-demand period, but does not establish that the model will perform equally well in live operations.
-
-## 8. Data Quality and Anomaly Investigation
-
-Data quality checks were performed before and during model development.
-
-The investigation included:
-
-- Missing-value checks
-- Duplicate-record checks
-- Negative passenger-count checks
-- Unusual zero-ridership observations
-- Cross-route anomaly investigation
-- Model sensitivity evaluation
-
-### Cross-Route Anomaly Investigation
-
-An unusual observation was identified at:
-
-`2026-08-16 21:00:00`
-
-All eight selected routes had unusually low passenger counts at this timestamp, with a combined count of 11 passengers.
-
-The observation was flagged for investigation because the reduction appeared across multiple routes simultaneously.
-
-The original records were not automatically removed.
-
-### Anomaly Impact Evaluation
-
-A sensitivity evaluation compared model performance using all test records against performance after excluding the eight flagged prediction records.
-
-| Evaluation | MAE | RMSE | WAPE |
+| Forecasting method | MAE | RMSE | WAPE |
 |---|---:|---:|---:|
-| All test records | 43.12 | 65.23 | 8.08% |
-| Excluding flagged records | 43.03 | 65.00 | 8.06% |
+| Extra Trees | 63.77 | 100.07 | 11.93% |
+| Latest Available Baseline | 142.11 | 220.73 | 26.58% |
+| Two-Week Same-Hour Baseline | 69.38 | 117.29 | 12.98% |
+| Availability-Aware Seasonal Average | **59.77** | **98.47** | **11.18%** |
 
-The aggregate metrics changed only slightly.
+The Availability-Aware Seasonal Average achieved the lowest MAE, RMSE, and WAPE among the evaluated methods.
 
-This sensitivity analysis indicates that the flagged observations had limited influence on the overall test metrics. It does not establish the underlying cause of the unusual ridership values.
+Extra Trees remains the selected machine-learning model. It achieved a test MAE of 63.77, approximately 55.13% lower than the Latest Available Baseline.
 
-## 9. Visualizations
+This comparison demonstrates the importance of evaluating machine-learning models against meaningful statistical baselines.
 
-The project includes visualizations to communicate passenger-demand and bus-speed patterns.
+The project also includes detailed forecasting performance breakdowns by:
 
-### Passenger Demand Charts
+- Route.
+- Hour.
+- Day type.
+- Passenger demand level.
 
-- Average demand by hour
-- Average demand by month
-- Average demand by route
-- Average demand by weekday
+These breakdowns help identify differences in forecasting performance across different operating conditions.
 
-### Bus Speed and Bottleneck Charts
+### 3.5 Forecasting Bias Analysis
 
-- Hourly speed comparison
-- Route speed comparison
-- Passenger demand versus speed
-- Top potential bottleneck segments
+Forecasting accuracy is not the only important consideration. It is also useful to understand whether a model tends to predict more passengers or fewer passengers than were actually observed.
 
-The charts are stored in the `charts/` directory.
+RouteRanker includes forecasting error and bias analysis.
 
-## 10. Model Diagnostics Report
+Mean Error is calculated as:
 
-A detailed model diagnostics report is available at:
+`Predicted Demand - Actual Demand`
 
-`reports/model_diagnostics_report.md`
+Interpretation:
 
-The report covers:
+- Positive mean error indicates average overprediction.
+- Negative mean error indicates average underprediction.
+- A value close to zero indicates a smaller average signed error.
 
-- Dataset and feature details
-- Model training methodology
-- Overall model performance
-- Route-wise performance
-- Prediction error analysis
-- Cross-route anomaly investigation
-- Sensitivity evaluation
-- Evening-hour diagnostics
-- Key findings and limitations
+The project presents overall and route-level forecasting bias to help users understand systematic prediction tendencies.
 
-## 11. Current Project Structure
+### 3.6 Demand and Schedule Alignment Analysis
+
+RouteRanker includes an analysis of historical passenger demand profiles and planned bus schedule profiles.
+
+The objective is to investigate whether planned service frequency appears consistent with observed passenger demand patterns.
+
+The analysis includes:
+
+- Demand profile construction.
+- Schedule profile construction.
+- Route-level profile comparison.
+- Matched demand and schedule profiles.
+- Unmatched demand profiles.
+- Unmatched schedule profiles.
+- Excluded schedule profiles.
+- Relative demand and service comparisons.
+
+An important distinction is maintained throughout the analysis:
+
+**GTFS schedules represent planned public transportation services. They do not confirm that the scheduled trips were actually completed.**
+
+The available historical demand and schedule profiles also have different date coverage. Therefore, the results must be interpreted as a profile-based analysis with a documented temporal coverage limitation, not as a fully synchronized comparison of actual passenger demand and completed bus services.
+
+### 3.7 Traffic Bottleneck Analysis
+
+Bus traffic conditions can influence travel time, reliability, and service performance.
+
+RouteRanker uses available bus-speed observations to identify route segments with comparatively low observed speeds.
+
+Some identified examples include:
+
+- M15 – 2 Av / E 50 to E 33.
+- Q58 – Corona / Junction to Grand / Queens.
+- M101 – 3 Av / E 42 to E 67.
+
+These locations are treated as potential bottleneck segments based on the available speed observations.
+
+A low observed speed does not independently establish the reason for a delay. Traffic congestion, passenger boarding, road conditions, stops, and other operational factors may affect vehicle speed.
+
+### 3.8 Scenario Simulation
+
+RouteRanker includes an interactive scenario simulation interface for exploring hypothetical service adjustments.
+
+Users can examine different service-adjustment assumptions and their potential effects on the modeled relationship between passenger demand and planned service.
+
+Scenario analysis is intended to support exploration of possible planning decisions.
+
+The simulations are hypothetical. They do not represent actual changes made by a transportation authority, and their outputs should not be interpreted as guaranteed operational improvements.
+
+Original historical passenger observations and traffic measurements remain unchanged when a scenario is adjusted.
+
+---
+
+## 4. Dataset and Data Sources
+
+RouteRanker uses publicly available transportation data related to New York City.
+
+### 4.1 NYC MTA Passenger Ridership Data
+
+The project uses the NYC MTA Bus Hourly Ridership dataset.
+
+**Dataset identifier:** `gxb3-akrn`
+
+**Source:** [NYC Open Data](https://data.cityofnewyork.us/)
+
+The dataset provides hourly bus ridership information used for passenger demand analysis and forecasting.
+
+#### Selected Bus Routes
+
+The project focuses on eight routes:
+
+| Route | Network |
+|---|---|
+| B6 | Brooklyn |
+| BX12+ | Bronx |
+| M101 | Manhattan |
+| M15 | Manhattan |
+| M15+ | Manhattan |
+| Q27 | Queens |
+| Q44+ | Queens |
+| Q58 | Queens |
+
+#### Dataset Summary
+
+| Description | Value |
+|---|---:|
+| Raw dataset records | 116,928 |
+| Cleaned dataset records | 115,776 |
+| Selected routes | 8 |
+| Records per route after cleaning | 14,472 |
+| Calendar dates | 603 |
+| Start date | January 1, 2025 |
+| End date | September 1, 2026 |
+
+The raw dataset contained 116,928 records.
+
+After data-quality assessment, 1,152 suspected complete-zero records associated with January 10–15, 2026, were removed, resulting in 115,776 cleaned records.
+
+These records were excluded based on the project's data-quality assessment. They should not be interpreted as confirmed zero passenger demand.
+
+### 4.2 GTFS Schedule Data
+
+The project uses General Transit Feed Specification (GTFS) data to analyze planned public transportation services.
+
+GTFS is a standard format used to describe public transit routes, stops, trips, and schedules.
+
+**Source:** [MTA Developer Resources](https://new.mta.info/developers)
+
+The available feeds are organized by service area and include bus schedule information used to construct route-level schedule profiles.
+
+### 4.3 Bus-Speed Data
+
+The project also uses available bus-speed observations to examine potential traffic bottlenecks.
+
+The speed information is used to identify route segments with comparatively low observed speeds.
+
+The analysis depends on the coverage, quality, and interpretation of the available observations.
+
+### 4.4 Data Quality and Coverage
+
+The project includes data cleaning and validation to improve the reliability of subsequent analysis.
+
+Important considerations include:
+
+- Historical observations may be published after a delay.
+- Different datasets may cover different time periods.
+- GTFS schedules represent planned service rather than completed trips.
+- Some demand and schedule profiles cannot be matched.
+- The ridership observations used in this project do not provide borough values.
+- Low bus speed alone does not establish the cause of a traffic bottleneck.
+
+These limitations are documented to ensure that the analytical results are interpreted correctly.
+
+---
+
+## 5. Data Processing and Forecasting Methodology
+
+### 5.1 Data Cleaning
+
+The passenger ridership dataset is processed before analysis and model development.
+
+The data preparation process includes:
+
+- Checking required columns.
+- Converting timestamps into datetime format.
+- Checking missing values.
+- Identifying duplicate observations.
+- Checking negative passenger counts.
+- Investigating suspicious complete-zero records.
+- Organizing observations by route and timestamp.
+
+The cleaned dataset is then used for demand analysis and feature engineering.
+
+### 5.2 Feature Engineering
+
+Feature engineering converts the historical ridership data into meaningful inputs for the forecasting model.
+
+The project creates calendar-based features and availability-aware historical demand features.
+
+The forecasting feature dataset contains 114,424 records.
+
+The historical demand feature is selected using timestamp availability rather than simply taking the previous row.
+
+This helps ensure that the model uses information that satisfies the project's availability policy.
+
+### 5.3 Chronological Dataset Splitting
+
+The forecasting feature dataset is divided into training, validation, and testing periods in chronological order.
+
+| Dataset | Records |
+|---|---:|
+| Training | 80,096 |
+| Validation | 17,160 |
+| Testing | 17,168 |
+| **Total** | **114,424** |
+
+The date ranges are:
+
+| Dataset | Start | End |
+|---|---|---|
+| Training | January 8, 2025, 01:00 | March 7, 2026, 04:00 |
+| Validation | March 7, 2026, 05:00 | June 4, 2026, 13:00 |
+| Testing | June 4, 2026, 14:00 | September 1, 2026, 23:00 |
+
+The training period is used to fit the model.
+
+The validation period is used for model selection.
+
+The test period is reserved for final evaluation.
+
+This approach better represents the real forecasting situation, where historical data is used to predict future demand.
+
+### 5.4 Model Selection and Evaluation
+
+The Extra Trees Regressor is the selected machine-learning forecasting model.
+
+The project also evaluates simpler forecasting baselines to understand whether the machine-learning model provides meaningful improvements.
+
+The final test results are reported separately from validation results.
+
+This distinction helps avoid presenting model-selection results as final test performance.
+
+---
+
+## 6. System Architecture
+
+RouteRanker follows a frontend-backend-database architecture.
+
+The frontend provides the interactive user interface. The backend handles API requests and forecasting operations. PostgreSQL stores structured transportation data.
+
+### Technology Stack
+
+| Component | Technology | Purpose |
+|---|---|---|
+| Frontend | React | User interface |
+| Programming language | TypeScript | Frontend development |
+| Build tool | Vite | Development and production builds |
+| Chart library | Recharts | Data visualization |
+| Backend | FastAPI | API services |
+| Backend language | Python | Data processing and model execution |
+| Database | PostgreSQL | Structured data storage |
+| Machine learning | Scikit-learn | Passenger demand forecasting |
+| Data processing | Pandas | Data cleaning and analysis |
+| Model storage | Joblib | Saving and loading the trained model |
+| Transit schedules | GTFS | Planned service information |
+
+### Architecture Diagram
+
+```text
+                  PUBLIC DATA SOURCES
+                           |
+              +------------+------------+
+              |            |            |
+           Ridership      GTFS        Bus-Speed
+             Data       Schedules       Data
+              |            |            |
+              +------------+------------+
+                           |
+                    DATA PROCESSING
+                           |
+             +-------------+-------------+
+             |             |             |
+        Demand Analysis  Schedule     Bottleneck
+        and Features     Analysis      Analysis
+             |
+       Demand Forecasting
+             |
+       Model Evaluation
+             |
+        PostgreSQL
+             |
+           FastAPI
+             |
+      React + TypeScript
+             |
+       ROUTERANKER WEB
+          DASHBOARD
+```
+
+---
+
+## 7. Backend API and Database
+
+The project uses FastAPI to provide backend services and PostgreSQL to store structured data.
+
+### 7.1 PostgreSQL Database
+
+The database is named:
+
+`routeranker`
+
+The main database tables include:
+
+| Table | Purpose |
+|---|---|
+| `dataset_versions` | Stores dataset version information. |
+| `ridership_observations` | Stores historical passenger ridership observations. |
+| `model_registry` | Stores model registration information. |
+| `demand_forecasts` | Stores generated passenger demand forecasts. |
+
+### 7.2 FastAPI Backend
+
+The backend provides endpoints for application health, route information, data coverage, and forecasting-related functionality.
+
+Examples of available endpoints include:
+
+| Endpoint | Purpose |
+|---|---|
+| `/` | Returns basic API information. |
+| `/health` | Checks backend health and loaded resources. |
+| `/api/routes` | Provides supported bus routes. |
+| `/api/data/coverage` | Provides information about data coverage. |
+| `/predict` | Accepts a route and timestamp for passenger demand prediction. |
+
+The interactive API documentation can be accessed locally at:
+
+`http://localhost:8000/docs`
+
+---
+
+## 8. Interactive Web Dashboard
+
+The RouteRanker frontend provides a visual interface for exploring the project's analytical results.
+
+The dashboard brings together multiple analytical components so users can understand the results without manually examining every data file.
+
+The main areas include:
+
+- Passenger demand analysis.
+- Hourly, weekday, weekend, and monthly demand patterns.
+- Route comparisons.
+- Forecasting model evaluation.
+- Forecasting performance breakdowns.
+- Forecasting bias analysis.
+- Demand and schedule alignment.
+- Potential traffic bottlenecks.
+- Scenario simulation.
+- Data coverage and analytical evidence.
+
+The dashboard is designed to make transportation data easier to understand for both technical and non-technical users.
+
+---
+
+## 9. Repository Structure
+
+The repository is organized into separate directories for the frontend, backend, data, scripts, model artifacts, and reports.
 
 ```text
 Powered-Public-Transit-Route-Optimization/
 │
+├── backend/
+│   └── app/
+│       ├── api/
+│       │   ├── coverage.py
+│       │   ├── ranking.py
+│       │   └── routes.py
+│       ├── core/
+│       │   └── database.py
+│       └── main.py
+│
 ├── charts/
-│   ├── average_demand_by_hour.png
-│   ├── average_demand_by_month.png
-│   ├── average_demand_by_route.png
-│   ├── average_demand_by_weekday.png
-│   ├── hourly_speed_comparison.png
-│   ├── passenger_demand_vs_speed.png
-│   ├── route_speed_comparison.png
-│   └── top_bottleneck_segments.png
 │
 ├── data/
-│   ├── anomaly_impact_evaluation_v2.csv
-│   ├── borough_hourly_speed_findings.txt
-│   ├── cross_route_anomaly_audit.csv
-│   ├── evening_model_vs_baseline.csv
-│   ├── evening_prediction_errors_by_route.csv
-│   ├── extra_trees_performance_by_route.csv
-│   ├── final_bottleneck_ranking.csv
-│   ├── hourly_demand_patterns.csv
-│   ├── hourly_ridership_training.csv
-│   ├── largest_prediction_errors_v2.csv
-│   ├── model_comparison_results.csv
-│   ├── model_comparison_results_v2.csv
-│   ├── model_performance_by_route.csv
-│   ├── model_performance_by_route_v2.csv
-│   ├── model_validation_results_v2.csv
-│   ├── monthly_demand_patterns.csv
-│   ├── peak_hourly_demand.txt
-│   ├── peak_routes_comparison.txt
-│   ├── prediction_error_summary_v2.csv
-│   ├── prediction_errors_by_hour_v2.csv
-│   ├── prediction_errors_by_route_v2.csv
-│   ├── reliable_slow_segments.csv
-│   ├── route_demand_comparison.csv
-│   ├── slow_segments_analysis.csv
-│   ├── suspicious_ridership_records.csv
-│   ├── top_bus_routes.txt
-│   ├── weekday_demand_patterns.csv
-│   └── weekday_weekend_comparison.csv
+│   ├── analysis_v2/
+│   ├── evaluation_v2/
+│   └── gtfs/
+│
+├── frontend/
+│   ├── public/
+│   │   └── data/
+│   │       ├── analysis_v2/
+│   │       ├── evaluation_v2/
+│   │       └── relative_demand_schedule_analysis.csv
+│   └── src/
+│       ├── Analytics.tsx
+│       ├── Analytics.css
+│       ├── App.tsx
+│       ├── App.css
+│       ├── RouteComparison.tsx
+│       ├── RouteComparison.css
+│       ├── ScenarioSimulation.tsx
+│       └── ScenarioSimulation.css
+│
+├── models/
+│   ├── demand_model_metadata.json
+│   └── extra_trees_demand_model.joblib
 │
 ├── reports/
-│   └── model_diagnostics_report.md
+│   ├── model_diagnostics_report.md
+│   └── demand_schedule_alignment_analysis.md
 │
 ├── scripts/
-│   ├── analyze_demand_patterns.py
-│   ├── analyze_evening_prediction_errors.py
-│   ├── analyze_prediction_errors_v2.py
-│   ├── analyze_slow_segments.py
-│   ├── analyze_zero_ridership.py
-│   ├── audit_cross_route_anomalies.py
-│   ├── check_date_coverage.py
-│   ├── check_hourly_data_overlap.py
-│   ├── check_ridership_coverage.py
-│   ├── check_ridership_quality.py
-│   ├── check_route_coverage_comparison.py
-│   ├── check_route_matches.py
-│   ├── check_suspicious_dates.py
-│   ├── check_trip_column.py
-│   ├── clean_ridership_training_data.py
-│   ├── compare_demand_models.py
-│   ├── compare_demand_speed.py
-│   ├── compare_evening_model_vs_baseline.py
-│   ├── create_visualizations.py
-│   ├── evaluate_anomaly_impact_v2.py
-│   ├── evaluate_extra_trees_by_route.py
-│   ├── evaluate_model_by_route.py
-│   ├── filter_reliable_segments.py
-│   ├── final_bottleneck_ranking.py
-│   ├── inspect_bus_speeds.py
-│   ├── inspect_exact_speed_dates.py
-│   ├── inspect_fare_ridership.py
-│   ├── inspect_peak_hours.py
-│   ├── inspect_peak_routes.py
-│   ├── inspect_recent_ridership.py
-│   ├── inspect_ridership.py
-│   ├── inspect_ridership_columns.py
-│   ├── inspect_ridership_patterns.py
-│   ├── inspect_speed_date_coverage.py
-│   ├── investigate_zero_records.py
-│   ├── prepare_demand_forecasting_data.py
-│   ├── prepare_ridership_dataset.py
-│   ├── test_hourly_aggregation.py
-│   ├── train_and_evaluate_demand_models_v2.py
-│   ├── train_demand_forecasting_model.py
-│   ├── validate_cleaned_ridership.py
-│   ├── validate_demand_forecasting_data.py
-│   └── validate_ridership_dataset.py
+│   ├── compare_demand_with_gtfs_schedule_v2.py
+│   └── evaluate_forecast_baselines_v2.py
 │
 ├── .gitignore
 ├── LICENSE
-├── README.md
-└── bus_route_counts.csv
+└── README.md
 ```
 
-**Note:** Intermediate generated files, including `hourly_ridership_training_cleaned.csv`, `demand_forecasting_features.csv`, and forecasting prediction outputs, are generated locally by the scripts and are not included in the committed project structure. The large raw bus-speed export `export.csv` is also excluded from version control.
+*This is a simplified representation of the main project structure. Additional datasets, scripts, configuration files, and supporting components are also included in the repository.*
 
-## 12. Technologies Used
+---
 
-- Python
-- Pandas
-- NumPy
-- Scikit-learn
-- Matplotlib
-- Git
-- GitHub
-- CSV datasets
+## 10. Installation and Local Setup
 
-## 13. Running the Analysis
+The following instructions describe how to prepare the project for local development.
 
-Clone the repository:
+### 10.1 Prerequisites
+
+Install the following software:
+
+- Python 3.10 or a compatible version.
+- Node.js and npm.
+- PostgreSQL.
+- Git.
+
+### 10.2 Clone the Repository
 
 ```bash
 git clone https://github.com/springboardmentor441p-coderr/Powered-Public-Transit-Route-Optimization.git
 ```
 
-Navigate into the project:
+Navigate to the project directory:
 
 ```bash
 cd Powered-Public-Transit-Route-Optimization
 ```
 
-Install the required Python packages:
+### 10.3 Prepare the Python Environment
+
+Create a virtual environment:
 
 ```bash
-pip install pandas numpy scikit-learn matplotlib
+python -m venv .venv
 ```
 
-Run the passenger-demand cleaning and preparation scripts:
+Activate it on Windows PowerShell:
+
+```powershell
+.venv\Scripts\Activate.ps1
+```
+
+Install the backend packages:
 
 ```bash
-python scripts/clean_ridership_training_data.py
-python scripts/validate_cleaned_ridership.py
-python scripts/prepare_demand_forecasting_data.py
-python scripts/validate_demand_forecasting_data.py
+pip install fastapi uvicorn pandas joblib scikit-learn "psycopg[binary]" pydantic
 ```
 
-Run model training and evaluation:
+These are the principal packages used by the backend. If additional imports are introduced, install their corresponding dependencies as well.
+
+### 10.4 Configure PostgreSQL
+
+Create a PostgreSQL database named:
+
+`routeranker`
+
+The backend reads its connection information from environment variables.
+
+The default connection configuration is:
+
+```text
+host=127.0.0.1
+port=5432
+dbname=routeranker
+user=postgres
+```
+
+Set the database password in the Windows PowerShell session:
+
+```powershell
+$env:DB_PASSWORD="your_postgresql_password"
+```
+
+Alternatively, configure `DATABASE_URL` if a different connection string is required.
+
+Do not commit database passwords or other private credentials to GitHub.
+
+The required database tables and data must be initialized before using database-dependent functionality.
+
+### 10.5 Prepare Backend Model Resources
+
+The backend expects the following files:
+
+```text
+models/
+├── extra_trees_demand_model.joblib
+└── demand_model_metadata.json
+```
+
+It also expects the forecasting feature dataset at:
+
+```text
+data/demand_forecasting_features.csv
+```
+
+The model artifact and feature dataset must be available locally before starting the backend.
+
+Large model artifacts and some datasets may be excluded from Git. A fresh repository clone may therefore require these resources to be obtained or generated separately.
+
+### 10.6 Start the Backend
+
+From the project root, run:
 
 ```bash
-python scripts/train_and_evaluate_demand_models_v2.py
+python -m uvicorn backend.app.main:app --reload
 ```
 
-The scripts expect the required input datasets to be available in the `data/` directory.
+The backend will normally be available at:
 
-## 14. Limitations and Future Work
+`http://localhost:8000`
 
-### Current Limitations
+Open the API documentation at:
 
-- The project currently focuses on selected NYC bus routes for passenger-demand forecasting.
-- The ridership dataset provides hourly passenger counts, not unique passenger identities or stop-level boarding information.
-- The available data does not directly provide onboard passenger loads, vehicle capacity utilization, or crowding levels.
-- The bus-speed dataset contains irregular observations and cannot represent every bus journey continuously.
-- Some unusual ridership observations require further investigation to establish their causes.
-- Forecasting results are retrospective and have not yet been validated in a live operational environment.
-- Identifying a slow-moving segment does not independently establish traffic congestion or its cause.
+`http://localhost:8000/docs`
 
-### Future Work
+Check the health endpoint:
 
-- Integrate and validate NYC GTFS route and service information.
-- Develop route-level demand profiles and explainable indicators.
-- Investigate route clustering and service-planning opportunities.
-- Extend forecasting evaluation and test additional forecasting approaches.
-- Develop explainable route-ranking and scenario-analysis methods.
-- Build a backend and frontend for presenting route analysis and recommendations.
-- Evaluate proposed service changes using carefully defined scenarios.
+`http://localhost:8000/health`
 
-## 15. Project Goal
+A successful health response indicates that the required model and feature resources have loaded.
 
-The long-term goal is to develop a data-driven public transportation analysis and route optimization system that can support better understanding of passenger demand, bus travel conditions, and potential service-planning improvements in New York City.
+### 10.7 Install Frontend Dependencies
 
-The current work establishes the data analysis and passenger-demand forecasting foundation for that system.
+Open a separate terminal and navigate to the frontend directory:
+
+```bash
+cd frontend
+```
+
+Install the packages:
+
+```bash
+npm install
+```
+
+### 10.8 Start the Frontend
+
+Run:
+
+```bash
+npm run dev
+```
+
+The Vite development server normally starts at:
+
+`http://localhost:5173`
+
+Make sure the frontend is configured to communicate with the correct backend address.
+
+### 10.9 Build the Frontend
+
+To create a production build:
+
+```bash
+npm run build
+```
+
+The build runs TypeScript checking followed by the Vite production build.
+
+---
+
+## 11. Analysis Scripts and Project Outputs
+
+RouteRanker includes scripts and output files to support reproducibility and further examination of the analytical results.
+
+### Important Analysis Scripts
+
+| Script | Description |
+|---|---|
+| `compare_demand_with_gtfs_schedule_v2.py` | Compares passenger demand profiles with planned GTFS schedule profiles. |
+| `evaluate_forecast_baselines_v2.py` | Evaluates forecasting approaches and generates comparison results. |
+
+### Important Output Directories
+
+| Directory | Description |
+|---|---|
+| `data/analysis_v2/` | Demand and schedule comparison outputs, including matched, unmatched, and excluded profiles. |
+| `data/evaluation_v2/` | Forecasting evaluation results and performance breakdowns. |
+| `frontend/public/data/` | Data files used by the frontend dashboard. |
+| `reports/` | Project analysis and diagnostic reports. |
+| `models/` | Trained forecasting model and metadata. |
+
+The analysis scripts and reports help users understand how the results were produced and what assumptions were applied.
+
+---
+
+## 12. Limitations and Important Considerations
+
+The results produced by RouteRanker depend on the quality, coverage, and assumptions of the available data.
+
+The following limitations should be considered when interpreting the results.
+
+### 12.1 Selected Route Coverage
+
+The analysis focuses on eight selected NYC bus routes. The findings should not automatically be generalized to every bus route in New York City or other transportation networks.
+
+### 12.2 Publication Delay Assumption
+
+The seven-day historical publication delay is an experimental assumption used for forecasting. It is not a verified guarantee of the actual MTA data publication process.
+
+### 12.3 Planned and Actual Bus Services
+
+GTFS schedules describe planned services. They do not establish whether a bus actually operated or completed its scheduled journey.
+
+### 12.4 Different Dataset Periods
+
+Historical passenger demand and available GTFS schedule profiles cover different date ranges. The demand and schedule analysis therefore has a temporal coverage limitation.
+
+### 12.5 Unmatched Records
+
+Some demand and schedule profiles cannot be matched. These records are documented separately rather than being silently treated as valid comparisons.
+
+### 12.6 Traffic Bottleneck Interpretation
+
+Low observed bus speed can indicate a potential bottleneck, but it does not independently establish the reason for the reduced speed.
+
+### 12.7 Scenario Simulation
+
+Scenario outputs are hypothetical and depend on the assumptions used in the simulation. They should not be interpreted as actual implemented transportation changes or guaranteed improvements.
+
+### 12.8 Forecasting Performance
+
+Overall forecasting metrics do not describe every route and time period equally. Route-level and other detailed performance breakdowns should also be considered.
+
+---
+
+## 13. Future Enhancements
+
+Possible future improvements include:
+
+- Expanding the analysis to additional bus routes and transit networks.
+- Integrating more recent and consistently matched passenger demand and GTFS data.
+- Incorporating actual completed-trip and vehicle arrival information.
+- Improving the use of traffic and operational data.
+- Evaluating additional forecasting approaches.
+- Adding prediction uncertainty and confidence intervals.
+- Improving scenario simulation with additional operational constraints.
+- Expanding automated testing and deployment.
+- Introducing continuous data-quality and model-performance monitoring.
+
+These are potential future development directions, not claims that the functionality has already been implemented.
+
+---
+
+## 14. Conclusion
+
+RouteRanker demonstrates how public transportation data, machine learning, schedule analysis, and interactive visualization can be combined into a unified transit analytics platform.
+
+The project examines passenger demand patterns, evaluates forecasting methods, investigates the relationship between demand and planned bus services, and identifies potential traffic bottlenecks.
+
+By combining analytical results with clear explanations of data limitations and assumptions, RouteRanker aims to support more transparent and evidence-based public transportation planning.
+
+---
+
+## 15. Project Information
+
+| Item | Details |
+|---|---|
+| Project | Powered Public Transit Route Optimization |
+| Application name | RouteRanker |
+| Domain | Data Science and Public Transportation Analytics |
+| Location | New York City, USA |
+| Frontend | React, TypeScript, Vite |
+| Backend | Python, FastAPI |
+| Database | PostgreSQL |
+| Machine Learning | Scikit-learn |
+| Repository | [GitHub Repository](https://github.com/springboardmentor441p-coderr/Powered-Public-Transit-Route-Optimization) |
+
+**Data sources:**
+
+- [NYC Open Data](https://data.cityofnewyork.us/)
+- [MTA Developer Resources](https://new.mta.info/developers)
+
+---
+
+*RouteRanker is an academic and technical decision-support project developed using publicly available transportation data. Its findings are intended for analytical and planning purposes.*

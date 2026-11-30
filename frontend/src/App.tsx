@@ -1,8 +1,17 @@
 
-import { useCallback, useEffect, useMemo, useState } from 'react'
-import Analytics, { type ExecutiveModelMetrics } from './Analytics'
-import RouteComparison from './RouteComparison'
+import {
+  lazy,
+  Suspense,
+  useCallback,
+  useEffect,
+  useMemo,
+  useState,
+} from 'react'
+import type { ExecutiveModelMetrics } from './Analytics'
 import './App.css'
+
+const Analytics = lazy(() => import('./Analytics'))
+const RouteComparison = lazy(() => import('./RouteComparison'))
 
 const ROUTES_API = '/api/routes'
 const RANKING_API = '/api/routes/ranking'
@@ -173,7 +182,17 @@ function App() {
         setHealth(
           healthData.status === 'healthy' ? 'Connected' : 'Unavailable',
         )
+
         setCoverage(coverageData)
+
+        // Default route ranking to the complete Version 1 ridership period.
+        setStartDate(
+          coverageData.ridership.first_observation.slice(0, 10),
+        )
+        setEndDate(
+          coverageData.ridership.last_observation.slice(0, 10),
+        )
+
         setRoutes(routesData.routes ?? [])
         setSelectedRoutes(
           (routesData.routes ?? []).map(
@@ -277,6 +296,7 @@ function App() {
     setSelectedRoutes([])
   }
 
+  // These summary values use eligible routes only.
   const totalBoardings = ranking?.ranking.reduce(
     (total, route) => total + route.total_boardings,
     0,
@@ -289,6 +309,51 @@ function App() {
         0,
       ) / ranking.ranking.length
       : null
+
+  // Ranking insights preserve the original API rank, independently
+  // of the sorting selected in the results table.
+  const rankedRoutes = ranking
+    ? [...ranking.ranking].sort((a, b) => a.rank - b.rank)
+    : []
+
+  const routesWithDemand = rankedRoutes.filter(
+    (route) => route.average_hourly_boardings !== null,
+  )
+
+  const highestDemandRoute =
+    routesWithDemand.length > 0
+      ? routesWithDemand.reduce((highest, route) =>
+        (route.average_hourly_boardings ?? -1) >
+          (highest.average_hourly_boardings ?? -1)
+          ? route
+          : highest,
+      )
+      : null
+
+  const lowestDemandRoute =
+    routesWithDemand.length > 0
+      ? routesWithDemand.reduce((lowest, route) =>
+        (route.average_hourly_boardings ?? Infinity) <
+          (lowest.average_hourly_boardings ?? Infinity)
+          ? route
+          : lowest,
+      )
+      : null
+
+  const demandDifference =
+    highestDemandRoute && lowestDemandRoute
+      ? (highestDemandRoute.average_hourly_boardings ?? 0) -
+      (lowestDemandRoute.average_hourly_boardings ?? 0)
+      : null
+
+  const maximumAverageBoardings =
+    routesWithDemand.length > 0
+      ? Math.max(
+        ...routesWithDemand.map(
+          (route) => route.average_hourly_boardings ?? 0,
+        ),
+      )
+      : 0
 
   const displayedRanking = useMemo(() => {
     if (!ranking) return []
@@ -482,7 +547,7 @@ function App() {
           <article className="stat-card overview-stat-card">
             <div className="stat-card-top">
               <span className="stat-label">RIDERSHIP RECORDS</span>
-              <span className="stat-icon stat-icon-cyan">▤</span>
+              <span className="stat-icon stat-icon-cyan">◤</span>
             </div>
             <strong>
               {initialLoading
@@ -638,7 +703,7 @@ function App() {
                   {initialLoading
                     ? 'Loading…'
                     : coverage?.ridership.missing_availability === 0
-                      ? 'No missing timestamps'
+                      ? 'No missing availability timestamps'
                       : 'Review required'}
                 </strong>
                 <p>{initialLoading ? 'Checking records' : availabilityStatus}</p>
@@ -887,11 +952,15 @@ function App() {
                   <strong>{ranking.eligible_route_count}</strong>
                 </div>
                 <div>
-                  <span className="stat-label">TOTAL BOARDINGS</span>
+                  <span className="stat-label">
+                    TOTAL BOARDINGS · ELIGIBLE ROUTES
+                  </span>
                   <strong>{formatNumber(totalBoardings)}</strong>
                 </div>
                 <div>
-                  <span className="stat-label">AVERAGE COMPLETENESS</span>
+                  <span className="stat-label">
+                    AVERAGE COMPLETENESS · ELIGIBLE ROUTES
+                  </span>
                   <strong>
                     {averageCompleteness === null
                       ? '—'
@@ -903,6 +972,147 @@ function App() {
                   <strong>{ranking.excluded_route_count}</strong>
                 </div>
               </div>
+
+              {/* RANKING INSIGHTS */}
+              {rankedRoutes.length > 0 && (
+                <section className="ranking-insights">
+                  <div className="ranking-subsection-heading">
+                    <div>
+                      <span className="eyebrow">NETWORK DEMAND INSIGHTS</span>
+                      <h3>What the ranking reveals</h3>
+                      <p>
+                        Comparison of average hourly estimated passenger
+                        boardings across eligible routes.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="ranking-insight-grid">
+                    <article className="ranking-insight-card ranking-insight-high">
+                      <span className="ranking-insight-label">
+                        HIGHEST AVERAGE DEMAND
+                      </span>
+                      {highestDemandRoute ? (
+                        <>
+                          <strong className="ranking-insight-route">
+                            {highestDemandRoute.route_id}
+                          </strong>
+                          <span className="ranking-insight-value">
+                            {formatNumber(
+                              highestDemandRoute.average_hourly_boardings,
+                            )}
+                          </span>
+                          <small>Estimated boardings per observed hour</small>
+                        </>
+                      ) : (
+                        <span>Not available</span>
+                      )}
+                    </article>
+
+                    <article className="ranking-insight-card ranking-insight-low">
+                      <span className="ranking-insight-label">
+                        LOWEST AVERAGE DEMAND
+                      </span>
+                      {lowestDemandRoute ? (
+                        <>
+                          <strong className="ranking-insight-route">
+                            {lowestDemandRoute.route_id}
+                          </strong>
+                          <span className="ranking-insight-value">
+                            {formatNumber(
+                              lowestDemandRoute.average_hourly_boardings,
+                            )}
+                          </span>
+                          <small>Estimated boardings per observed hour</small>
+                        </>
+                      ) : (
+                        <span>Not available</span>
+                      )}
+                    </article>
+
+                    <article className="ranking-insight-card ranking-insight-difference">
+                      <span className="ranking-insight-label">
+                        DEMAND DIFFERENCE
+                      </span>
+                      <strong className="ranking-insight-value">
+                        {demandDifference === null
+                          ? '—'
+                          : formatNumber(demandDifference)}
+                      </strong>
+                      <small>
+                        Difference between the highest and lowest route
+                        averages
+                      </small>
+                    </article>
+                  </div>
+                </section>
+              )}
+
+              {/* AVERAGE HOURLY BOARDINGS CHART */}
+              {routesWithDemand.length > 0 && (
+                <section className="ranking-chart-section">
+                  <div className="ranking-subsection-heading">
+                    <div>
+                      <span className="eyebrow">ROUTE-LEVEL COMPARISON</span>
+                      <h3>Average hourly boardings by route</h3>
+                      <p>
+                        Routes are displayed in their original demand-ranking
+                        order. Longer bars indicate higher average estimated
+                        boardings.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div
+                    className="ranking-chart"
+                    role="img"
+                    aria-label="Horizontal bar chart comparing average hourly estimated boardings by eligible bus route"
+                  >
+                    {routesWithDemand.map((route) => {
+                      const value = route.average_hourly_boardings ?? 0
+                      const barWidth =
+                        maximumAverageBoardings > 0
+                          ? (value / maximumAverageBoardings) * 100
+                          : 0
+
+                      return (
+                        <div
+                          className="ranking-chart-row"
+                          key={route.route_id}
+                        >
+                          <div className="ranking-chart-label">
+                            <span className="ranking-chart-rank">
+                              #{route.rank}
+                            </span>
+                            <strong>{route.route_id}</strong>
+                          </div>
+
+                          <div className="ranking-chart-track">
+                            <div
+                              className={`ranking-chart-bar ${route.rank === 1
+                                  ? 'ranking-chart-bar-top'
+                                  : ''
+                                }`}
+                              style={{ width: `${barWidth}%` }}
+                            />
+                          </div>
+
+                          <span className="ranking-chart-value">
+                            {formatNumber(value)}
+                          </span>
+                        </div>
+                      )
+                    })}
+                  </div>
+
+                  <p className="ranking-chart-note">
+                    Values represent average passenger boardings across
+                    available hourly observations in the selected period.
+                    Missing hours are not treated as zero. Only routes meeting
+                    the selected completeness requirement are included.
+                  </p>
+                </section>
+              )}
 
               <div className="ranking-toolbar">
                 <label className="ranking-search">
@@ -1068,10 +1278,26 @@ function App() {
         </section>
 
         {/* 02. PASSENGER DEMAND, MODEL PERFORMANCE AND BOTTLENECK ANALYTICS */}
-        <Analytics onModelMetricsChange={handleModelMetricsChange} />
+        <Suspense
+          fallback={
+            <p className="muted" role="status">
+              Loading passenger demand and model analytics...
+            </p>
+          }
+        >
+          <Analytics onModelMetricsChange={handleModelMetricsChange} />
+        </Suspense>
 
         {/* 04. ROUTE COMPARISON */}
-        <RouteComparison />
+        <Suspense
+          fallback={
+            <p className="muted" role="status">
+              Loading route comparison...
+            </p>
+          }
+        >
+          <RouteComparison />
+        </Suspense>
 
         {/* 09. DATA COVERAGE AND METHODOLOGY */}
         <section id="coverage" className="panel">

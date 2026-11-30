@@ -2529,3 +2529,211 @@ tbody tr:hover {
     min-height: auto;
   }
 }
+
+/* =========================================================
+   ROUTE RANKING - INSIGHTS AND DEMAND COMPARISON CHART
+========================================================= */
+
+.ranking-insights,
+.ranking-chart-section {
+  margin: 28px 0;
+}
+
+.ranking-subsection-heading {
+  margin-bottom: 17px;
+}
+
+.ranking-subsection-heading h3 {
+  margin: 6px 0;
+  color: #edf6ff;
+  font-size: 19px;
+  font-weight: 750;
+}
+
+.ranking-subsection-heading p {
+  margin: 0;
+  color: #91a9c5;
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.ranking-insight-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.ranking-insight-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  min-height: 155px;
+  gap: 9px;
+  padding: 19px;
+  border: 1px solid rgba(105, 164, 215, .19);
+  border-radius: 13px;
+  background: linear-gradient(145deg,
+      rgba(20, 47, 76, .95),
+      rgba(12, 32, 55, .98));
+}
+
+.ranking-insight-high {
+  border-top: 3px solid #43cbb3;
+}
+
+.ranking-insight-low {
+  border-top: 3px solid #729de7;
+}
+
+.ranking-insight-difference {
+  border-top: 3px solid #a78bfa;
+}
+
+.ranking-insight-label {
+  color: #91abc7;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  line-height: 1.5;
+}
+
+.ranking-insight-route {
+  color: #eaf6ff;
+  font-size: 25px;
+  font-weight: 850;
+  line-height: 1.2;
+}
+
+.ranking-insight-value {
+  color: #85dbe8;
+  font-size: 23px;
+  font-weight: 800;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.ranking-insight-card small {
+  color: #91a9c5;
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+.ranking-chart-section {
+  padding: 21px;
+  border: 1px solid rgba(105, 164, 215, .17);
+  border-radius: 13px;
+  background: rgba(7, 23, 40, .36);
+}
+
+.ranking-chart {
+  display: grid;
+  gap: 17px;
+  margin-top: 23px;
+}
+
+.ranking-chart-row {
+  display: grid;
+  grid-template-columns: 85px minmax(80px, 1fr) 85px;
+  align-items: center;
+  gap: 13px;
+  min-width: 0;
+}
+
+.ranking-chart-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.ranking-chart-label strong {
+  color: #e5f2ff;
+  font-size: 12px;
+}
+
+.ranking-chart-rank {
+  color: #829bb9;
+  font-size: 10px;
+  font-weight: 750;
+}
+
+.ranking-chart-track {
+  height: 12px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: rgba(110, 142, 176, .17);
+}
+
+.ranking-chart-bar {
+  height: 100%;
+  min-width: 0;
+  border-radius: 20px;
+  background: linear-gradient(90deg, #3989d8, #42bfd1);
+  transition: width .35s ease;
+}
+
+.ranking-chart-bar-top {
+  background: linear-gradient(90deg, #36b99f, #70dfc2);
+  box-shadow: 0 0 12px rgba(57, 198, 173, .2);
+}
+
+.ranking-chart-value {
+  color: #b9d8ec;
+  font-size: 11px;
+  font-weight: 750;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.ranking-chart-note {
+  margin: 20px 0 0;
+  padding-top: 13px;
+  border-top: 1px solid rgba(148, 178, 218, .12);
+  color: #8199b7;
+  font-size: 10px;
+  line-height: 1.7;
+}
+
+/* Responsive ranking insights and chart */
+
+@media (max-width: 850px) {
+  .ranking-insight-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ranking-insight-difference {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 550px) {
+  .ranking-insight-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ranking-insight-difference {
+    grid-column: auto;
+  }
+
+  .ranking-chart-section {
+    padding: 15px;
+  }
+
+  .ranking-chart-row {
+    grid-template-columns: 66px minmax(50px, 1fr) 65px;
+    gap: 8px;
+  }
+
+  .ranking-chart-label {
+    gap: 5px;
+  }
+
+  .ranking-chart-label strong {
+    font-size: 11px;
+  }
+
+  .ranking-chart-value {
+    font-size: 10px;
+  }
+}

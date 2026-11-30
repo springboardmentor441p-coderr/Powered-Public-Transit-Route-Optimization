@@ -1,0 +1,18 @@
+metric,value
+Demand records,17168
+Demand profile rows,384
+Demand routes,8
+Demand start date,2026-06-04 14:00:00
+Demand end date,2026-09-01 23:00:00
+GTFS schedule profile rows,627
+GTFS schedule routes,8
+GTFS feeds,4
+GTFS schedule profile date start,2026-10-12
+GTFS schedule profile date end,2027-01-02
+Ordinary schedule profile rows,384
+Excluded schedule profile rows,243
+Matched route-hour-day profiles,384
+Demand-only profiles,0
+Schedule-only profiles,0
+Matched routes,8
+Matched weekday/weekend profiles,2
