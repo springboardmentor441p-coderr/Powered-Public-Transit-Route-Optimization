@@ -75,6 +75,78 @@ All 16 notebooks retain the analytical workflow and saved outputs:
 Read the [capability contract](documentation/CAPABILITY_CONTRACT.md) and
 [forecast acceptance policy](documentation/FORECAST_ACCEPTANCE.json) before interpreting results.
 
+## System architecture
+
+```mermaid
+flowchart LR
+    UI["React and TypeScript dashboard"] <-->|"Same-origin /api requests"| API["FastAPI"]
+    API <-->|"Query evidence and save records"| DB[("PostgreSQL")]
+    API -->|"Load verified forecast pipeline"| Model["Frozen model bundle"]
+    API -->|"Read dated stop times and patterns"| GTFS["Historical GTFS ZIPs"]
+    MTA["MTA Bus Time"] -->|"Current vehicle reports"| API
+    API -->|"Write downloadable replay snapshots"| Files["Persistent snapshot files"]
+```
+
+React renders the workspaces and passes the route, period, and other selections
+to the API. FastAPI applies date eligibility and availability rules, queries
+PostgreSQL, and loads the fitted pipeline when a forecast is requested. Training
+runs offline. PostgreSQL stores model metadata and evaluation results, while the
+fitted model files are restored with the validated data bundle.
+
+## Data and model workflow
+
+```mermaid
+flowchart TD
+    R["MTA ridership estimates"] --> V["Validate inputs and preserve fingerprints"]
+    G["Dated GTFS captures"] --> V
+    V --> S["Apply service calendars and exceptions"]
+    S --> J["Match route identity and date"]
+    J --> F["Daily and hourly evidence, profiles, and audit"]
+    F --> I["Versioned PostgreSQL import"]
+    F --> T["Chronological forecast experiment"]
+    T --> B["Compare against seasonal references on common rows"]
+    B --> P["Freeze selected pipeline and evaluation"]
+    P --> Q["Dated forecast in the dashboard"]
+    F --> C["Exploratory route groups and named review indicators"]
+    I --> W["Timetables, route comparison, and planning scenarios"]
+```
+
+Historical reconstruction keeps the selected schedule version, source coverage
+and eligibility flags. Forecast features follow a defined issue-time cutoff.
+Route grouping describes similar profiles. Review priorities order routes by a
+named indicator, and timetable drafts calculate conditional service and cost
+changes from explicit assumptions.
+
+## PostgreSQL data model
+
+The diagram shows selected relationships enforced by the schema. Daily and
+hourly evidence use the composite route key `(data_version, route)`, so a route
+identifier stays tied to the imported dataset version.
+
+```mermaid
+erDiagram
+    rr_dataset_versions ||--o{ rr_routes : catalogs
+    rr_routes ||--o{ rr_daily : daily_evidence
+    rr_routes ||--o{ rr_hourly : hourly_evidence
+    rr_dataset_versions o|--o{ rr_models : versions
+    rr_models ||--o{ rr_evaluation_evidence : evaluated_by
+    rr_models o|--o{ rr_forecasts : used_for
+    rr_replays o|--o{ rr_forecasts : provides_context
+    rr_replays o|--o{ rr_scenarios : provides_context
+```
+
+| Records | Key or scope | Dashboard use |
+|---|---|---|
+| `rr_daily`, `rr_hourly` | Dataset version, route, service date, and hour for hourly rows | Trends, matched demand/service views, and forecast inputs |
+| `rr_geometry`, `rr_profiles`, `rr_audit_*` | Versioned geometry, profiles, and source or schedule audit evidence | Maps, grouping, frequency gaps, and stop overlap |
+| `rr_models`, `rr_evaluation_evidence`, `rr_forecasts` | Model version and evaluation or forecast identity | Model scores, saved predictions, and provenance |
+| `rr_replays`, `rr_monitor_snapshots` | Replay session or snapshot identifier | Historical release clock and downloadable snapshots |
+| `rr_scenarios`, `rr_pilot_plans`, `rr_pilot_decisions` | Saved scenario or pilot record | Proposal comparison and review history |
+| `rr_live_samples` | Stored MTA vehicle samples | Live service history, separate from historical ridership |
+
+See the [architecture notes](documentation/ARCHITECTURE.md), [API contract](documentation/API_CONTRACT.md),
+and [schema](backend/db.py) for implementation details.
+
 ## Run the application
 
 Requirements: **Python 3.11, Node.js 22 and PostgreSQL**. Restore the validated
