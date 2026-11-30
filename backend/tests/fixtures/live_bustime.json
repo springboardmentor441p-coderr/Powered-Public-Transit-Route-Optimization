@@ -1,0 +1,61 @@
+{
+  "Siri": {
+    "ServiceDelivery": {
+      "ResponseTimestamp": "2026-11-30T14:30:00.000-05:00",
+      "VehicleMonitoringDelivery": [
+        {
+          "ResponseTimestamp": "2026-11-30T14:30:00.000-05:00",
+          "VehicleActivity": [
+            {
+              "RecordedAtTime": "2026-11-30T14:29:45.000-05:00",
+              "MonitoredVehicleJourney": {
+                "LineRef": "MTA NYCT_M15+",
+                "DirectionRef": "0",
+                "PublishedLineName": "M15+",
+                "DestinationName": "SELECT BUS SOUTH FERRY via 2 AV",
+                "VehicleLocation": {
+                  "Longitude": -73.9742,
+                  "Latitude": 40.7505
+                },
+                "Bearing": 208.5,
+                "VehicleRef": "MTA NYCT_5912",
+                "Occupancy": "seatsAvailable"
+              }
+            },
+            {
+              "RecordedAtTime": "2026-11-30T14:29:50.000-05:00",
+              "MonitoredVehicleJourney": {
+                "LineRef": "MTA NYCT_M15+",
+                "DirectionRef": "1",
+                "PublishedLineName": "M15+",
+                "DestinationName": "SELECT BUS 125 ST via 1 AV",
+                "VehicleLocation": {
+                  "Longitude": -73.9618,
+                  "Latitude": 40.7689
+                },
+                "Bearing": 28.0,
+                "VehicleRef": "MTA NYCT_5938",
+                "Occupancy": "standingAvailable"
+              }
+            },
+            {
+              "RecordedAtTime": "2026-11-30T14:29:40.000-05:00",
+              "MonitoredVehicleJourney": {
+                "LineRef": "MTA NYCT_M15+",
+                "DirectionRef": "0",
+                "PublishedLineName": "M15+",
+                "DestinationName": "SELECT BUS SOUTH FERRY via 2 AV",
+                "VehicleLocation": {
+                  "Longitude": -73.9891,
+                  "Latitude": 40.7224
+                },
+                "Bearing": 205.0,
+                "VehicleRef": "MTA NYCT_5951"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

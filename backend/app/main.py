@@ -9,7 +9,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from backend.app.data import load_app_data
-from backend.app.routers import evaluation, gtfs, history, overview, replay, review, routes, scenarios
+from backend.app.routers import evaluation, gtfs, history, live, overview, replay, review, routes, scenarios
 from backend.app.runtime_store import RuntimeStore
 
 
@@ -51,6 +51,7 @@ def create_app(app_data_dir: Path | None = None, runtime_dir: Path | None = None
     app.include_router(gtfs.router)
     app.include_router(history.router)
     app.include_router(replay.router)
+    app.include_router(live.router)
 
     @app.get("/api/health")
     def health():

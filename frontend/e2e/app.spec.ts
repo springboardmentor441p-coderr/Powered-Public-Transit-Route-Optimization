@@ -40,6 +40,8 @@ test("walks through every transit dashboard screen with zero errors and saves sc
   await expect(page.getByTestId("context-bar")).toBeVisible();
   await expect(page.getByTestId("network-map")).toBeVisible();
   await expect(page.getByTestId("provenance-legend")).toContainText("Predicted boardings (experimental)");
+  await expect(page.getByTestId("provenance-legend")).toContainText("Live forecast (experimental)");
+  await expect(page.getByTestId("provenance-legend")).toContainText("MTA-reported vehicle data");
   await page.waitForTimeout(500);
   await page.screenshot({ path: path.join(SCREENSHOT_DIR, "01_overview.png"), fullPage: true });
 
@@ -126,6 +128,9 @@ test("walks through every transit dashboard screen with zero errors and saves sc
   await page.getByRole("button", { name: "Replay", exact: true }).click();
   await expect(page.getByRole("heading", { name: "Historical Replay" })).toBeVisible();
   await expect(page.getByTestId("replay-banner")).toBeVisible();
+  await expect(page.getByTestId("virtual-date")).toBeVisible();
+  await page.getByLabel("Replay start date").fill("2026-10-18");
+  await page.getByLabel("Reporting delay").selectOption("1");
   await page.getByRole("button", { name: "Reset with these settings" }).click();
   await expect(page.getByTestId("virtual-date")).toHaveText("2026-10-18");
   await page.getByRole("button", { name: "Advance one day" }).click();
@@ -195,6 +200,25 @@ test("walks through every transit dashboard screen with zero errors and saves sc
   await expect(page.getByText(/B44/)).toBeVisible();
   await page.waitForTimeout(500);
   await page.screenshot({ path: path.join(SCREENSHOT_DIR, "07_gtfs_upload.png"), fullPage: true });
+
+  // 8. Live predictions, Bus Time vehicles & registry (with LIVE_FAKE_DATA=1)
+  await page
+    .getByRole("navigation", { name: "Primary Navigation" })
+    .getByRole("button", { name: "Live", exact: true })
+    .click();
+  await expect(page.getByTestId("live-banner")).toBeVisible();
+  await expect(page.getByTestId("live-banner")).toContainText("ridership published through");
+  await expect(page.getByRole("heading", { name: /Live Predictions & Vehicle Monitoring/i })).toBeVisible();
+  await page.getByRole("button", { name: "Issue forecast" }).click();
+  await expect(page.getByTestId("live-forecast-card")).toContainText("fewer past weeks");
+  await expect(page.getByTestId("live-vehicles-section")).toContainText("Seats available");
+  await expect(page.getByTestId("live-vehicles-section")).toContainText("5912");
+  await page.getByRole("button", { name: "Check for newly published data" }).click();
+  await expect(page.getByTestId("live-registry-section")).toContainText("Checked through");
+  await expect(page.getByTestId("live-evaluation-section")).toContainText("Waiting for published data");
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await page.waitForTimeout(500);
+  await page.screenshot({ path: path.join(SCREENSHOT_DIR, "08_live.png"), fullPage: true });
 
   // Assert prohibited crowding terminology never appears anywhere in UI
   const bodyText = (await page.locator("body").innerText()).toLowerCase();

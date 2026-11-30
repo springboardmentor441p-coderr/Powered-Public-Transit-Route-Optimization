@@ -1,13 +1,15 @@
 import React from "react";
 import {
   DAY_TYPES,
+  LiveStatus,
+  NOT_AVAILABLE,
   OBS_END,
   OBS_START,
   ReplayState,
   RouteSummary,
 } from "../api";
 
-export type AppMode = "historical" | "replay";
+export type AppMode = "historical" | "replay" | "live";
 
 export interface ViewContext {
   mode: AppMode;
@@ -46,6 +48,7 @@ export const ContextBar: React.FC<ContextBarProps> = ({ ctx, routes, onChange })
               [
                 ["historical", "Historical observations"],
                 ["replay", "Historical replay"],
+                ["live", "Live"],
               ] as Array<[ViewContext["mode"], string]>
             ).map(([id, label]) => (
               <button
@@ -131,8 +134,9 @@ export const ContextBar: React.FC<ContextBarProps> = ({ ctx, routes, onChange })
         </button>
 
         <p className="ml-auto max-w-sm text-[11px] leading-snug text-slate-500">
-          Recorded data covers {OBS_START} to {OBS_END} (typical days only). Filters apply to route detail,
-          comparison and ranking screens.
+          {ctx.mode === "live"
+            ? "Live mode shows current New York conditions on the Live tab. Historical filters apply on the historical screens."
+            : `Recorded data covers ${OBS_START} to ${OBS_END} (typical days only). Filters apply to route detail, comparison and ranking screens.`}
         </p>
       </div>
     </div>
@@ -192,6 +196,38 @@ export const ReplayBanner: React.FC<ReplayBannerProps> = ({ state, busy, error, 
   );
 };
 
+interface LiveBannerProps {
+  status: LiveStatus | null;
+  error: string | null;
+  onOpen: () => void;
+}
+
+export const LiveBanner: React.FC<LiveBannerProps> = ({ status, error, onOpen }) => (
+  <div className="border-b border-blue-200 bg-blue-50" role="status" data-testid="live-banner">
+    <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-3 gap-y-1 px-4 py-2 text-xs text-blue-950 sm:px-6">
+      <span className="rounded bg-blue-200 px-2 py-0.5 font-bold uppercase tracking-wide text-blue-950">
+        Live
+      </span>
+      {status ? (
+        <span>
+          Live · New York time <strong>{status.now_ny_time}</strong> · ridership published through{" "}
+          <strong>{status.published_through}</strong> ({status.delay_days} days behind) · timetable
+          downloaded <strong>{status.gtfs_download_date ?? NOT_AVAILABLE}</strong>
+        </span>
+      ) : (
+        <span>{error ?? "Checking live New York status..."}</span>
+      )}
+      <button
+        type="button"
+        onClick={onOpen}
+        className="ml-auto rounded bg-blue-900 px-2 py-0.5 font-semibold text-white hover:bg-blue-800"
+      >
+        Open live
+      </button>
+    </div>
+  </div>
+);
+
 export const ProvenanceLegend: React.FC = () => (
   <footer className="mt-10 border-t border-slate-200 bg-white" data-testid="provenance-legend">
     <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-5 gap-y-2 px-4 py-4 text-[11px] text-slate-600 sm:px-6">
@@ -204,6 +240,12 @@ export const ProvenanceLegend: React.FC = () => (
       </span>
       <span className="inline-flex items-center gap-1.5">
         <span className="h-2.5 w-2.5 rounded-sm bg-blue-600" /> Predicted boardings (experimental)
+      </span>
+      <span className="inline-flex items-center gap-1.5">
+        <span className="h-2.5 w-2.5 rounded-sm bg-emerald-600" /> Live forecast (experimental)
+      </span>
+      <span className="inline-flex items-center gap-1.5">
+        <span className="h-2.5 w-2.5 rounded-sm bg-sky-500" /> MTA-reported vehicle data
       </span>
       <span className="inline-flex items-center gap-1.5">
         <span className="h-2.5 w-2.5 rounded-sm bg-amber-500" /> Scenario assumptions

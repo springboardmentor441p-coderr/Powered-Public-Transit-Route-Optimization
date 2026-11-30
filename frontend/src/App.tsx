@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useMemo, useState } from "react";
 import {
   api,
   HistoryQuery,
+  LiveStatus,
   ReplayState,
   EvaluationData,
   GroupsData,
@@ -15,6 +16,7 @@ import { ComparePage } from "./components/ComparePage";
 import {
   ContextBar,
   DEFAULT_CONTEXT,
+  LiveBanner,
   ProvenanceLegend,
   ReplayBanner,
   ViewContext,
@@ -22,6 +24,7 @@ import {
 import { DayScenarioPanel } from "./components/DayScenarioPanel";
 import { EvaluationPage } from "./components/EvaluationPage";
 import { ForecastIssuePanel } from "./components/ForecastIssuePanel";
+import { LivePage } from "./components/LivePage";
 import { NetworkMapPanel } from "./components/NetworkMapPanel";
 import { RankingSection } from "./components/RankingSection";
 import { ReplayPage } from "./components/ReplayPage";
@@ -41,6 +44,7 @@ type TabId =
   | "groups"
   | "evaluation"
   | "replay"
+  | "live"
   | "scenarios"
   | "gtfs";
 
@@ -52,6 +56,7 @@ const TABS: Array<{ id: TabId; label: string }> = [
   { id: "groups", label: "Route Groups" },
   { id: "evaluation", label: "Forecasts & Evaluation" },
   { id: "replay", label: "Replay" },
+  { id: "live", label: "Live" },
   { id: "scenarios", label: "Scenarios" },
   { id: "gtfs", label: "GTFS Upload" },
 ];
@@ -97,6 +102,8 @@ export const App: React.FC = () => {
   const [replayState, setReplayState] = useState<ReplayState | null>(null);
   const [replayBusy, setReplayBusy] = useState(false);
   const [replayError, setReplayError] = useState<string | null>(null);
+  const [liveStatus, setLiveStatus] = useState<LiveStatus | null>(null);
+  const [liveStatusError, setLiveStatusError] = useState<string | null>(null);
   const [scenarioInit, setScenarioInit] = useState({
     route: "M15+",
     dayGroup: "weekday",
@@ -168,12 +175,34 @@ export const App: React.FC = () => {
     setActiveTab("scenarios");
   };
 
-  // Opening the Replay tab turns on replay mode.
+  // Opening the Replay or Live tab turns on that mode.
   useEffect(() => {
     if (activeTab === "replay" && ctx.mode !== "replay") {
       setCtx((c) => ({ ...c, mode: "replay" }));
+    } else if (activeTab === "live" && ctx.mode !== "live") {
+      setCtx((c) => ({ ...c, mode: "live" }));
     }
   }, [activeTab, ctx.mode]);
+
+  const refreshLiveStatus = useCallback(() => {
+    api
+      .getLiveStatus()
+      .then((s) => {
+        setLiveStatus(s);
+        setLiveStatusError(null);
+      })
+      .catch((e) => {
+        setLiveStatusError(
+          e instanceof Error ? e.message : "Could not load live New York status."
+        );
+      });
+  }, []);
+
+  useEffect(() => {
+    if (ctx.mode === "live") {
+      refreshLiveStatus();
+    }
+  }, [ctx.mode, refreshLiveStatus]);
 
   // Find or create a replay session the first time replay mode is used.
   useEffect(() => {
@@ -316,6 +345,12 @@ export const App: React.FC = () => {
             onControl={(action) => controlReplay({ action })}
             onOpen={() => setActiveTab("replay")}
           />
+        ) : ctx.mode === "live" ? (
+          <LiveBanner
+            status={liveStatus}
+            error={liveStatusError}
+            onOpen={() => setActiveTab("live")}
+          />
         ) : null}
       </header>
       {!loading && !error ? <ContextBar ctx={ctx} routes={routes} onChange={setCtx} /> : null}
@@ -424,6 +459,17 @@ export const App: React.FC = () => {
                 onControl={controlReplay}
                 onCompare={() => setActiveTab("compare")}
                 onScenario={(date) => openDayScenario(selectedRoute, date, "forecast")}
+              />
+            ) : null}
+
+            {activeTab === "live" ? (
+              <LivePage
+                route={selectedRoute}
+                geometries={groups?.geometries ?? null}
+                status={liveStatus}
+                statusError={liveStatusError}
+                isTabActive={activeTab === "live"}
+                onRefreshStatus={refreshLiveStatus}
               />
             ) : null}
 

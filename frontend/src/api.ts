@@ -646,6 +646,31 @@ export const api = {
     }),
   getSavedScenarios: () =>
     fetchJson<{ count: number; rows: SavedScenario[]; source: string }>("/api/scenarios/saved"),
+
+  // ---- Live predictions & vehicles ---------------------------------------
+  getLiveStatus: () => fetchJson<LiveStatus>("/api/live/status"),
+  issueLiveForecast: (payload: { route: string; target_date: string }) =>
+    fetchJson<LiveForecastResponse>("/api/live/forecasts", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    }),
+  listLiveForecasts: (params?: { route?: string; target_date?: string }) => {
+    const q = new URLSearchParams();
+    if (params?.route) q.set("route", params.route);
+    if (params?.target_date) q.set("target_date", params.target_date);
+    const qs = q.toString();
+    return fetchJson<{ count: number; rows: SavedLiveForecast[] }>(
+      `/api/live/forecasts${qs ? `?${qs}` : ""}`
+    );
+  },
+  getLiveVehicles: (route: string) =>
+    fetchJson<LiveVehiclesResponse>(`/api/live/vehicles?route=${encodeURIComponent(route)}`),
+  scoreLiveForecasts: () =>
+    fetchJson<LiveScoreRunResponse>("/api/live/score", {
+      method: "POST",
+    }),
+  getLiveEvaluation: () => fetchJson<LiveEvaluationResponse>("/api/live/evaluation"),
 };
 
 // ---------------------------------------------------------------------------
@@ -955,4 +980,160 @@ export interface SavedScenario {
   inputs: DayScenarioResponse["inputs"] & { demand_label: string; changed_parameters: string[] };
   result: DayScenarioResponse["result"];
 }
+
+export interface LiveStatus {
+  published_through: string;
+  delay_days: number;
+  gtfs_download_date: string | null;
+  gtfs_sha256: string | null;
+  gtfs_service_start: string | null;
+  gtfs_service_end: string | null;
+  bustime_configured: boolean;
+  ny_app_token_configured: boolean;
+  ridership_cache_age_seconds: number | null;
+  gtfs_cache_age_seconds: number | null;
+  now_ny_iso: string;
+  now_ny_display: string;
+  now_ny_time: string;
+  today_ny: string;
+  tomorrow_ny: string;
+}
+
+export interface LiveHourlyRow {
+  hour: number;
+  pred_boardings: number | null;
+  baseline_boardings: number | null;
+  trips_running: number;
+  trips_starting: number;
+  service_hours: number;
+  lags_available_count: number;
+  status: string;
+  low_confidence: boolean;
+}
+
+export interface LiveForecastResponse {
+  forecast_id: string;
+  route: string;
+  target_date: string;
+  issued_at_utc: string;
+  issued_at_ny: string;
+  schedule_available: boolean;
+  status: string;
+  daily_totals: {
+    predicted_boardings: number | null;
+    baseline_boardings: number | null;
+    scheduled_departures: number | null;
+    active_hours: number;
+  };
+  information_policy: {
+    issue_time_utc: string;
+    issue_time_ny: string;
+    horizon: string;
+    published_through: string;
+    delay_days: number;
+    latest_ridership_date_used: string;
+    lags_used_days: number[];
+    lags_skipped_days: number[];
+    lags_summary: string;
+    gtfs_download_date: string;
+    gtfs_sha256: string;
+    model_version: string;
+    storm_flag_note: string;
+    holiday_registry: string;
+  };
+  hourly: LiveHourlyRow[];
+}
+
+export interface SavedLiveForecast {
+  forecast_id: string;
+  issued_at_utc: string;
+  issued_at_ny: string;
+  target_date: string;
+  route: string;
+  predicted_boardings: number | null;
+  baseline_boardings: number | null;
+  scheduled_departures: number | null;
+  active_hours: number;
+  lags_available_count: number;
+  latest_ridership_date_used: string | null;
+  gtfs_download_date: string;
+  gtfs_sha256: string;
+  model_version: string;
+  status: string;
+  eligible_for_official_scoring: boolean;
+  scored: boolean;
+  score: {
+    scored_at_utc: string;
+    actual_boardings: number;
+    model_abs_error: number;
+    baseline_abs_error: number | null;
+  } | null;
+  hourly: LiveHourlyRow[];
+}
+
+export interface LiveVehicle {
+  vehicle_id: string;
+  route: string;
+  direction: string;
+  direction_ref: string | null;
+  latitude: number;
+  longitude: number;
+  bearing: number | null;
+  recorded_at: string | null;
+  occupancy: string | null;
+}
+
+export interface LiveVehiclesResponse {
+  status: string;
+  configured: boolean;
+  route: string;
+  line_ref: string;
+  response_timestamp: string | null;
+  fetched_at_utc: string;
+  updated_seconds_ago: number;
+  vehicle_count: number;
+  vehicles: LiveVehicle[];
+  ny_date: string;
+  ny_hour: number;
+  scheduled_trips_running: number | null;
+  schedule_note: string | null;
+  occupancy_note: string;
+}
+
+export interface LiveScoreRunResponse {
+  published_through: string;
+  scored_route_days: number;
+  scored_hours: number;
+  pairs: Array<{ target_date: string; route: string; forecast_id: string }>;
+}
+
+export interface LiveEvaluationResponse {
+  scored_route_days: number;
+  scored_hours: number;
+  model_wape_pct: number | null;
+  baseline_wape_pct: number | null;
+  baseline_scored_hours: number;
+  waiting_for_published_data: number;
+  total_unscored_route_days: number;
+  by_route: Array<{
+    route: string;
+    scored_days: number;
+    scored_hours: number;
+    actual_boardings: number;
+    model_abs_error: number;
+    model_wape_pct: number | null;
+    baseline_abs_error: number | null;
+    baseline_wape_pct: number | null;
+  }>;
+  scores: Array<{
+    target_date: string;
+    route: string;
+    scored_at_utc: string;
+    actual_boardings: number;
+    model_abs_error: number;
+    baseline_abs_error: number | null;
+    forecast_id: string | null;
+  }>;
+}
+
 
