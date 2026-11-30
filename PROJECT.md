@@ -146,7 +146,7 @@ Operational forecasting still requires verified publication timing and prospecti
 
 The [delivery status](documentation/DELIVERY_STATUS.md) records the added GTFS upload,
 paired comparison, saved proposals, budget-constrained proxy allocation, observed-load intake
-and final report/presentation. The [walkthrough](documentation/DEMO_AND_DEPLOYMENT.md) demonstrates
+and final report/presentation. The [application guide](documentation/APPLICATION.md) demonstrates
 the application end to end. Independent crowding labels and validated operational benefits
 remain unavailable; the software does not manufacture those outcomes.
 

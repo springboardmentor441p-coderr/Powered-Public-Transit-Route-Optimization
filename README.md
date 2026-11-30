@@ -1,150 +1,138 @@
 # RouteRanker
 
-### Demand-informed bus-service planning for New York
+**Bus demand, service monitoring and timetable planning for New York.**
 
-RouteRanker is a planning decision-support prototype that combines published daily
-bus boarding estimates with historically matched GTFS schedules. It helps a planner
-inspect demand, compare routes, review daily forecasts and test service-frequency
-changes with traceable assumptions.
+RouteRanker helps planners review **41 Manhattan bus routes**, examine observed
+boarding estimates, compare historically matched service, test demand forecasts and
+explore timetable changes. React and TypeScript provide the interface; FastAPI and
+PostgreSQL serve the evidence and retain planning records.
 
-The study focuses on **41 Manhattan routes**. The primary application uses
-**React + TypeScript, FastAPI and PostgreSQL**. It is a tested research prototype;
-operational forecasting acceptance and measured service benefits remain unverified.
+This is a planning research application suitable for a controlled pilot. Software
+verification and operational model acceptance are separate: it does not dispatch
+buses or claim proven crowding reductions, reliable arrival predictions or cost savings.
 
-## What the application does
+## Planner workflow
 
-- Displays version-labelled route maps and daily demand history.
-- Compares routes using the same eligible dates and scheduled-service denominators.
-- Ranks review priorities using named indicators and minimum sample sizes.
-- Groups routes by interpretable profiles, with clustering sensitivity documented.
-- Serves frozen daily forecasts with model versions and input provenance.
-- Replays historical dates with controlled observation release and retained audit history.
-- Saves baseline/proposed service scenarios, including forecast-linked demand and zero-service cases.
+| Menu | Workspace | Purpose |
+|---|---|---|
+| Monitor | Route review | Daily summary, hourly patterns, demand versus service and historical playback |
+| Monitor | Live service | MTA-reported buses, destinations, optional arrival/load estimates, alerts, comparison and recorded feed history |
+| Monitor | Service planning | Dated GTFS timetable, direction and stop pattern, frequency drafts, bar/table indicators, express studies and pilot review |
+| Plan | Forecast | Daily prediction, seasonal comparison, model experiments, evaluation, route review ranking and prospective registry |
+| Plan | Compare routes | Demand and supply comparisons on common eligible dates |
+| Evidence | Audit and records | Source-quality checks, review priorities, route details, exploratory groups and delayed-observation replay |
 
-Maps show scheduled geometry. Replay is a historical demonstration, not a live
-vehicle or passenger feed. Scenarios describe conditional arithmetic rather than
-an executable timetable or automatic instruction to change service.
+Start with a route in **Monitor > Route review**. Inspect its demand and evidence,
+then open **Service planning** to test a frequency change for a dated stop pattern.
+Compare baseline and proposal departures, running hours, kilometres and assumed
+costs in table or bar-chart form. Default cost rates are editable examples, not
+measured MTA costs. Proposals require operational review before use.
 
-## Data and historical alignment
+## Data and evidence
 
-| Input | Use |
+| Source | What it supplies |
 |---|---|
-| [MTA Bus Hourly Ridership: Beginning 2025](https://data.ny.gov/Transportation/MTA-Bus-Hourly-Ridership-Beginning-2025/gxb3-akrn) | Published boarding estimates aggregated into daily route outcomes; hourly data used in exploration |
-| [MTA GTFS schedules](https://www.mta.info/developers) | Routes, calendars, trips, stops, scheduled times and geometry |
-| [Historical Manhattan feed archive](https://mobilitydatabase.org/feeds/gtfs/mdb-513) | Five dated snapshots for historical demand/service alignment |
+| [MTA Bus Hourly Ridership](https://data.ny.gov/Transportation/MTA-Bus-Hourly-Ridership-Beginning-2025/gxb3-akrn) | Published boarding estimates; validated hourly and daily study tables |
+| [MTA GTFS](https://www.mta.info/developers) and [historical Manhattan archives](https://mobilitydatabase.org/feeds/gtfs/mdb-513) | Routes, ordered stops, shapes, calendars and scheduled departures |
+| [MTA Bus Time](https://bustime.mta.info/wiki/Developers/Index) | Optional current vehicle reports, requiring a server-side API key |
 
-The five selected captures are **30 December 2025, 27 March 2026, 9 April 2026,
-24 June 2026 and 3 September 2026**. The validated crosswalk contains the same
-41 public route identifiers in every snapshot. These are versions of one network,
-not five different cities or five independent passenger datasets. An unchanged
-route identifier does not establish an unchanged timetable or stop pattern.
+The installed release contains **26,158 daily route/date rows**, **90,528 hourly
+route/date/hour rows**, and five historical Manhattan schedule captures:
+30 December 2025, 27 March 2026, 9 April 2026, 24 June 2026 and 3 September 2026.
+These are successive versions of one network. Calendar exceptions, source quality,
+overnight service and exact route/date matching determine comparison eligibility.
 
-One eligible snapshot is selected for each analysis date. Calendars, exceptions,
-overnight service and quality gates determine the scheduled supply used in comparisons.
-Missing observations remain missing; daily boardings do not establish simultaneous
-occupancy, unique people or inbound/outbound passenger counts.
+Daily boardings combine directions and do not measure simultaneous occupancy.
+Hourly evidence covers July-September 2026. Live reports retain source timestamps;
+missing or stale reports remain unavailable. Playback uses historical observations
+with visible source and display dates. It is separate from Live service.
 
-See [sources and reproduction](documentation/SOURCES.md),
-[data dictionary](documentation/DATA_DICTIONARY.md) and
-[methodology](documentation/METHODOLOGY.md).
+See [sources](documentation/SOURCES.md), [data dictionary](documentation/DATA_DICTIONARY.md)
+and [methodology](documentation/METHODOLOGY.md).
 
-## Analysis notebooks
+## Models and analysis
 
-Notebooks retain executed outputs, tables, figures and interpretations.
+The daily experiment selected Random Forest using validation data. On **2,501
+common June-July 2026 test observations**, its MAE was **501.37 boardings/day**,
+versus **514.03** for the seasonal mean baseline (2.46% lower). WAPE was **9.24%**
+versus **9.47%**. These are retrospective error measures, not classification accuracy.
 
-| Stage | Entry point |
+A separate schedule-aware model did not beat its seasonal baseline and was not
+promoted. The hourly benchmark also retains the stronger seasonal reference.
+Clustering describes route-profile similarity; it does not label overcrowding.
+Prospective scoring requires mature, independently released outcomes.
+
+All 16 notebooks retain the analytical workflow and saved outputs:
+
+| Stage | Notebooks in [notebooks/new_york](notebooks/new_york) |
 |---|---|
-| Inspection, cleaning, features and EDA | [01 Data inspection](notebooks/new_york/01_data_inspection.ipynb), [02 Cleaning](notebooks/new_york/02_data_cleaning.ipynb), [03 Features](notebooks/new_york/03_feature_engineering.ipynb), [04 EDA](notebooks/new_york/04_exploratory_data_analysis.ipynb) |
-| Forecast development and validation | [05 Forecasting](notebooks/new_york/05_demand_forecasting.ipynb), [06 Validation](notebooks/new_york/06_forecast_validation.ipynb), [07 Error analysis](notebooks/new_york/07_forecast_error_analysis.ipynb), [08 October evaluation](notebooks/new_york/08_october_validation.ipynb) |
-| Route grouping and review | [09 Route profiles](notebooks/new_york/09_route_profiles_and_clustering.ipynb), [10 Explained review](notebooks/new_york/10_explainable_route_review.ipynb) |
-| Service scenarios | [11 Frequency scenarios](notebooks/new_york/11_service_frequency_scenarios.ipynb) |
-| Daily replay forecasting | [12 Daily experiment](notebooks/new_york/12_daily_replay_forecasting.ipynb) |
-| Schedule-feature comparison | [13 Paired experiment](notebooks/new_york/13_schedule_feature_comparison.ipynb) |
+| Collection through EDA | 01 Inspection, 02 Cleaning, 03 Features, 04 EDA |
+| Forecasting | 05 Forecasting, 06 Validation, 07 Error analysis, 08 October evaluation |
+| Planning profiles | 09 Clustering, 10 Explained review, 11 Frequency scenarios |
+| Model comparison | 12 Daily experiment, 13 Schedule-feature comparison |
+| Evidence | 14 Hourly planning, 15 Network audit, 16 Evaluation evidence |
 
-## Forecast results
+Read the [capability contract](documentation/CAPABILITY_CONTRACT.md) and
+[forecast acceptance policy](documentation/FORECAST_ACCEPTANCE.json) before interpreting results.
 
-The daily experiment selected Random Forest using validation data. On **2,501 common
-June-July 2026 route/date test observations**, MAE was **501.37 boardings/day** versus
-**514.03** for the seasonal mean baseline, a **2.46% improvement**. WAPE was **9.24%**
-versus **9.47%**. WAPE is an aggregate error measure, not classification accuracy.
+## Run the application
 
-A separate, shorter schedule-covered experiment compared demand-only and service-aware
-models on **2,281 common test observations**. Service-aware Random Forest MAE was
-**644.21**, while the seasonal baseline achieved **524.77**. That candidate was not
-promoted. The two experiments have different training and scoring populations.
-
-These are retrospective results with simulated availability cutoffs. They do not
-establish prospective or operational acceptance. Daily demand combines both directions.
-Read the [forecast policy](documentation/FORECAST_ACCEPTANCE.json) and
-[acceptance report](documentation/ACCEPTANCE.md) for the applicable gates.
-
-## Run locally
-
-**Prerequisites:** Python 3.11, Node.js 22, PostgreSQL and the validated local analysis
-products. Data, fitted artifacts, credentials and runtime records are excluded from
-Git. A fresh clone therefore requires restoring the validated bundle or reproducing
-the collection and notebook workflow before database import.
-
-From the project root in PowerShell:
+Requirements: **Python 3.11, Node.js 22 and PostgreSQL**. Restore the validated
+data/model bundle first; a Git checkout intentionally excludes datasets, credentials
+and runtime records. The [deployment guide](documentation/DEPLOYMENT.md) lists the
+required paths and verification commands.
 
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt -r requirements-api.txt
-
-# Create the router database in your PostgreSQL instance, then configure its connection.
+python -m pip install -r requirements-api.txt
 $env:DATABASE_URL = "postgresql://<user>:<password>@127.0.0.1:5432/router"
 python -m backend.import_data
-python -m uvicorn backend.main:app --host 127.0.0.1 --port 8000
+npm --prefix frontend ci
+npm --prefix frontend run build
+python -m scripts.check_deployment --database
+python -m uvicorn backend.main:app --host 127.0.0.1 --port 8001
 ```
 
-In another terminal:
+Open **http://127.0.0.1:8001** for the packaged application, or `/docs` for the API.
+For frontend development, run `npm --prefix frontend run dev` and open port **5174**;
+its API proxy defaults to port 8001.
 
-```powershell
-cd frontend
-npm ci
-npm run dev
-```
+For a shared pilot, use the authenticated Compose overlay and HTTPS described in
+[DEPLOYMENT.md](documentation/DEPLOYMENT.md). Data import is a separate setup step;
+normal restarts preserve the database and snapshot files.
 
-Open **http://127.0.0.1:5173**. API documentation is at **http://127.0.0.1:8000/docs**.
+## Repository guide
 
-For packaged serving, run `npm run build` in `frontend`; FastAPI then serves the built
-interface from its root URL. `compose.yaml` defines the React/API/PostgreSQL deployment;
-it requires the processed bundle and a `POSTGRES_PASSWORD` environment variable.
-**Container execution has not been verified on this development host.**
+| Path | Contents |
+|---|---|
+| `frontend/` | React planning application and design styles |
+| `backend/` | API, data access, forecasts, live feeds and planning logic |
+| `notebooks/new_york/` | Executed analysis, figures and interpretations |
+| `scripts/` | Reproduction, validation, import and acceptance tools |
+| `tests/` | Analytical, API, planning and release regression checks |
+| `documentation/` | Public methods, source register, contracts and deployment instructions |
+| `dashboard/`, `streamlit_app.py` | Preserved earlier analysis interface; not the primary deployment |
 
-Full instructions: [application guide](documentation/APPLICATION.md),
-[architecture](documentation/ARCHITECTURE.md) and [API contract](documentation/API_CONTRACT.md).
-The earlier Streamlit interface remains available as a separate analysis workspace.
+Raw data, fitted artifacts, database files, journals, private documents, browser
+captures and access credentials stay outside Git. The earlier interface and
+original notebooks are preserved for reproducibility.
 
 ## Verification
 
-The latest full suite passed **123 tests**. An isolated Python environment passed
-**15 PostgreSQL API tests** and served the packaged interface. Browser checks covered
-all eight screens, route-map selection, saved scenarios, forecast idempotency,
-delayed actual reveal and reset history. These counts describe the recorded local run.
-
-With the required data and services available:
-
 ```powershell
+python -m pip install -r requirements.txt -r requirements-dashboard-test.txt
 python -m unittest discover -s tests -v
-python scripts/accept_application.py
-python scripts/accept_planning_workspace.py
+npm --prefix frontend run build
+npm --prefix frontend audit
+python -m scripts.check_deployment --database
+python scripts/accept_release.py
 ```
 
-Browser checks additionally require the dependencies in `requirements-dashboard-test.txt`
-and a Playwright Chromium installation. See [acceptance details](documentation/ACCEPTANCE.md).
-
-## Scope and limitations
-
-- Published boardings may include estimation and revisions; the reporting-delay policy is an explicit assumption.
-- Scheduled supply is not actual completed service, vehicle assignments or measured delay.
-- Clusters describe similarity and remain sensitive to modelling choices.
-- Review indicators and service ratios do not prove overcrowding or justify service cuts.
-- Scenarios hold stated demand/duration assumptions; fleet, crew, cost, transfer and accessibility constraints are not fully represented.
-- Prospective model evaluation, planner review and independent-machine/container verification remain release conditions.
-
-See [delivery status](documentation/DELIVERY_STATUS.md) and [product scope](documentation/PRODUCT_SCOPE.md).
+Browser acceptance uses the running packaged application on port 8001 and Playwright
+Chromium (or installed Edge on Windows). See [release status](documentation/DELIVERY_STATUS.md)
+for verified results and remaining host acceptance. Passing these checks does not
+establish operational forecast acceptance, fleet/crew feasibility or measured benefits.
 
 ---
 

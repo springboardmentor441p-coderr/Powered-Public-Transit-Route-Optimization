@@ -55,7 +55,7 @@ def _load_model(path, modified, size, expected):
     return model
 
 
-def predict(conn, data_version, route, target_date, available_through, model_version=MODEL_ID):
+def predict(conn, data_version, route, target_date, available_through, model_version=MODEL_ID, *, released_observations=None):
     """Only retrieve released source rows; do not query target rides."""
     registered = conn.execute('SELECT metadata FROM rr_models WHERE id=%s', (model_version,)).fetchone()
     metadata = registered['metadata'] if registered else {}
@@ -64,12 +64,17 @@ def predict(conn, data_version, route, target_date, available_through, model_ver
                 'inputs': [], 'latest_available_ride_date': None}
     dates = [target_date - timedelta(days=n) for n in (21, 28, 35, 42)]
     dates = [d for d in dates if d <= available_through]
-    rows = conn.execute('''SELECT date,rides FROM rr_daily
-        WHERE data_version=%s AND route=%s AND date=ANY(%s) AND date<=%s AND rides IS NOT NULL
-        ORDER BY date''', (data_version, route, dates, available_through)).fetchall()
-    latest = conn.execute('''SELECT max(date) AS date FROM rr_daily WHERE data_version=%s
-        AND route=%s AND date<=%s AND rides IS NOT NULL''',
-        (data_version, route, available_through)).fetchone()['date']
+    if released_observations is not None:
+        rows = [{'date': day, 'rides': released_observations[day.isoformat()]}
+                for day in sorted(dates) if day.isoformat() in released_observations]
+        latest = max((row['date'] for row in rows), default=None)
+    else:
+        rows = conn.execute('''SELECT date,rides FROM rr_daily
+            WHERE data_version=%s AND route=%s AND date=ANY(%s) AND date<=%s AND rides IS NOT NULL
+            ORDER BY date''', (data_version, route, dates, available_through)).fetchall()
+        latest = conn.execute('''SELECT max(date) AS date FROM rr_daily WHERE data_version=%s
+            AND route=%s AND date<=%s AND rides IS NOT NULL''',
+            (data_version, route, available_through)).fetchone()['date']
     available = len(rows) >= 2
     result = {'prediction': sum(x['rides'] for x in rows) / len(rows) if available else None,
             'status': 'prediction' if available else 'unavailable',
@@ -91,6 +96,11 @@ def predict(conn, data_version, route, target_date, available_through, model_ver
         path = (Path(__file__).resolve().parents[1] / metadata['pipeline_path']) if metadata.get('pipeline_path') else ARTIFACTS / metadata['pipeline_file']
         stat = path.stat()
         model = _load_model(str(path), stat.st_mtime_ns, stat.st_size, metadata['pipeline_sha256'])
+        encoder = model[0].named_transformers_.get('route')
+        if encoder is not None and route not in set(encoder.categories_[0]):
+            result.update(prediction=None, status='unavailable',
+                          fallback_reason='Route absent from the fitted training cohort; new-route evaluation required')
+            return result
         frame = pd.DataFrame([example])[['bus_route'] + metadata['features']]
         result['prediction'] = max(0.0, float(model.predict(frame)[0]))
         result['feature_values'] = {key: None if pd.isna(value) else value for key, value in example.items()}

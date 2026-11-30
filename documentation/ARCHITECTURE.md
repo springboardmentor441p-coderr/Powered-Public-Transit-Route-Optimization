@@ -18,4 +18,6 @@ PostgreSQL stores dataset versions, routes, daily observations/schedules, geomet
 
 The React interface links versioned maps, review indicators, paired comparisons, daily history, forecasts and baseline/proposed scenario tables. Maps show scheduled geometry. Future-period geometry/profiles are withheld in replay. Scenario assumptions remain separate from observations.
 
-Development uses Vite on port5173 and FastAPI on port8000. Packaged builds serve React from FastAPI on one origin. compose.yaml defines PostgreSQL and the application. Container execution remains unverified because Docker is not installed. Earlier Streamlit work is retained separately.
+Development uses Vite on port 5174 and FastAPI on port 8001. Packaged builds serve React from FastAPI on one origin. compose.yaml defines PostgreSQL and the application. Container execution remains unverified because Docker is not installed. Earlier Streamlit work is retained separately.
+
+Versioned evaluation reports and audit snapshots are stored separately from forecasts. Retrospective evaluation is withheld inside replay. See CAPABILITY_CONTRACT.md for observation grains and evidence boundaries.

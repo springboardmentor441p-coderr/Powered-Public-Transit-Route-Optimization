@@ -1,22 +1,23 @@
 """Real-browser acceptance against the local React/API/PostgreSQL application."""
 from pathlib import Path
-import json,urllib.request
+import json,urllib.request,os
 from playwright.sync_api import sync_playwright
+from browser_acceptance import open_workspace
 OUT=Path('reports/application_acceptance');OUT.mkdir(parents=True,exist_ok=True)
 def request(path,body=None):
- r=urllib.request.Request('http://127.0.0.1:8000/api/'+path,data=json.dumps(body).encode() if body is not None else None,headers={'Content-Type':'application/json'})
+ r=urllib.request.Request(os.environ.get('ROUTER_API_URL','http://127.0.0.1:8001')+'/api/'+path,data=json.dumps(body).encode() if body is not None else None,headers={'Content-Type':'application/json'})
  return json.load(urllib.request.urlopen(r,timeout=180))
 results=[]
 with sync_playwright() as w:
- b=w.chromium.launch(channel='chromium',headless=True);p=b.new_page(viewport={'width':1440,'height':1000});errors=[];p.on('pageerror',lambda e:errors.append(str(e)))
- p.goto('http://127.0.0.1:5173');p.get_by_role('heading',name='Overview',exact=True).wait_for()
- for name in ['Overview','Review priorities','Route detail','Compare routes','Route groups','Forecasts','Scenarios','Replay']:
-  p.get_by_role('button',name=name,exact=True).click();p.wait_for_timeout(1800)
+ b,p,errors=open_workspace(w)
+ nav=p.get_by_role('navigation',name='Main menu')
+ for name in ['Hour review','Service planning','Forecast','Compare routes','Review priorities','Route detail','Route groups','Replay']:
+  nav.get_by_role('button',name=name,exact=True).click();p.wait_for_timeout(1800)
   assert not p.get_by_role('alert').count(),(name,p.get_by_role('alert').all_text_contents())
   results.append({'screen':name,'passed':True})
- p.get_by_role('button',name='Create replay',exact=True).click();p.get_by_role('status').wait_for(state='hidden',timeout=180000);assert not p.get_by_role('alert').count()
- p.get_by_role('button',name='advance',exact=True).click();p.get_by_role('status').wait_for(state='hidden',timeout=180000);assert not p.get_by_role('alert').count()
- p.get_by_role('button',name='Forecasts',exact=True).click();p.get_by_role('button',name='Forecast selected route',exact=True).click();p.get_by_role('status').wait_for(state='hidden',timeout=180000);assert not p.get_by_role('alert').count()
+ p.get_by_role('button',name='Create replay',exact=True).click();p.get_by_text('Loading verified records...',exact=True).wait_for(state='hidden',timeout=180000);assert not p.get_by_role('alert').count()
+ p.get_by_role('button',name='advance',exact=True).click();p.get_by_text('Loading verified records...',exact=True).wait_for(state='hidden',timeout=180000);assert not p.get_by_role('alert').count()
+ nav.get_by_role('button',name='Forecast',exact=True).click();p.get_by_role('button',name='Forecast selected route',exact=True).click();p.get_by_text('Loading verified records...',exact=True).wait_for(state='hidden',timeout=180000);assert not p.get_by_role('alert').count()
  p.screenshot(path=str(OUT/'forecast.png'),full_page=True)
  p.set_viewport_size({'width':390,'height':844});p.screenshot(path=str(OUT/'mobile.png'),full_page=True)
  assert not errors,errors;b.close()

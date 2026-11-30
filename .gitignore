@@ -32,3 +32,20 @@ handoff/
 /scripts/build_week1_deliverables.py
 
 .venv-application/
+
+# Local browser sessions, diagnostics and credentials.
+.playwright-cli/
+.pytest_cache/
+output/
+.env.*
+!.env.example
+*.local
+secrets/
+*.pem
+*.key
+
+# Local handoff and superseded walkthrough.
+/documentation/DEMO_AND_DEPLOYMENT.md
+/documentation/REVIEW_BUNDLE.md
+/scripts/package_review.py
+/frontend/.vercel/

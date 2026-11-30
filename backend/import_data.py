@@ -119,8 +119,29 @@ def import_bundle(root=ROOT):
                     (version, route, catalog['geometry_snapshot'], '2026-09-04', Jsonb([
                         {'shape_id': str(s), 'coordinates': shapes[str(s)]} for s in frame.shape_id if str(s) in shapes]))
                     for route, frame in links.groupby('bus_route')])
+        hourly = load('hourly')
+        if hourly.duplicated(['bus_route', 'payment_date', 'hour']).any():
+            raise ValueError('Duplicate route/date/hour records')
+        if not hourly.hour.between(0, 23).all() or hourly.analysis_boardings.dropna().lt(0).any():
+            raise ValueError('Invalid hourly observation')
+        present = conn.execute('SELECT count(*) AS n FROM rr_hourly WHERE data_version=%s', (version,)).fetchone()['n']
+        if present not in (0, len(hourly)):
+            raise ValueError('Incomplete hourly import; retained dataset requires investigation')
+        if not present:
+            columns = ['bus_route','payment_date','hour','analysis_boardings','ridership',
+                       'scheduled_departures','scheduled_service_hours','comparison_eligible',
+                       'source_snapshot','prior_source_snapshot']
+            with conn.cursor().copy('COPY rr_hourly FROM STDIN') as copy:
+                for row in hourly[columns].itertuples(index=False, name=None):
+                    values = [clean(v) for v in row]
+                    values[2] = int(values[2]); values[7] = truth(values[7])
+                    copy.write_row([version] + values)
+        from backend.audit_import import import_audit_sources
+        import_audit_sources(conn, root, version)
         conn.execute('INSERT INTO rr_models(id,data_version,metadata) VALUES (%s,%s,%s) ON CONFLICT(id) DO NOTHING',
                      (MODEL_ID, version, Jsonb(model_metadata)))
+        from backend.evaluation import import_evaluation
+        import_evaluation(conn, root, version)
         # Add immutable artifact location to an earlier import of the same verified model.
         if model_metadata.get('pipeline_path'):
             conn.execute("UPDATE rr_models SET metadata=metadata || %s WHERE id=%s AND NOT metadata ? 'pipeline_path'",

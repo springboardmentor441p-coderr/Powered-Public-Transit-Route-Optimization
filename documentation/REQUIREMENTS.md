@@ -28,18 +28,31 @@ or later development.
 | Produce explainable route-review evidence | Notebook 10; [review workflow](ROUTE_REVIEW.md); reasons, denominators, support, dates and sensitivity | Complete for the frozen historical window; no performance score or automated service recommendation |
 | Compare frequency-change scenarios | Notebook 11; [scenario arithmetic](SERVICE_SCENARIOS.md); paired baseline, resource limits and illustrative transfers | Complete as assumed mean-daily arithmetic; timetable, fleet and passenger outcomes unassessed |
 | Classify routes as balanced/overcrowded | Independent-label intake, chronological Random Forest/baseline evaluation and fitted pipeline persistence | Software ready; observed labels unavailable, so no empirical classifier result claimed |
-| Streamlit interface | [Six-page planning workspace](DASHBOARD.md), route/date filters, verified forecasts, review evidence, interactive scenarios and downloads | Complete local analytical prototype; operational deployment and shared persistence remain separate |
+| Primary application | React/TypeScript/Vite, FastAPI and PostgreSQL; [application guide](APPLICATION.md) | Versioned maps, history, comparisons, forecasts, review, groups, replay and scenarios; legacy Streamlit retained |
 | Optimization benefit | No measured intervention outcome | Requires scenario assumptions and operational evaluation |
 | Upload GTFS through the dashboard | Isolated bounded ZIP importer, calendar/frequency handling and exports | Implemented and checked against a real archived feed |
-| Compare routes and save proposals | Paired comparison, local append-only assumptions/evidence bundles | Implemented; shared database deployment remains separate |
+| Compare routes and save scenarios | Paired comparisons and PostgreSQL baseline/proposed evidence | Implemented with data/model/session identity and retained history |
 | Allocate added service under a budget | Convex continuous allocation, per-route bounds and equal-spend comparator | Implemented explicit proxy optimization; not a timetable or measured welfare improvement |
 | Final report, architecture and presentation | Technical report, architecture, eight-slide deck and walkthrough | Delivered; see [delivery status](DELIVERY_STATUS.md) for empirical and deployment gaps |
 
 The completed scope covers reproducible collection, inspection, cleaning, feature engineering
 and EDA for the selected data, followed by retrospective forecasting, exploratory grouping,
 an explainable historical review workflow, assumption-based frequency scenarios and a functional
-Streamlit planning workspace.
+React/FastAPI/PostgreSQL planning workspace. Earlier Streamlit experiments remain separate.
 Unresolved source-quality and publication-vintage issues remain explicitly flagged.
+
+## Current capability contracts
+
+A single defensible network is sufficient. New York is the selected implementation; city count and CTA archive counts are not universal requirements. See [CAPABILITY_CONTRACT.md](CAPABILITY_CONTRACT.md) for target, grain, horizon, ranking definitions and conditional capabilities.
+
+| Additional evidence | Implementation | Status |
+|---|---|---|
+| Daily forecast evaluation accountability | Notebook 16 and Forecasts diagnostics | Same-target coverage and errors by route, day type, month and training-defined demand level |
+| Both unmatched join directions | Historical alignment audit and notebook 16 | Route identifiers, periods and counts, separating outside-cohort demand |
+| Hourly demand analysis | Notebook 14 and Hourly demand | Observed peaks, day-type curves, heatmap and paired demand/service shares; no hourly prediction claim |
+| Network audit | Notebook 15 and Network audit | Demand, directional pattern schedules, shared-stop context, thresholds and saved evidence |
+| Capability register | Overview and /api/data/capabilities | Explicit unavailable occupancy, actual reliability and operational inputs |
+| Reimport and persistence | scripts/verify_release.py | Fresh-schema verification helper; actual results in ACCEPTANCE.md |
 
 ## Acceptance checks
 

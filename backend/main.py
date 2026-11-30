@@ -14,8 +14,12 @@ from backend import service, forecast_provider
 
 app = FastAPI(title='RouteRanker planning API', version='1.0.0',
               description='Historical evidence, controlled replay and explicit planning scenarios.')
+from backend.pilot_access import install_auth
+install_auth(app)
+from backend.http_policy import install_http_policy
+install_http_policy(app)
 app.add_middleware(CORSMiddleware, allow_origins=[
-    'http://127.0.0.1:5173', 'http://localhost:5173', 'http://127.0.0.1:4173', 'http://localhost:4173'],
+    'http://127.0.0.1:5174', 'http://localhost:5174', 'http://127.0.0.1:4173', 'http://localhost:4173'],
     allow_methods=['GET', 'POST'], allow_headers=['Content-Type'])
 
 
@@ -104,10 +108,14 @@ def compare(routes: str, start_date: date = date(2026, 7, 6), end_date: date = d
 
 
 @app.get('/api/routes/{route}/history')
-def route_history(route: str, start_date: date = date(2026, 1, 1), end_date: date = date(2026, 9, 30),
+def route_history(route: str, start_date: date = date(2026, 1, 1), end_date: date = date(2026, 9, 30), day_type: DayType = 'All',
                   mode: Mode = 'historical', session_id: str | None = None):
     with connection() as conn:
-        return service.history(conn, route, start_date, end_date, service.context(conn, mode, session_id))
+        result = service.history(conn, route, start_date, end_date, service.context(conn, mode, session_id))
+        if day_type != 'All':
+            result['items'] = [row for row in result['items'] if row['day_type'] == day_type]
+        result['context'].update(day_type=day_type, rows=len(result['items']))
+        return result
 
 
 @app.get('/api/routes/{route}/geometry')
@@ -161,6 +169,18 @@ def models(mode: Mode = 'historical', session_id: str | None = None):
             rows = [r for r in rows if r['id'] == ctx['model_version']]
             for row in rows:
                 row['metadata'] = {k: v for k, v in row['metadata'].items() if k != 'metrics'}
+        else:
+            # Display the independently audited evaluation without rewriting frozen model metadata.
+            from backend.evaluation import report_for
+            evidence = report_for(conn, ctx)
+            if evidence:
+                report = evidence['payload']
+                for row in rows:
+                    if row['id'] == evidence['model_version']:
+                        row['metadata'] = {**row['metadata'], 'metrics': report['overall'],
+                            'validation_start': report.get('validation_start'),
+                            'validation_timing_note': report.get('validation_timing_note'),
+                            'evaluation_evidence_id': evidence['id']}
         return {'items': rows, 'context': ctx}
 
 
@@ -225,6 +245,57 @@ def scenarios(session_id: str | None = None, mode: Mode = 'historical'):
             rows = conn.execute('SELECT payload,created_at FROM rr_scenarios WHERE data_version=%s ORDER BY created_at DESC', (ctx['data_version'],)).fetchall()
         return {'items': [{**r['payload'], 'created_at': r['created_at']} for r in rows], 'context': ctx}
 
+
+from backend.hourly import router as hourly_router
+app.include_router(hourly_router)
+
+from backend.network_audit import router as audit_router
+app.include_router(audit_router)
+
+from backend.evaluation import router as evaluation_router
+app.include_router(evaluation_router)
+
+from backend.monitor import router as monitor_router
+app.include_router(monitor_router)
+
+from backend.bus_time import router as bus_time_router
+app.include_router(bus_time_router)
+
+from backend.alerts import router as alerts_router
+app.include_router(alerts_router)
+
+from backend.live_history import router as live_history_router, start as start_live_history, stop as stop_live_history
+app.include_router(live_history_router)
+
+@app.on_event("startup")
+def launch_live_history():
+    start_live_history()
+
+@app.on_event("shutdown")
+def shutdown_live_history():
+    stop_live_history.set()
+
+from backend.published_performance import router as published_performance_router
+app.include_router(published_performance_router)
+
+from backend.pilot_planning import router as pilot_planning_router, SCHEMA as planning_schema
+from backend.pilot_forecasts import router as pilot_forecast_router, SCHEMA as prospective_schema
+from backend.hourly_benchmark import router as hourly_benchmark_router
+from backend.pilot_status import router as pilot_status_router
+from backend.route_design import router as route_design_router, SCHEMA as route_design_schema
+app.include_router(route_design_router)
+app.include_router(pilot_planning_router)
+app.include_router(pilot_forecast_router)
+app.include_router(hourly_benchmark_router)
+app.include_router(pilot_status_router)
+
+@app.on_event('startup')
+def initialize_pilot_tables():
+    with connection() as conn:
+        conn.execute("SELECT pg_advisory_xact_lock(hashtext('rr_pilot_schema_v1'))")
+        conn.execute(planning_schema)
+        conn.execute(prospective_schema)
+        conn.execute(route_design_schema)
 
 # A built frontend is served by the same origin in packaged deployments.
 from pathlib import Path

@@ -248,7 +248,11 @@ def rankings(conn, start, end, day_type, minimum_days, metric, descending, ctx):
     return {'items': rows, 'context': {**ctx, 'start_date': first, 'end_date': last,
         'requested_end': end, 'day_type': day_type, 'minimum_days': minimum_days, 'metric': metric,
         'metric_name': METRICS[metric][0], 'units': METRICS[metric][1],
-        'eligible_routes': rank, 'aggregation': 'Ratios of sums over the same eligible route/date records',
+        'eligible_routes': rank, 'direction': 'descending' if descending else 'ascending',
+        'peer_group': 'All routes in the selected versioned Manhattan cohort',
+        'configuration_version': 'ranking_v1',
+        'completeness_rule': 'Only available demand; service ratios additionally require matched eligible positive supply. Missing dates are not zeros.',
+        'aggregation': 'Ratios of sums over the same eligible route/date records',
         'interpretation': 'Planning review indicator; not occupancy, efficiency or a service-cut recommendation'}}
 
 
