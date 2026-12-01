@@ -20,7 +20,8 @@ buses or claim proven crowding reductions, reliable arrival predictions or cost 
 | Monitor | Service planning | Dated GTFS timetable, direction and stop pattern, frequency drafts, bar/table indicators, express studies and pilot review |
 | Plan | Forecast | Daily prediction, seasonal comparison, model experiments, evaluation, route review ranking and prospective registry |
 | Plan | Compare routes | Demand and supply comparisons on common eligible dates |
-| Evidence | Audit and records | Source-quality checks, review priorities, route details, exploratory groups and delayed-observation replay |
+| Plan | Clustering | Scatter chart and records for exploratory route clusters |
+| Evidence | Audit and records | Source-quality checks, review priorities, route details and delayed-observation replay |
 
 Start with a route in **Monitor > Route review**. Inspect its demand and evidence,
 then open **Service planning** to test a frequency change for a dated stop pattern.
@@ -61,6 +62,18 @@ A separate schedule-aware model did not beat its seasonal baseline and was not
 promoted. The hourly benchmark also retains the stronger seasonal reference.
 Clustering describes route-profile similarity; it does not label overcrowding.
 Prospective scoring requires mature, independently released outcomes.
+
+### Open these features in the dashboard
+
+- **Plan > Clustering** charts exploratory groups based on historical demand
+  and scheduled service profiles.
+- **Monitor > Live service > Boarding forecast** registers a daily model estimate and seasonal
+  reference for each eligible future date. It uses released observations and
+  reports unavailable dates individually. Scoring requires mature outcomes.
+- **Monitor > Live service > Compare and rank routes** ranks the two selected
+  routes by the share of eligible reporting vehicles estimated at or above
+  reported capacity. Read the sample coverage alongside the rank.
+
 
 All 16 notebooks retain the analytical workflow and saved outputs:
 

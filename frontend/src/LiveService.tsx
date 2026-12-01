@@ -1,4 +1,5 @@
 import {Bell,BusFront,Clock3,GitCompareArrows,History,MapPin,Users} from 'lucide-react';
+import {ProspectiveForecasts} from './PilotWorkspace';
 import LiveHistory from './LiveHistory';
 import LiveComparison from './LiveComparison';
 import {loadColor, loadRatio} from './vehicleLoad';
@@ -73,7 +74,7 @@ export default function LiveService({route, onVehicles, routes, onComparison, in
 }) {
   const [feeds, setFeeds] = useState<Partial<Record<'alerts' | 'vehicles', Feed>>>({});
   const [search,setSearch] = useState('');
-  const [panel,setPanel] = useState<'fleet'|'loads'|'compare'|'history'|'alerts'>(initialPeer&&initialPeer!==route?'compare':'fleet');
+  const [panel,setPanel] = useState<'fleet'|'loads'|'compare'|'history'|'alerts'|'forecast'>(initialPeer&&initialPeer!==route?'compare':'fleet');
   const [comparisonRoute,setComparisonRoute]=useState(initialPeer===route?'':initialPeer);
   const [destination, setDestination] = useState<ReturnType<typeof reportedDestination> | null>(null);
   const vehicleFeed = feeds.vehicles;
@@ -173,8 +174,8 @@ export default function LiveService({route, onVehicles, routes, onComparison, in
   const statusOnly = visibleBuses.filter(bus => loadRatio(bus) === null && bus.occupancy);
   const atCapacity = loadRows.filter(row => row.ratio >= 1).length;
   const views = [
-    ['fleet','Bus positions',BusFront], ['loads','Passenger loads',Users], ['compare','Compare routes',GitCompareArrows],
-    ['history','History and trends',History], ['alerts', feeds.alerts?.alerts?.length
+    ['fleet','Bus positions',BusFront], ['loads','Passenger loads',Users], ['compare','Compare and rank routes',GitCompareArrows],
+    ['history','History and trends',History], ['forecast','Boarding forecast',Clock3], ['alerts', feeds.alerts?.alerts?.length
       ? 'Service alerts ('+feeds.alerts.alerts.length+')' : 'Service alerts',Bell],
   ] as const;
   return <section className="live-service-card" aria-label={route+' live service'}>
@@ -221,6 +222,7 @@ export default function LiveService({route, onVehicles, routes, onComparison, in
       <div><dt><Clock3 size={15} aria-hidden="true"/>At capacity</dt><dd>{loadRows.length ? atCapacity : 'Unavailable'}</dd></div>
     </dl>}
     {panel==='history'&&<LiveHistory route={route}/>}
+    {panel==='forecast'&&<ProspectiveForecasts key={route} route={route}/>}
     {panel==='alerts'&&<div aria-labelledby="live-alerts-heading">
       <div className="alert-feed-header">
         <h2 id="live-alerts-heading">{route} service alerts</h2>

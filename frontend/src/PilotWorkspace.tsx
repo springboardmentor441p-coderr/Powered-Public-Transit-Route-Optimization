@@ -45,14 +45,14 @@ function FeedStatus(){
 }
 
 const nyDate = new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'});
-const tomorrowDate=()=>{
+const tomorrowDate=(offset=1)=>{
  const parts=Object.fromEntries(nyDate.formatToParts(new Date()).map(({type,value})=>[type,value]));
- const day=new Date(Date.UTC(Number(parts.year),Number(parts.month)-1,Number(parts.day)+1));
+ const day=new Date(Date.UTC(Number(parts.year),Number(parts.month)-1,Number(parts.day)+offset));
  return day.toISOString().slice(0,10);
 };
 
 export function ProspectiveForecasts({route}:{route:string}){
- const [date,setDate]=useState(tomorrowDate);
+ const [date,setDate]=useState(()=>tomorrowDate());
  const [revision,refresh]=useState(0);
  const [message,notify]=useState('');
  const [error,setError]=useState('');
@@ -68,16 +68,41 @@ export function ProspectiveForecasts({route}:{route:string}){
   }catch(e){setError((e as Error).message)}
   finally{setBusy(false)}
  }
+ async function registerWeek(){
+  const dates=Array.from({length:7},(_,index)=>tomorrowDate(index+1));
+  const existing=new Set((data?.items??[]).filter((row:Row)=>row.route===route).map((row:Row)=>row.target_date));
+  const unavailable:string[]=[];
+  let saved=0;
+  setBusy(true);setError('');notify('');
+  try{
+   for(const target_date of dates){
+    if(existing.has(target_date))continue;
+    notify('Checking released inputs for '+target_date+'...');
+    try{
+     await pilotApi('forecasts',{route,target_date});
+     saved++;
+    }catch(e){
+     unavailable.push(target_date+': '+(e as Error).message);
+    }
+   }
+   notify(`${saved} registered; ${dates.filter(day=>existing.has(day)).length} already registered; ${unavailable.length} unavailable.`);
+   setError(unavailable.join('\n'));
+  }finally{
+   refresh(value=>value+1);
+   setBusy(false);
+  }
+ }
  const scored:Row[]=(data?.items??[]).filter((row:Row)=>row.actual!=null);
  const average=(key:string)=>scored.length?scored.reduce((total,row)=>total+row[key],0)/scored.length:null;
  return <div>
-  <h2><CalendarCheck size={20} aria-hidden="true"/> Prospective daily forecasts</h2>
-  <p>Register a forecast before its New York service date. The issued forecast and seasonal baseline stay fixed. After the 14-day holdback, score the pair against a complete day captured from the publisher.</p>
-  <div className="filters"><label>Future service date<input type="date" value={date} min={tomorrowDate()} onChange={e=>setDate(e.target.value)}/></label>
-   <button type="button" disabled={busy||!date} onClick={()=>void submit(date)}>Register forecast pair</button></div>
-  {(error||readError)&&<p role="alert">{error||readError}</p>}{message&&<p role="status">{message}</p>}
+  <h2><CalendarCheck size={20} aria-hidden="true"/> Next 7 days: boarding forecasts</h2>
+  <p>Forecasts use complete days fetched from the MTA hourly ridership API. The next seven New York dates are checked independently, using only eligible same-weekday inputs after the release holdback. Issued pairs stay fixed and can be scored after the outcome matures.</p>
+  <div className="filters"><label>Future service date<input type="date" value={date} min={tomorrowDate()} max={tomorrowDate(7)} onChange={e=>setDate(e.target.value)}/></label>
+   <button type="button" disabled={busy||!date} onClick={()=>void submit(date)}>Register forecast pair</button>
+   <button type="button" disabled={busy||!data} onClick={()=>void registerWeek()}>Register next 7 days</button></div>
+  {(error||readError)&&<p role="alert" style={{whiteSpace:'pre-line'}}>{error||readError}</p>}{message&&<p role="status">{message}</p>}
   <label><input type="checkbox" checked={allRoutes} onChange={event=>setAllRoutes(event.target.checked)}/> Show all registered routes</label>
-  {!data&&!readError&&<p role="status">Loading registered forecasts?</p>}
+  {!data&&!readError&&<p role="status">Loading registered forecasts...</p>}
   <Metrics items={[{label:'Scored forecast pairs',value:scored.length},{label:'Candidate MAE',value:average('model_error')},{label:'Seasonal MAE',value:average('baseline_error')}]}/>
   <div className="scroll"><table><thead><tr>{['Route','Target','Issued (NY time)','Candidate','Seasonal baseline','Observed','Outcome status'].map(label=><th scope="col" key={label}>{label}</th>)}</tr></thead>
   <tbody>{data?.items.map((row:Row)=><tr key={row.route+row.target_date}><th scope="row">{row.route}</th><td>{row.target_date}</td>
@@ -153,7 +178,7 @@ function TimetableReview({route,serviceDate}:{route:string;serviceDate?:string})
   finally{setBusy(false)}
  }
  return <div className="pilot-timetable"><h2><ClipboardCheck size={20} aria-hidden="true"/> Timetable review</h2>
-  {(error||readError)&&<p role="alert">{error||readError}</p>}{message&&<p role="status">{message}</p>}
+  {(error||readError)&&<p role="alert" style={{whiteSpace:'pre-line'}}>{error||readError}</p>}{message&&<p role="status">{message}</p>}
   {!plan&&<p>No proposals for {route} yet.</p>}
   {plan&&checks&&<>
    <label>Saved proposal<select value={plan.id} onChange={e=>{select(e.target.value);setReason('')}}>{data?.items.map((row:Row)=><option key={row.id} value={row.id}>{row.service_date} · {row.id.slice(0,8)}</option>)}</select></label>

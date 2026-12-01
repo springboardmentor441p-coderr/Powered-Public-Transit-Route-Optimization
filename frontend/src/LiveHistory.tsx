@@ -51,7 +51,7 @@ export default function LiveHistory({route}:{route:string}){
  <label>History period<select value={hours} onChange={e=>setHours(Number(e.target.value))}><option value={1}>Last hour</option><option value={24}>Last 24 hours</option><option value={168}>Last 7 days</option></select></label>
  {!data&&!error&&<p role="status">Loading recorded reports...</p>}
  {error&&<p role="alert">{error}</p>}
- {data&&<><p>{data.usable_samples} usable reports / {data.samples} collected reports</p>
+ {data&&<><p>RouteRanker polls MTA Bus Time and saves dated vehicle reports in the backend PostgreSQL database. These snapshots show positions and optional estimated loads. The boarding forecast uses published ridership from the separate MTA hourly ridership API.</p><p>{data.usable_samples} usable reports / {data.samples} collected reports</p>
  <p>Latest usable report in this period: {latestUsable?formatTime(Date.parse(latestUsable.collected_at),true):'Unavailable'} ? {clockFlags} clock discrepancy flags ? {reportingGaps} gaps over 15 minutes</p>
  <p>{data.items.filter(point=>point.mean_passengers!==null).length} reports include passenger estimates</p>
  {data.samples>0&&<button type="button" onClick={()=>downloadCsv(

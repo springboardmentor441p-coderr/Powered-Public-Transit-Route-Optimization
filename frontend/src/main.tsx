@@ -1,3 +1,4 @@
+import RouteGroupChart from './RouteGroupChart';
 import {Bookmark,BookmarkCheck,Map,ListOrdered,Layers,History,CalendarDays,GitBranch} from 'lucide-react';
 import AnalysisSwitch from './AnalysisSwitch';
 import WorkspaceBoundary from './WorkspaceBoundary';
@@ -17,7 +18,6 @@ const LiveService=lazy(()=>import('./LiveService'));
 const CompareResults=lazy(()=>import('./CompareResults'));
 const PilotWorkspace=lazy(()=>import('./PilotWorkspace'));
 const HourlyBenchmark=lazy(()=>import('./PilotWorkspace').then(module=>({default:module.HourlyBenchmark})));
-const ProspectiveForecasts=lazy(()=>import('./PilotWorkspace').then(module=>({default:module.ProspectiveForecasts})));
 const ModeledRanking=lazy(()=>import('./ModeledRanking'));
 const ModelExperiments=lazy(()=>import('./ModelExperiments'));
 const ForecastLab=lazy(()=>import('./ForecastLab'));
@@ -31,13 +31,13 @@ const EvaluationEvidence=lazy(()=>import('./EvaluationEvidence'));
 const CapabilityPanel=lazy(()=>import('./CapabilityPanel'));
 type Row=Record<string,any>;
 const workspaceTabs = [
-  ['Overview', 'Route review'], ['Forecasts', 'Forecast'], ['Timetable', 'Timetable'], ['Scenarios', 'Scenarios'], ['Live service', 'Live service'], ['Network audit', 'Route audit'],
+  ['Overview', 'Route review'], ['Forecasts', 'Forecast'], ['Timetable', 'Timetable'], ['Scenarios', 'Scenarios'], ['Live service', 'Live service'], ['Network audit', 'Route audit'], ['Route groups', 'Clustering'],
 ];
-const evidenceTabs = ['Review priorities', 'Route detail', 'Route groups', 'Replay'];
+const evidenceTabs = ['Review priorities', 'Route detail', 'Replay'];
 const pageLabels = Object.fromEntries([...workspaceTabs, ...evidenceTabs.map(page => [page, page]), ['Compare routes', 'Compare routes']]);
 const navigation = [
   {label: 'Monitor', icon: Radio, pages: ['Overview', 'Live service', 'Timetable']},
-  {label: 'Plan', icon: CalendarDays, pages: ['Forecasts', 'Compare routes']},
+  {label: 'Plan', icon: CalendarDays, pages: ['Forecasts', 'Compare routes', 'Route groups']},
   {label: 'Evidence', icon: Files, pages: ['Network audit', ...evidenceTabs]},
 ];
 
@@ -132,7 +132,7 @@ const selectMapRoute = (selected: string) => {
   P('Overview');
 };
 const compare = page === 'Compare routes';
-const evidence = evidenceTabs.includes(page);
+const recordsWorkspace = evidenceTabs.includes(page) || page === 'Route groups';
 const fixedPeriod = ['Compare routes','Route detail','Review priorities'].includes(page);
 const usesPeriod = ['Overview','Network audit','Compare routes','Route detail','Review priorities'].includes(page);
 const handoffDate=start===end ? start
@@ -305,7 +305,7 @@ return <div className={planningPage ? 'planner-app route-shell route-shell-plann
  {label:'Forecast',content:!replay&&<Suspense fallback={<WorkspaceSkeleton label="Loading forecast workspace"/>}><ForecastLab route={route} onScenario={prediction=>{H(prediction);U('forecast');K(prediction.target_date);N(prediction.proposed_trips??prediction.scheduled_trips);J(1);P('Scenarios')}}/></Suspense>},
  {label:'Route ranking and map',content:<Suspense fallback={<WorkspaceSkeleton label="Loading ranking"/>}><ModeledRanking routes={routes.map(item=>item.route)}/></Suspense>},
  {label:'Hourly benchmark',content:<Suspense fallback={<WorkspaceSkeleton label="Loading hourly benchmark"/>}><HourlyBenchmark route={route}/></Suspense>},
- {label:'Prospective registry',content:<Suspense fallback={<WorkspaceSkeleton label="Loading prospective registry"/>}><ProspectiveForecasts key={route} route={route}/></Suspense>},
+ {label:'Next 7 days',content:<section><h2>Upcoming boarding forecasts</h2><button type="button" onClick={()=>P('Live service')}>Open Live service</button><p>Select Boarding forecast to check the next seven service dates.</p></section>},
  {label:'Model experiments',content:<Suspense fallback={<WorkspaceSkeleton label="Loading experiments"/>}><ModelExperiments/></Suspense>},
  {label:'Validation and scores',content:<><ModelEvaluation models={rows}/><Suspense fallback={<WorkspaceSkeleton label="Loading diagnostics"/>}><EvaluationEvidence route={route} context={ctx} onPlan={()=>openPlan("schedule")}/></Suspense></>},
 ]}/>}
@@ -321,14 +321,15 @@ return <div className={planningPage ? 'planner-app route-shell route-shell-plann
 {compare&&<Suspense fallback={<MapSkeleton/>}><NetworkMap route={route} peer={page==='Compare routes'?peer:undefined} context={ctx} onSelect={r=>{S(r);P('Route detail')}}/></Suspense>}
 {page==='Overview'&&replay&&data&&<Metrics items={[{label:'Study routes',value:data.routes,hint:'Manhattan cohort'},{label:'Dataset version',value:data.data_version},{label:'Missing demand records',value:data.quality?.missing_demand_rows,hint:'Kept missing, not filled with zero'}]}/>}
 {page==='Route detail'&&rows.length>0&&<section><h2>Daily recorded boardings</h2><ResponsiveContainer width="100%" height={300}><LineChart data={rows}><CartesianGrid strokeDasharray="3 3"/><XAxis dataKey="date"/><YAxis/><Tooltip/><Line dataKey="rides" stroke="#087f8c" dot={false} connectNulls={false}/></LineChart></ResponsiveContainer></section>}
-{evidence&&page!=='Replay'&&<AnalysisSwitch key={page} label={page+' evidence'} panels={[
- {label:'Records',content:<>{busy?<WorkspaceSkeleton label="Loading evidence records"/>:error?<p>Evidence could not be loaded for this selection.</p>:<Table rows={rows} onRoute={r=>{S(r);P('Route detail')}}/>}</>},
+{recordsWorkspace&&page!=='Replay'&&<AnalysisSwitch key={page} label={pageLabels[page]+' views'} panels={[
+ ...(page==='Route groups'?[{label:'Cluster visualization',content:busy?<WorkspaceSkeleton label="Loading route groups"/>:error?<p>Route groups could not be loaded.</p>:<RouteGroupChart rows={rows} onRoute={r=>{S(r);P('Route detail')}}/>}]:[]),
+ {label:page==='Route groups'?'Cluster assignments':'Records',content:<>{busy?<WorkspaceSkeleton label="Loading evidence records"/>:error?<p>Evidence could not be loaded for this selection.</p>:<Table rows={rows} onRoute={r=>{S(r);P('Route detail')}}/>}</>},
  ...(page==='Route detail'?[{label:'Route map',content:<Suspense fallback={<MapSkeleton/>}><NetworkMap route={route} context={ctx} onSelect={S}/></Suspense>}]:[]),
- {label:'Coverage and sources',content:<>
+ {label:page==='Route groups'?'Data and methodology':'Coverage and sources',content:<>
   <h2>Coverage and sources</h2>
   {data?.context?<dl className="evidence-context">{Object.entries(data.context).filter(([,value])=>value!=null).map(([key,value])=>
    <div key={key}><dt>{key.replaceAll('_',' ')}</dt><dd>{typeof value==='object'?JSON.stringify(value):String(value)}</dd></div>)}</dl>:<p>Source context appears when the records are available.</p>}
  </>},
 ]}/>}
-{(evidence||page==='Forecasts'&&!replay)?null:page==='Scenarios'&&data?.baseline?<ScenarioCard scenario={data}/>:page==='Scenarios'&&rows.length?rows.map((r:Row)=><ScenarioCard scenario={r} key={r.id}/>):page==='Forecasts'&&replay?rows.filter((r:Row)=>r.route===route).slice(0,14).map((r:Row)=><ForecastCard forecast={r} key={r.id}/>):compare?null:rows.length>0?<details><summary>Detailed records ({rows.length})</summary><section><Table rows={rows} onRoute={r=>{S(r);P('Route detail')}}/></section></details>:data&&page==='Scenarios'&&<details><summary>Detailed data evidence</summary><pre>{JSON.stringify(data,null,2)}</pre></details>}{!evidence&&!compare&&page!=='Overview'&&data?.context&&<details><summary>Coverage and provenance</summary><pre>{JSON.stringify(data.context,null,2)}</pre></details>}</div></div></main></div>}
+{(recordsWorkspace||page==='Forecasts'&&!replay)?null:page==='Scenarios'&&data?.baseline?<ScenarioCard scenario={data}/>:page==='Scenarios'&&rows.length?rows.map((r:Row)=><ScenarioCard scenario={r} key={r.id}/>):page==='Forecasts'&&replay?rows.filter((r:Row)=>r.route===route).slice(0,14).map((r:Row)=><ForecastCard forecast={r} key={r.id}/>):compare?null:rows.length>0?<details><summary>Detailed records ({rows.length})</summary><section><Table rows={rows} onRoute={r=>{S(r);P('Route detail')}}/></section></details>:data&&page==='Scenarios'&&<details><summary>Detailed data evidence</summary><pre>{JSON.stringify(data,null,2)}</pre></details>}{!recordsWorkspace&&!compare&&page!=='Overview'&&data?.context&&<details><summary>Coverage and provenance</summary><pre>{JSON.stringify(data.context,null,2)}</pre></details>}</div></div></main></div>}
 createRoot(document.getElementById('root')!).render(<WorkspaceBoundary><App/></WorkspaceBoundary>);

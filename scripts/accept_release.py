@@ -97,12 +97,18 @@ def main():
             expect(button(page, 'Download comparison CSV')).to_have_count(0)
             checked('Comparison dates visible and self-comparison prevented')
 
-            for view in ('Route audit', 'Review priorities', 'Route detail', 'Route groups', 'Replay'):
+            navigate('Plan', 'Clustering')
+            expect(page.get_by_role('region', name='KMeans cluster scatter chart')).to_be_visible()
+            page.get_by_role('tab', name='Cluster assignments', exact=True).click()
+            expect(page.get_by_role('tabpanel', name='Cluster assignments', exact=True).get_by_role('table')).to_be_visible()
+            checked('Plan clustering chart and assignments')
+
+            for view in ('Route audit', 'Review priorities', 'Route detail', 'Replay'):
                 navigate('Evidence', view)
                 expect(page.get_by_role('heading', level=1, name=view, exact=True)).to_be_visible()
                 expect(page.get_by_role('status', name='Loading verified records')).to_have_count(0)
                 expect(page.get_by_role('alert')).to_have_count(0)
-            checked('Evidence menu and all five workspaces')
+            checked('Evidence menu and all four workspaces')
 
             navigate('Monitor', 'Live service')
             expect(page.get_by_role('heading', level=1, name='Live service', exact=True)).to_be_visible()
