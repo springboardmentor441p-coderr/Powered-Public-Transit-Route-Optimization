@@ -81,14 +81,6 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
         subtitle="Manhattan bus network study pipeline across MTA hourly ridership and GTFS timetables, tracking data exclusions, splits, and typical daily/hourly demand profiles."
         period={overview.period}
         source={overview.source}
-        rightSlot={
-          <div className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-right text-xs text-slate-600">
-            <div>
-              Build commit: <code className="font-semibold text-slate-900">{v.git_commit}</code>
-            </div>
-            <div>Exported: {v.export_date.slice(0, 10)}</div>
-          </div>
-        }
       />
 
       {topSlot}
