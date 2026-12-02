@@ -1,0 +1,12 @@
+[
+  {
+    "id": "1796215568662-jgfuzg",
+    "timestamp": "2026-12-02T12:46:08.662Z",
+    "actorId": "usr_3c0ca901-217",
+    "action": "REALTIME_MANUAL_REFRESH",
+    "target": "mta",
+    "metadata": {
+      "anySuccess": true
+    }
+  }
+]
