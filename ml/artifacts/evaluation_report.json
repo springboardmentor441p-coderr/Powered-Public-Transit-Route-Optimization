@@ -1,0 +1,2596 @@
+{
+  "model_version": "rr-demand-20261130-135715",
+  "dataset_version": "mta-manhattan-20261130-130928",
+  "trained_at": "2026-11-30T13:57:15.796211+00:00",
+  "selected_model": "XGBoost Regressor",
+  "selection_criterion": "Lowest validation MAE (tiebreak: validation RMSE) across identical eligible observations",
+  "beats_best_baseline_on_val": true,
+  "feature_config": {
+    "numeric_features": [
+      "hour_of_day",
+      "day_of_week",
+      "month",
+      "is_weekend",
+      "is_peak_hour",
+      "lag_1h_ridership",
+      "lag_24h_ridership",
+      "lag_168h_ridership",
+      "seasonal_avg_ridership",
+      "prior_observation_count",
+      "demand_trend_24h_vs_168h",
+      "scheduled_trips_hour",
+      "scheduled_trips_day",
+      "avg_trip_duration_min",
+      "route_stop_count",
+      "route_length_km",
+      "shared_stop_pct"
+    ],
+    "categorical_features": [
+      "route_id"
+    ],
+    "total_input_features": 18,
+    "hyperparameters": {
+      "colsample_bytree": 0.85,
+      "learning_rate": 0.07,
+      "max_depth": 6,
+      "n_estimators": 150,
+      "random_state": 42,
+      "subsample": 0.85
+    }
+  },
+  "feature_importances": [
+    {
+      "feature": "seasonal_avg_ridership",
+      "importance_pct": 57.0
+    },
+    {
+      "feature": "lag_24h_ridership",
+      "importance_pct": 13.56
+    },
+    {
+      "feature": "route_id (encoded)",
+      "importance_pct": 9.33
+    },
+    {
+      "feature": "lag_1h_ridership",
+      "importance_pct": 7.64
+    },
+    {
+      "feature": "scheduled_trips_hour",
+      "importance_pct": 3.23
+    },
+    {
+      "feature": "lag_168h_ridership",
+      "importance_pct": 2.2
+    },
+    {
+      "feature": "is_weekend",
+      "importance_pct": 1.27
+    },
+    {
+      "feature": "hour_of_day",
+      "importance_pct": 1.17
+    },
+    {
+      "feature": "day_of_week",
+      "importance_pct": 1.0
+    },
+    {
+      "feature": "prior_observation_count",
+      "importance_pct": 0.94
+    },
+    {
+      "feature": "avg_trip_duration_min",
+      "importance_pct": 0.85
+    },
+    {
+      "feature": "route_length_km",
+      "importance_pct": 0.48
+    }
+  ],
+  "residual_calibration": {
+    "method": "Split-conformal empirical absolute residual quantiles calibrated strictly on chronological validation split",
+    "peak_q50": 31.75,
+    "peak_q90": 122.25,
+    "off_peak_q50": 10.11,
+    "off_peak_q90": 54.37,
+    "global_q90": 61.98
+  },
+  "split_regime_analysis": {
+    "val_mean_ridership": 214.23,
+    "test_mean_ridership": 288.5,
+    "val_weekend_share_pct": 66.7,
+    "test_weekend_share_pct": 0.0,
+    "explanation": "Validation window (66.7% weekend hours, mean 214.2 boardings/hr) and Test window (0.0% weekend hours, mean 288.5 boardings/hr) span distinct weekday/weekend mixes. Model selection strictly obeys lowest Validation MAE without peeking at Test scores. Validation MAE: XGBoost 24.105 vs Random Forest 24.511; Held-out Test MAE: Random Forest 23.326 vs XGBoost 24.954."
+  },
+  "split_windows": {
+    "train_rows": 14491,
+    "val_rows": 3096,
+    "test_rows": 3053,
+    "train_start": "2026-10-09T04:00:00+00:00",
+    "train_end": "2026-10-23T04:00:00+00:00",
+    "val_start": "2026-10-23T05:00:00+00:00",
+    "val_end": "2026-10-26T04:00:00+00:00",
+    "test_start": "2026-10-26T05:00:00+00:00",
+    "test_end": "2026-10-29T03:00:00+00:00"
+  },
+  "model_comparisons": [
+    {
+      "model_name": "Last-Period Baseline",
+      "is_baseline": true,
+      "val_metrics": {
+        "n_evaluated": 3096,
+        "prediction_coverage_pct": 100.0,
+        "mae": 51.255,
+        "rmse": 92.791,
+        "wape": 23.92
+      },
+      "test_metrics": {
+        "n_evaluated": 3053,
+        "prediction_coverage_pct": 100.0,
+        "mae": 87.931,
+        "rmse": 163.185,
+        "wape": 30.48
+      }
+    },
+    {
+      "model_name": "Seasonal-Average Baseline",
+      "is_baseline": true,
+      "val_metrics": {
+        "n_evaluated": 3096,
+        "prediction_coverage_pct": 100.0,
+        "mae": 30.106,
+        "rmse": 55.81,
+        "wape": 14.05
+      },
+      "test_metrics": {
+        "n_evaluated": 3053,
+        "prediction_coverage_pct": 100.0,
+        "mae": 25.939,
+        "rmse": 47.543,
+        "wape": 8.99
+      }
+    },
+    {
+      "model_name": "Linear Regression",
+      "is_baseline": false,
+      "val_metrics": {
+        "n_evaluated": 3096,
+        "prediction_coverage_pct": 100.0,
+        "mae": 27.912,
+        "rmse": 45.989,
+        "wape": 13.03
+      },
+      "test_metrics": {
+        "n_evaluated": 3053,
+        "prediction_coverage_pct": 100.0,
+        "mae": 35.334,
+        "rmse": 55.71,
+        "wape": 12.25
+      }
+    },
+    {
+      "model_name": "Random Forest Regressor",
+      "is_baseline": false,
+      "val_metrics": {
+        "n_evaluated": 3096,
+        "prediction_coverage_pct": 100.0,
+        "mae": 24.511,
+        "rmse": 45.416,
+        "wape": 11.44
+      },
+      "test_metrics": {
+        "n_evaluated": 3053,
+        "prediction_coverage_pct": 100.0,
+        "mae": 23.326,
+        "rmse": 42.233,
+        "wape": 8.09
+      }
+    },
+    {
+      "model_name": "XGBoost Regressor",
+      "is_baseline": false,
+      "val_metrics": {
+        "n_evaluated": 3096,
+        "prediction_coverage_pct": 100.0,
+        "mae": 24.105,
+        "rmse": 42.71,
+        "wape": 11.25
+      },
+      "test_metrics": {
+        "n_evaluated": 3053,
+        "prediction_coverage_pct": 100.0,
+        "mae": 24.954,
+        "rmse": 44.246,
+        "wape": 8.65
+      }
+    }
+  ],
+  "selected_test_metrics": {
+    "n_evaluated": 3053,
+    "prediction_coverage_pct": 100.0,
+    "mae": 24.954,
+    "rmse": 44.246,
+    "wape": 8.65
+  },
+  "peak_vs_offpeak_test": {
+    "peak": {
+      "n_evaluated": 903,
+      "prediction_coverage_pct": 100.0,
+      "mae": 44.394,
+      "rmse": 68.14,
+      "wape": 8.49
+    },
+    "off_peak": {
+      "n_evaluated": 2150,
+      "prediction_coverage_pct": 100.0,
+      "mae": 16.789,
+      "rmse": 28.807,
+      "wape": 8.83
+    }
+  },
+  "route_level_errors": [
+    {
+      "route_id": "MTA NYCT::M15+",
+      "route_short_name": "M15-SBS",
+      "n_test_rows": 71,
+      "mean_actual": 1111.66,
+      "mean_predicted": 1126.42,
+      "mae": 59.654,
+      "rmse": 97.16,
+      "wape": 5.37
+    },
+    {
+      "route_id": "MTA NYCT::M101",
+      "route_short_name": "M101",
+      "n_test_rows": 71,
+      "mean_actual": 602.99,
+      "mean_predicted": 621.08,
+      "mae": 56.739,
+      "rmse": 82.568,
+      "wape": 9.41
+    },
+    {
+      "route_id": "MTA NYCT::M15",
+      "route_short_name": "M15",
+      "n_test_rows": 71,
+      "mean_actual": 637.45,
+      "mean_predicted": 621.66,
+      "mae": 52.09,
+      "rmse": 72.885,
+      "wape": 8.17
+    },
+    {
+      "route_id": "MTA NYCT::M60+",
+      "route_short_name": "M60-SBS",
+      "n_test_rows": 71,
+      "mean_actual": 391.13,
+      "mean_predicted": 426.26,
+      "mae": 47.516,
+      "rmse": 87.45,
+      "wape": 12.15
+    },
+    {
+      "route_id": "MTA NYCT::M86+",
+      "route_short_name": "M86-SBS",
+      "n_test_rows": 71,
+      "mean_actual": 637.82,
+      "mean_predicted": 673.34,
+      "mae": 47.228,
+      "rmse": 76.434,
+      "wape": 7.4
+    },
+    {
+      "route_id": "MTA NYCT::M102",
+      "route_short_name": "M102",
+      "n_test_rows": 71,
+      "mean_actual": 361.96,
+      "mean_predicted": 360.2,
+      "mae": 42.594,
+      "rmse": 67.377,
+      "wape": 11.77
+    },
+    {
+      "route_id": "MTA NYCT::M31",
+      "route_short_name": "M31",
+      "n_test_rows": 71,
+      "mean_actual": 326.44,
+      "mean_predicted": 360.48,
+      "mae": 42.091,
+      "rmse": 61.311,
+      "wape": 12.89
+    },
+    {
+      "route_id": "MTA NYCT::M4",
+      "route_short_name": "M4",
+      "n_test_rows": 71,
+      "mean_actual": 545.21,
+      "mean_predicted": 519.01,
+      "mae": 41.183,
+      "rmse": 63.136,
+      "wape": 7.55
+    },
+    {
+      "route_id": "MTA NYCT::M14D+",
+      "route_short_name": "M14D-SBS",
+      "n_test_rows": 71,
+      "mean_actual": 541.54,
+      "mean_predicted": 556.68,
+      "mae": 37.495,
+      "rmse": 59.651,
+      "wape": 6.92
+    },
+    {
+      "route_id": "MTA NYCT::M103",
+      "route_short_name": "M103",
+      "n_test_rows": 71,
+      "mean_actual": 318.68,
+      "mean_predicted": 320.59,
+      "mae": 37.051,
+      "rmse": 54.381,
+      "wape": 11.63
+    },
+    {
+      "route_id": "MTA NYCT::M34A+",
+      "route_short_name": "M34A-SBS",
+      "n_test_rows": 71,
+      "mean_actual": 234.42,
+      "mean_predicted": 240.19,
+      "mae": 32.805,
+      "rmse": 48.166,
+      "wape": 13.99
+    },
+    {
+      "route_id": "MTA NYCT::M11",
+      "route_short_name": "M11",
+      "n_test_rows": 71,
+      "mean_actual": 391.31,
+      "mean_predicted": 409.67,
+      "mae": 32.737,
+      "rmse": 45.534,
+      "wape": 8.37
+    },
+    {
+      "route_id": "MTA NYCT::M34+",
+      "route_short_name": "M34-SBS",
+      "n_test_rows": 71,
+      "mean_actual": 238.8,
+      "mean_predicted": 233.33,
+      "mae": 31.794,
+      "rmse": 51.042,
+      "wape": 13.31
+    },
+    {
+      "route_id": "MTA NYCT::M3",
+      "route_short_name": "M3",
+      "n_test_rows": 71,
+      "mean_actual": 394.48,
+      "mean_predicted": 401.48,
+      "mae": 30.541,
+      "rmse": 44.672,
+      "wape": 7.74
+    },
+    {
+      "route_id": "MTA NYCT::M96",
+      "route_short_name": "M96",
+      "n_test_rows": 71,
+      "mean_actual": 473.06,
+      "mean_predicted": 491.03,
+      "mae": 30.288,
+      "rmse": 47.571,
+      "wape": 6.4
+    },
+    {
+      "route_id": "MTA NYCT::M79+",
+      "route_short_name": "M79-SBS",
+      "n_test_rows": 71,
+      "mean_actual": 415.46,
+      "mean_predicted": 421.59,
+      "mae": 29.085,
+      "rmse": 44.773,
+      "wape": 7.0
+    },
+    {
+      "route_id": "MTA NYCT::M1",
+      "route_short_name": "M1",
+      "n_test_rows": 71,
+      "mean_actual": 378.83,
+      "mean_predicted": 378.96,
+      "mae": 28.893,
+      "rmse": 42.052,
+      "wape": 7.63
+    },
+    {
+      "route_id": "MTA NYCT::M14A+",
+      "route_short_name": "M14A-SBS",
+      "n_test_rows": 71,
+      "mean_actual": 279.56,
+      "mean_predicted": 286.46,
+      "mae": 26.176,
+      "rmse": 43.438,
+      "wape": 9.36
+    },
+    {
+      "route_id": "MTA NYCT::M23+",
+      "route_short_name": "M23-SBS",
+      "n_test_rows": 71,
+      "mean_actual": 396.01,
+      "mean_predicted": 407.76,
+      "mae": 25.011,
+      "rmse": 37.566,
+      "wape": 6.32
+    },
+    {
+      "route_id": "MTA NYCT::M7",
+      "route_short_name": "M7",
+      "n_test_rows": 71,
+      "mean_actual": 323.54,
+      "mean_predicted": 324.42,
+      "mae": 24.087,
+      "rmse": 34.367,
+      "wape": 7.44
+    },
+    {
+      "route_id": "MTA NYCT::M2",
+      "route_short_name": "M2",
+      "n_test_rows": 71,
+      "mean_actual": 293.24,
+      "mean_predicted": 301.16,
+      "mae": 24.01,
+      "rmse": 33.727,
+      "wape": 8.19
+    },
+    {
+      "route_id": "MTA NYCT::M42",
+      "route_short_name": "M42",
+      "n_test_rows": 71,
+      "mean_actual": 355.38,
+      "mean_predicted": 360.79,
+      "mae": 23.448,
+      "rmse": 31.877,
+      "wape": 6.6
+    },
+    {
+      "route_id": "MTA NYCT::M104",
+      "route_short_name": "M104",
+      "n_test_rows": 71,
+      "mean_actual": 247.2,
+      "mean_predicted": 244.39,
+      "mae": 23.022,
+      "rmse": 31.691,
+      "wape": 9.31
+    },
+    {
+      "route_id": "MTA NYCT::M100",
+      "route_short_name": "M100",
+      "n_test_rows": 71,
+      "mean_actual": 241.18,
+      "mean_predicted": 241.15,
+      "mae": 21.831,
+      "rmse": 31.153,
+      "wape": 9.05
+    },
+    {
+      "route_id": "MTA NYCT::M66",
+      "route_short_name": "M66",
+      "n_test_rows": 71,
+      "mean_actual": 303.2,
+      "mean_predicted": 302.12,
+      "mae": 21.738,
+      "rmse": 29.369,
+      "wape": 7.17
+    },
+    {
+      "route_id": "MTA NYCT::M5",
+      "route_short_name": "M5",
+      "n_test_rows": 71,
+      "mean_actual": 241.06,
+      "mean_predicted": 239.85,
+      "mae": 18.36,
+      "rmse": 24.672,
+      "wape": 7.62
+    },
+    {
+      "route_id": "MTA NYCT::M57",
+      "route_short_name": "M57",
+      "n_test_rows": 71,
+      "mean_actual": 266.37,
+      "mean_predicted": 264.97,
+      "mae": 17.22,
+      "rmse": 25.638,
+      "wape": 6.46
+    },
+    {
+      "route_id": "MTA NYCT::M125",
+      "route_short_name": "M125",
+      "n_test_rows": 71,
+      "mean_actual": 195.9,
+      "mean_predicted": 196.07,
+      "mae": 15.994,
+      "rmse": 25.202,
+      "wape": 8.16
+    },
+    {
+      "route_id": "MTA NYCT::M9",
+      "route_short_name": "M9",
+      "n_test_rows": 71,
+      "mean_actual": 186.06,
+      "mean_predicted": 188.84,
+      "mae": 14.782,
+      "rmse": 23.261,
+      "wape": 7.94
+    },
+    {
+      "route_id": "MTA NYCT::M72",
+      "route_short_name": "M72",
+      "n_test_rows": 71,
+      "mean_actual": 168.27,
+      "mean_predicted": 169.06,
+      "mae": 14.107,
+      "rmse": 20.481,
+      "wape": 8.38
+    },
+    {
+      "route_id": "MTA NYCT::M116",
+      "route_short_name": "M116",
+      "n_test_rows": 71,
+      "mean_actual": 201.59,
+      "mean_predicted": 207.78,
+      "mae": 14.06,
+      "rmse": 23.32,
+      "wape": 6.97
+    },
+    {
+      "route_id": "MTA NYCT::M106",
+      "route_short_name": "M106",
+      "n_test_rows": 71,
+      "mean_actual": 72.34,
+      "mean_predicted": 74.64,
+      "mae": 12.933,
+      "rmse": 20.3,
+      "wape": 17.88
+    },
+    {
+      "route_id": "MTA NYCT::M10",
+      "route_short_name": "M10",
+      "n_test_rows": 71,
+      "mean_actual": 138.54,
+      "mean_predicted": 143.31,
+      "mae": 12.402,
+      "rmse": 18.133,
+      "wape": 8.95
+    },
+    {
+      "route_id": "MTA NYCT::M98",
+      "route_short_name": "M98",
+      "n_test_rows": 71,
+      "mean_actual": 59.17,
+      "mean_predicted": 59.8,
+      "mae": 10.922,
+      "rmse": 18.723,
+      "wape": 18.46
+    },
+    {
+      "route_id": "MTA NYCT::M50",
+      "route_short_name": "M50",
+      "n_test_rows": 71,
+      "mean_actual": 89.46,
+      "mean_predicted": 88.14,
+      "mae": 9.928,
+      "rmse": 13.164,
+      "wape": 11.1
+    },
+    {
+      "route_id": "MTA NYCT::M55",
+      "route_short_name": "M55",
+      "n_test_rows": 71,
+      "mean_actual": 57.13,
+      "mean_predicted": 58.56,
+      "mae": 9.926,
+      "rmse": 13.674,
+      "wape": 17.38
+    },
+    {
+      "route_id": "MTA NYCT::M20",
+      "route_short_name": "M20",
+      "n_test_rows": 71,
+      "mean_actual": 56.87,
+      "mean_predicted": 58.56,
+      "mae": 9.825,
+      "rmse": 13.448,
+      "wape": 17.27
+    },
+    {
+      "route_id": "MTA NYCT::M8",
+      "route_short_name": "M8",
+      "n_test_rows": 71,
+      "mean_actual": 51.45,
+      "mean_predicted": 52.07,
+      "mae": 9.757,
+      "rmse": 14.976,
+      "wape": 18.96
+    },
+    {
+      "route_id": "MTA NYCT::M22",
+      "route_short_name": "M22",
+      "n_test_rows": 71,
+      "mean_actual": 72.66,
+      "mean_predicted": 75.67,
+      "mae": 9.346,
+      "rmse": 14.159,
+      "wape": 12.86
+    },
+    {
+      "route_id": "MTA NYCT::M12",
+      "route_short_name": "M12",
+      "n_test_rows": 71,
+      "mean_actual": 49.94,
+      "mean_predicted": 51.42,
+      "mae": 8.639,
+      "rmse": 12.914,
+      "wape": 17.3
+    },
+    {
+      "route_id": "MTA NYCT::M21",
+      "route_short_name": "M21",
+      "n_test_rows": 71,
+      "mean_actual": 50.92,
+      "mean_predicted": 54.78,
+      "mae": 8.42,
+      "rmse": 12.002,
+      "wape": 16.54
+    },
+    {
+      "route_id": "MTA NYCT::M35",
+      "route_short_name": "M35",
+      "n_test_rows": 71,
+      "mean_actual": 7.27,
+      "mean_predicted": 11.08,
+      "mae": 4.875,
+      "rmse": 6.335,
+      "wape": 67.08
+    },
+    {
+      "route_id": "MTA NYCT::M90",
+      "route_short_name": "M90",
+      "n_test_rows": 71,
+      "mean_actual": 0.0,
+      "mean_predicted": 2.42,
+      "mae": 2.42,
+      "rmse": 2.807,
+      "wape": null
+    }
+  ],
+  "test_actual_vs_predicted": [
+    {
+      "timestamp": "2026-10-28T22:00:00+00:00",
+      "route_id": "MTA NYCT::M31",
+      "route_short_name": "M31",
+      "actual_ridership": 628.0,
+      "predicted_ridership": 620.85,
+      "is_peak_hour": 1
+    },
+    {
+      "timestamp": "2026-10-28T22:00:00+00:00",
+      "route_id": "MTA NYCT::M21",
+      "route_short_name": "M21",
+      "actual_ridership": 53.0,
+      "predicted_ridership": 65.09,
+      "is_peak_hour": 1
+    },
+    {
+      "timestamp": "2026-10-28T22:00:00+00:00",
+      "route_id": "MTA NYCT::M86+",
+      "route_short_name": "M86-SBS",
+      "actual_ridership": 1180.0,
+      "predicted_ridership": 1167.5,
+      "is_peak_hour": 1
+    },
+    {
+      "timestamp": "2026-10-28T22:00:00+00:00",
+      "route_id": "MTA NYCT::M12",
+      "route_short_name": "M12",
+      "actual_ridership": 125.0,
+      "predicted_ridership": 92.7,
+      "is_peak_hour": 1
+    },
+    {
+      "timestamp": "2026-10-28T22:00:00+00:00",
+      "route_id": "MTA NYCT::M66",
+      "route_short_name": "M66",
+      "actual_ridership": 531.0,
+      "predicted_ridership": 552.54,
+      "is_peak_hour": 1
+    },
+    {
+      "timestamp": "2026-10-28T22:00:00+00:00",
+      "route_id": "MTA NYCT::M2",
+      "route_short_name": "M2",
+      "actual_ridership": 575.0,
+      "predicted_ridership": 555.4,
+      "is_peak_hour": 1
+    },
+    {
+      "timestamp": "2026-10-28T22:00:00+00:00",
+      "route_id": "MTA NYCT::M34A+",
+      "route_short_name": "M34A-SBS",
+      "actual_ridership": 415.0,
+      "predicted_ridership": 425.82,
+      "is_peak_hour": 1
+    },
+    {
+      "timestamp": "2026-10-28T22:00:00+00:00",
+      "route_id": "MTA NYCT::M57",
+      "route_short_name": "M57",
+      "actual_ridership": 532.0,
+      "predicted_ridership": 557.18,
+      "is_peak_hour": 1
+    },
+    {
+      "timestamp": "2026-10-28T22:00:00+00:00",
+      "route_id": "MTA NYCT::M22",
+      "route_short_name": "M22",
+      "actual_ridership": 82.0,
+      "predicted_ridership": 76.49,
+      "is_peak_hour": 1
+    },
+    {
+      "timestamp": "2026-10-28T22:00:00+00:00",
+      "route_id": "MTA NYCT::M15+",
+      "route_short_name": "M15-SBS",
+      "actual_ridership": 1956.0,
+      "predicted_ridership": 1952.94,
+      "is_peak_hour": 1
+    },
+    {
+      "timestamp": "2026-10-28T22:00:00+00:00",
+      "route_id": "MTA NYCT::M23+",
+      "route_short_name": "M23-SBS",
+      "actual_ridership": 573.0,
+      "predicted_ridership": 697.23,
+      "is_peak_hour": 1
+    },
+    {
+      "timestamp": "2026-10-28T22:00:00+00:00",
+      "route_id": "MTA NYCT::M101",
+      "route_short_name": "M101",
+      "actual_ridership": 785.0,
+      "predicted_ridership": 942.71,
+      "is_peak_hour": 1
+    },
+    {
+      "timestamp": "2026-10-28T22:00:00+00:00",
+      "route_id": "MTA NYCT::M98",
+      "route_short_name": "M98",
+      "actual_ridership": 177.0,
+      "predicted_ridership": 121.04,
+      "is_peak_hour": 1
+    },
+    {
+      "timestamp": "2026-10-28T22:00:00+00:00",
+      "route_id": "MTA NYCT::M106",
+      "route_short_name": "M106",
+      "actual_ridership": 124.0,
+      "predicted_ridership": 118.17,
+      "is_peak_hour": 1
+    },
+    {
+      "timestamp": "2026-10-28T22:00:00+00:00",
+      "route_id": "MTA NYCT::M5",
+      "route_short_name": "M5",
+      "actual_ridership": 353.0,
+      "predicted_ridership": 362.56,
+      "is_peak_hour": 1
+    },
+    {
+      "timestamp": "2026-10-28T22:00:00+00:00",
+      "route_id": "MTA NYCT::M55",
+      "route_short_name": "M55",
+      "actual_ridership": 133.0,
+      "predicted_ridership": 114.68,
+      "is_peak_hour": 1
+    },
+    {
+      "timestamp": "2026-10-28T22:00:00+00:00",
+      "route_id": "MTA NYCT::M116",
+      "route_short_name": "M116",
+      "actual_ridership": 247.0,
+      "predicted_ridership": 288.93,
+      "is_peak_hour": 1
+    },
+    {
+      "timestamp": "2026-10-28T22:00:00+00:00",
+      "route_id": "MTA NYCT::M11",
+      "route_short_name": "M11",
+      "actual_ridership": 665.0,
+      "predicted_ridership": 626.24,
+      "is_peak_hour": 1
+    },
+    {
+      "timestamp": "2026-10-28T22:00:00+00:00",
+      "route_id": "MTA NYCT::M42",
+      "route_short_name": "M42",
+      "actual_ridership": 493.0,
+      "predicted_ridership": 534.64,
+      "is_peak_hour": 1
+    },
+    {
+      "timestamp": "2026-10-28T22:00:00+00:00",
+      "route_id": "MTA NYCT::M125",
+      "route_short_name": "M125",
+      "actual_ridership": 257.0,
+      "predicted_ridership": 255.01,
+      "is_peak_hour": 1
+    },
+    {
+      "timestamp": "2026-10-28T22:00:00+00:00",
+      "route_id": "MTA NYCT::M96",
+      "route_short_name": "M96",
+      "actual_ridership": 854.0,
+      "predicted_ridership": 810.82,
+      "is_peak_hour": 1
+    },
+    {
+      "timestamp": "2026-10-28T22:00:00+00:00",
+      "route_id": "MTA NYCT::M14A+",
+      "route_short_name": "M14A-SBS",
+      "actual_ridership": 478.0,
+      "predicted_ridership": 508.09,
+      "is_peak_hour": 1
+    },
+    {
+      "timestamp": "2026-10-28T22:00:00+00:00",
+      "route_id": "MTA NYCT::M90",
+      "route_short_name": "M90",
+      "actual_ridership": 0.0,
+      "predicted_ridership": 2.77,
+      "is_peak_hour": 1
+    },
+    {
+      "timestamp": "2026-10-28T22:00:00+00:00",
+      "route_id": "MTA NYCT::M34+",
+      "route_short_name": "M34-SBS",
+      "actual_ridership": 416.0,
+      "predicted_ridership": 402.57,
+      "is_peak_hour": 1
+    },
+    {
+      "timestamp": "2026-10-28T22:00:00+00:00",
+      "route_id": "MTA NYCT::M4",
+      "route_short_name": "M4",
+      "actual_ridership": 896.0,
+      "predicted_ridership": 859.9,
+      "is_peak_hour": 1
+    },
+    {
+      "timestamp": "2026-10-28T23:00:00+00:00",
+      "route_id": "MTA NYCT::M34A+",
+      "route_short_name": "M34A-SBS",
+      "actual_ridership": 220.0,
+      "predicted_ridership": 287.2,
+      "is_peak_hour": 1
+    },
+    {
+      "timestamp": "2026-10-28T23:00:00+00:00",
+      "route_id": "MTA NYCT::M100",
+      "route_short_name": "M100",
+      "actual_ridership": 210.0,
+      "predicted_ridership": 196.75,
+      "is_peak_hour": 1
+    },
+    {
+      "timestamp": "2026-10-28T23:00:00+00:00",
+      "route_id": "MTA NYCT::M2",
+      "route_short_name": "M2",
+      "actual_ridership": 348.0,
+      "predicted_ridership": 372.92,
+      "is_peak_hour": 1
+    },
+    {
+      "timestamp": "2026-10-28T23:00:00+00:00",
+      "route_id": "MTA NYCT::M98",
+      "route_short_name": "M98",
+      "actual_ridership": 64.0,
+      "predicted_ridership": 74.2,
+      "is_peak_hour": 1
+    },
+    {
+      "timestamp": "2026-10-28T23:00:00+00:00",
+      "route_id": "MTA NYCT::M15+",
+      "route_short_name": "M15-SBS",
+      "actual_ridership": 1307.0,
+      "predicted_ridership": 1075.28,
+      "is_peak_hour": 1
+    },
+    {
+      "timestamp": "2026-10-28T23:00:00+00:00",
+      "route_id": "MTA NYCT::M55",
+      "route_short_name": "M55",
+      "actual_ridership": 61.0,
+      "predicted_ridership": 75.74,
+      "is_peak_hour": 1
+    },
+    {
+      "timestamp": "2026-10-28T23:00:00+00:00",
+      "route_id": "MTA NYCT::M106",
+      "route_short_name": "M106",
+      "actual_ridership": 79.0,
+      "predicted_ridership": 52.54,
+      "is_peak_hour": 1
+    },
+    {
+      "timestamp": "2026-10-28T23:00:00+00:00",
+      "route_id": "MTA NYCT::M72",
+      "route_short_name": "M72",
+      "actual_ridership": 140.0,
+      "predicted_ridership": 150.57,
+      "is_peak_hour": 1
+    },
+    {
+      "timestamp": "2026-10-28T23:00:00+00:00",
+      "route_id": "MTA NYCT::M42",
+      "route_short_name": "M42",
+      "actual_ridership": 291.0,
+      "predicted_ridership": 338.27,
+      "is_peak_hour": 1
+    },
+    {
+      "timestamp": "2026-10-28T23:00:00+00:00",
+      "route_id": "MTA NYCT::M3",
+      "route_short_name": "M3",
+      "actual_ridership": 451.0,
+      "predicted_ridership": 445.69,
+      "is_peak_hour": 1
+    },
+    {
+      "timestamp": "2026-10-28T23:00:00+00:00",
+      "route_id": "MTA NYCT::M66",
+      "route_short_name": "M66",
+      "actual_ridership": 381.0,
+      "predicted_ridership": 328.63,
+      "is_peak_hour": 1
+    },
+    {
+      "timestamp": "2026-10-28T23:00:00+00:00",
+      "route_id": "MTA NYCT::M125",
+      "route_short_name": "M125",
+      "actual_ridership": 192.0,
+      "predicted_ridership": 155.17,
+      "is_peak_hour": 1
+    },
+    {
+      "timestamp": "2026-10-28T23:00:00+00:00",
+      "route_id": "MTA NYCT::M86+",
+      "route_short_name": "M86-SBS",
+      "actual_ridership": 618.0,
+      "predicted_ridership": 682.04,
+      "is_peak_hour": 1
+    },
+    {
+      "timestamp": "2026-10-28T23:00:00+00:00",
+      "route_id": "MTA NYCT::M1",
+      "route_short_name": "M1",
+      "actual_ridership": 341.0,
+      "predicted_ridership": 319.92,
+      "is_peak_hour": 1
+    },
+    {
+      "timestamp": "2026-10-28T23:00:00+00:00",
+      "route_id": "MTA NYCT::M103",
+      "route_short_name": "M103",
+      "actual_ridership": 354.0,
+      "predicted_ridership": 359.92,
+      "is_peak_hour": 1
+    },
+    {
+      "timestamp": "2026-10-28T23:00:00+00:00",
+      "route_id": "MTA NYCT::M8",
+      "route_short_name": "M8",
+      "actual_ridership": 56.0,
+      "predicted_ridership": 64.8,
+      "is_peak_hour": 1
+    },
+    {
+      "timestamp": "2026-10-28T23:00:00+00:00",
+      "route_id": "MTA NYCT::M10",
+      "route_short_name": "M10",
+      "actual_ridership": 129.0,
+      "predicted_ridership": 144.47,
+      "is_peak_hour": 1
+    },
+    {
+      "timestamp": "2026-10-28T23:00:00+00:00",
+      "route_id": "MTA NYCT::M11",
+      "route_short_name": "M11",
+      "actual_ridership": 403.0,
+      "predicted_ridership": 419.36,
+      "is_peak_hour": 1
+    },
+    {
+      "timestamp": "2026-10-28T23:00:00+00:00",
+      "route_id": "MTA NYCT::M34+",
+      "route_short_name": "M34-SBS",
+      "actual_ridership": 251.0,
+      "predicted_ridership": 266.7,
+      "is_peak_hour": 1
+    },
+    {
+      "timestamp": "2026-10-28T23:00:00+00:00",
+      "route_id": "MTA NYCT::M96",
+      "route_short_name": "M96",
+      "actual_ridership": 472.0,
+      "predicted_ridership": 527.4,
+      "is_peak_hour": 1
+    },
+    {
+      "timestamp": "2026-10-28T23:00:00+00:00",
+      "route_id": "MTA NYCT::M90",
+      "route_short_name": "M90",
+      "actual_ridership": 0.0,
+      "predicted_ridership": 0.4,
+      "is_peak_hour": 1
+    },
+    {
+      "timestamp": "2026-10-28T23:00:00+00:00",
+      "route_id": "MTA NYCT::M104",
+      "route_short_name": "M104",
+      "actual_ridership": 293.0,
+      "predicted_ridership": 302.18,
+      "is_peak_hour": 1
+    },
+    {
+      "timestamp": "2026-10-28T23:00:00+00:00",
+      "route_id": "MTA NYCT::M5",
+      "route_short_name": "M5",
+      "actual_ridership": 254.0,
+      "predicted_ridership": 228.45,
+      "is_peak_hour": 1
+    },
+    {
+      "timestamp": "2026-10-28T23:00:00+00:00",
+      "route_id": "MTA NYCT::M79+",
+      "route_short_name": "M79-SBS",
+      "actual_ridership": 405.0,
+      "predicted_ridership": 628.04,
+      "is_peak_hour": 1
+    },
+    {
+      "timestamp": "2026-10-28T23:00:00+00:00",
+      "route_id": "MTA NYCT::M116",
+      "route_short_name": "M116",
+      "actual_ridership": 182.0,
+      "predicted_ridership": 170.78,
+      "is_peak_hour": 1
+    },
+    {
+      "timestamp": "2026-10-28T23:00:00+00:00",
+      "route_id": "MTA NYCT::M15",
+      "route_short_name": "M15",
+      "actual_ridership": 683.0,
+      "predicted_ridership": 856.12,
+      "is_peak_hour": 1
+    },
+    {
+      "timestamp": "2026-10-28T23:00:00+00:00",
+      "route_id": "MTA NYCT::M102",
+      "route_short_name": "M102",
+      "actual_ridership": 480.0,
+      "predicted_ridership": 459.19,
+      "is_peak_hour": 1
+    },
+    {
+      "timestamp": "2026-10-28T23:00:00+00:00",
+      "route_id": "MTA NYCT::M14A+",
+      "route_short_name": "M14A-SBS",
+      "actual_ridership": 276.0,
+      "predicted_ridership": 321.67,
+      "is_peak_hour": 1
+    },
+    {
+      "timestamp": "2026-10-28T23:00:00+00:00",
+      "route_id": "MTA NYCT::M22",
+      "route_short_name": "M22",
+      "actual_ridership": 37.0,
+      "predicted_ridership": 48.93,
+      "is_peak_hour": 1
+    },
+    {
+      "timestamp": "2026-10-28T23:00:00+00:00",
+      "route_id": "MTA NYCT::M57",
+      "route_short_name": "M57",
+      "actual_ridership": 313.0,
+      "predicted_ridership": 318.85,
+      "is_peak_hour": 1
+    },
+    {
+      "timestamp": "2026-10-28T23:00:00+00:00",
+      "route_id": "MTA NYCT::M23+",
+      "route_short_name": "M23-SBS",
+      "actual_ridership": 455.0,
+      "predicted_ridership": 403.12,
+      "is_peak_hour": 1
+    },
+    {
+      "timestamp": "2026-10-28T23:00:00+00:00",
+      "route_id": "MTA NYCT::M4",
+      "route_short_name": "M4",
+      "actual_ridership": 526.0,
+      "predicted_ridership": 537.52,
+      "is_peak_hour": 1
+    },
+    {
+      "timestamp": "2026-10-28T23:00:00+00:00",
+      "route_id": "MTA NYCT::M9",
+      "route_short_name": "M9",
+      "actual_ridership": 161.0,
+      "predicted_ridership": 159.69,
+      "is_peak_hour": 1
+    },
+    {
+      "timestamp": "2026-10-28T23:00:00+00:00",
+      "route_id": "MTA NYCT::M12",
+      "route_short_name": "M12",
+      "actual_ridership": 48.0,
+      "predicted_ridership": 64.68,
+      "is_peak_hour": 1
+    },
+    {
+      "timestamp": "2026-10-28T23:00:00+00:00",
+      "route_id": "MTA NYCT::M7",
+      "route_short_name": "M7",
+      "actual_ridership": 339.0,
+      "predicted_ridership": 364.91,
+      "is_peak_hour": 1
+    },
+    {
+      "timestamp": "2026-10-28T23:00:00+00:00",
+      "route_id": "MTA NYCT::M31",
+      "route_short_name": "M31",
+      "actual_ridership": 397.0,
+      "predicted_ridership": 457.82,
+      "is_peak_hour": 1
+    },
+    {
+      "timestamp": "2026-10-28T23:00:00+00:00",
+      "route_id": "MTA NYCT::M50",
+      "route_short_name": "M50",
+      "actual_ridership": 70.0,
+      "predicted_ridership": 68.45,
+      "is_peak_hour": 1
+    },
+    {
+      "timestamp": "2026-10-28T23:00:00+00:00",
+      "route_id": "MTA NYCT::M21",
+      "route_short_name": "M21",
+      "actual_ridership": 46.0,
+      "predicted_ridership": 38.79,
+      "is_peak_hour": 1
+    },
+    {
+      "timestamp": "2026-10-28T23:00:00+00:00",
+      "route_id": "MTA NYCT::M35",
+      "route_short_name": "M35",
+      "actual_ridership": 16.0,
+      "predicted_ridership": 9.31,
+      "is_peak_hour": 1
+    },
+    {
+      "timestamp": "2026-10-28T23:00:00+00:00",
+      "route_id": "MTA NYCT::M14D+",
+      "route_short_name": "M14D-SBS",
+      "actual_ridership": 495.0,
+      "predicted_ridership": 561.57,
+      "is_peak_hour": 1
+    },
+    {
+      "timestamp": "2026-10-28T23:00:00+00:00",
+      "route_id": "MTA NYCT::M20",
+      "route_short_name": "M20",
+      "actual_ridership": 85.0,
+      "predicted_ridership": 63.8,
+      "is_peak_hour": 1
+    },
+    {
+      "timestamp": "2026-10-28T23:00:00+00:00",
+      "route_id": "MTA NYCT::M101",
+      "route_short_name": "M101",
+      "actual_ridership": 601.0,
+      "predicted_ridership": 626.99,
+      "is_peak_hour": 1
+    },
+    {
+      "timestamp": "2026-10-28T23:00:00+00:00",
+      "route_id": "MTA NYCT::M60+",
+      "route_short_name": "M60-SBS",
+      "actual_ridership": 413.0,
+      "predicted_ridership": 408.75,
+      "is_peak_hour": 1
+    },
+    {
+      "timestamp": "2026-10-29T00:00:00+00:00",
+      "route_id": "MTA NYCT::M23+",
+      "route_short_name": "M23-SBS",
+      "actual_ridership": 281.0,
+      "predicted_ridership": 281.17,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T00:00:00+00:00",
+      "route_id": "MTA NYCT::M31",
+      "route_short_name": "M31",
+      "actual_ridership": 291.0,
+      "predicted_ridership": 271.42,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T00:00:00+00:00",
+      "route_id": "MTA NYCT::M14A+",
+      "route_short_name": "M14A-SBS",
+      "actual_ridership": 180.0,
+      "predicted_ridership": 180.22,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T00:00:00+00:00",
+      "route_id": "MTA NYCT::M4",
+      "route_short_name": "M4",
+      "actual_ridership": 280.0,
+      "predicted_ridership": 327.23,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T00:00:00+00:00",
+      "route_id": "MTA NYCT::M15",
+      "route_short_name": "M15",
+      "actual_ridership": 573.0,
+      "predicted_ridership": 621.05,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T00:00:00+00:00",
+      "route_id": "MTA NYCT::M101",
+      "route_short_name": "M101",
+      "actual_ridership": 433.0,
+      "predicted_ridership": 456.34,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T00:00:00+00:00",
+      "route_id": "MTA NYCT::M7",
+      "route_short_name": "M7",
+      "actual_ridership": 235.0,
+      "predicted_ridership": 230.45,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T00:00:00+00:00",
+      "route_id": "MTA NYCT::M50",
+      "route_short_name": "M50",
+      "actual_ridership": 35.0,
+      "predicted_ridership": 47.16,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T00:00:00+00:00",
+      "route_id": "MTA NYCT::M72",
+      "route_short_name": "M72",
+      "actual_ridership": 102.0,
+      "predicted_ridership": 101.79,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T00:00:00+00:00",
+      "route_id": "MTA NYCT::M86+",
+      "route_short_name": "M86-SBS",
+      "actual_ridership": 480.0,
+      "predicted_ridership": 448.78,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T00:00:00+00:00",
+      "route_id": "MTA NYCT::M104",
+      "route_short_name": "M104",
+      "actual_ridership": 185.0,
+      "predicted_ridership": 179.91,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T00:00:00+00:00",
+      "route_id": "MTA NYCT::M125",
+      "route_short_name": "M125",
+      "actual_ridership": 114.0,
+      "predicted_ridership": 118.84,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T00:00:00+00:00",
+      "route_id": "MTA NYCT::M1",
+      "route_short_name": "M1",
+      "actual_ridership": 174.0,
+      "predicted_ridership": 212.32,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T00:00:00+00:00",
+      "route_id": "MTA NYCT::M34+",
+      "route_short_name": "M34-SBS",
+      "actual_ridership": 122.0,
+      "predicted_ridership": 136.05,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T00:00:00+00:00",
+      "route_id": "MTA NYCT::M20",
+      "route_short_name": "M20",
+      "actual_ridership": 51.0,
+      "predicted_ridership": 45.83,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T00:00:00+00:00",
+      "route_id": "MTA NYCT::M106",
+      "route_short_name": "M106",
+      "actual_ridership": 10.0,
+      "predicted_ridership": 20.13,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T00:00:00+00:00",
+      "route_id": "MTA NYCT::M2",
+      "route_short_name": "M2",
+      "actual_ridership": 261.0,
+      "predicted_ridership": 235.4,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T00:00:00+00:00",
+      "route_id": "MTA NYCT::M55",
+      "route_short_name": "M55",
+      "actual_ridership": 62.0,
+      "predicted_ridership": 57.45,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T00:00:00+00:00",
+      "route_id": "MTA NYCT::M35",
+      "route_short_name": "M35",
+      "actual_ridership": 3.0,
+      "predicted_ridership": 9.27,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T00:00:00+00:00",
+      "route_id": "MTA NYCT::M9",
+      "route_short_name": "M9",
+      "actual_ridership": 77.0,
+      "predicted_ridership": 86.53,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T00:00:00+00:00",
+      "route_id": "MTA NYCT::M10",
+      "route_short_name": "M10",
+      "actual_ridership": 75.0,
+      "predicted_ridership": 82.05,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T00:00:00+00:00",
+      "route_id": "MTA NYCT::M116",
+      "route_short_name": "M116",
+      "actual_ridership": 124.0,
+      "predicted_ridership": 117.64,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T00:00:00+00:00",
+      "route_id": "MTA NYCT::M5",
+      "route_short_name": "M5",
+      "actual_ridership": 197.0,
+      "predicted_ridership": 170.27,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T00:00:00+00:00",
+      "route_id": "MTA NYCT::M14D+",
+      "route_short_name": "M14D-SBS",
+      "actual_ridership": 325.0,
+      "predicted_ridership": 326.16,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T00:00:00+00:00",
+      "route_id": "MTA NYCT::M98",
+      "route_short_name": "M98",
+      "actual_ridership": 0.0,
+      "predicted_ridership": 9.77,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T00:00:00+00:00",
+      "route_id": "MTA NYCT::M90",
+      "route_short_name": "M90",
+      "actual_ridership": 0.0,
+      "predicted_ridership": 0.96,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T00:00:00+00:00",
+      "route_id": "MTA NYCT::M8",
+      "route_short_name": "M8",
+      "actual_ridership": 34.0,
+      "predicted_ridership": 35.0,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T00:00:00+00:00",
+      "route_id": "MTA NYCT::M96",
+      "route_short_name": "M96",
+      "actual_ridership": 297.0,
+      "predicted_ridership": 291.4,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T00:00:00+00:00",
+      "route_id": "MTA NYCT::M100",
+      "route_short_name": "M100",
+      "actual_ridership": 116.0,
+      "predicted_ridership": 127.69,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T00:00:00+00:00",
+      "route_id": "MTA NYCT::M21",
+      "route_short_name": "M21",
+      "actual_ridership": 23.0,
+      "predicted_ridership": 29.64,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T00:00:00+00:00",
+      "route_id": "MTA NYCT::M12",
+      "route_short_name": "M12",
+      "actual_ridership": 50.0,
+      "predicted_ridership": 40.01,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T00:00:00+00:00",
+      "route_id": "MTA NYCT::M79+",
+      "route_short_name": "M79-SBS",
+      "actual_ridership": 279.0,
+      "predicted_ridership": 270.31,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T00:00:00+00:00",
+      "route_id": "MTA NYCT::M60+",
+      "route_short_name": "M60-SBS",
+      "actual_ridership": 284.0,
+      "predicted_ridership": 280.69,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T00:00:00+00:00",
+      "route_id": "MTA NYCT::M102",
+      "route_short_name": "M102",
+      "actual_ridership": 352.0,
+      "predicted_ridership": 343.15,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T00:00:00+00:00",
+      "route_id": "MTA NYCT::M11",
+      "route_short_name": "M11",
+      "actual_ridership": 286.0,
+      "predicted_ridership": 284.18,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T00:00:00+00:00",
+      "route_id": "MTA NYCT::M22",
+      "route_short_name": "M22",
+      "actual_ridership": 37.0,
+      "predicted_ridership": 29.43,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T00:00:00+00:00",
+      "route_id": "MTA NYCT::M66",
+      "route_short_name": "M66",
+      "actual_ridership": 232.0,
+      "predicted_ridership": 234.79,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T00:00:00+00:00",
+      "route_id": "MTA NYCT::M15+",
+      "route_short_name": "M15-SBS",
+      "actual_ridership": 720.0,
+      "predicted_ridership": 692.81,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T00:00:00+00:00",
+      "route_id": "MTA NYCT::M34A+",
+      "route_short_name": "M34A-SBS",
+      "actual_ridership": 174.0,
+      "predicted_ridership": 151.3,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T00:00:00+00:00",
+      "route_id": "MTA NYCT::M42",
+      "route_short_name": "M42",
+      "actual_ridership": 207.0,
+      "predicted_ridership": 218.96,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T00:00:00+00:00",
+      "route_id": "MTA NYCT::M57",
+      "route_short_name": "M57",
+      "actual_ridership": 195.0,
+      "predicted_ridership": 179.53,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T00:00:00+00:00",
+      "route_id": "MTA NYCT::M103",
+      "route_short_name": "M103",
+      "actual_ridership": 261.0,
+      "predicted_ridership": 265.0,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T00:00:00+00:00",
+      "route_id": "MTA NYCT::M3",
+      "route_short_name": "M3",
+      "actual_ridership": 330.0,
+      "predicted_ridership": 303.09,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T01:00:00+00:00",
+      "route_id": "MTA NYCT::M23+",
+      "route_short_name": "M23-SBS",
+      "actual_ridership": 168.0,
+      "predicted_ridership": 156.24,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T01:00:00+00:00",
+      "route_id": "MTA NYCT::M79+",
+      "route_short_name": "M79-SBS",
+      "actual_ridership": 197.0,
+      "predicted_ridership": 189.74,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T01:00:00+00:00",
+      "route_id": "MTA NYCT::M2",
+      "route_short_name": "M2",
+      "actual_ridership": 159.0,
+      "predicted_ridership": 157.86,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T01:00:00+00:00",
+      "route_id": "MTA NYCT::M98",
+      "route_short_name": "M98",
+      "actual_ridership": 0.0,
+      "predicted_ridership": 1.03,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T01:00:00+00:00",
+      "route_id": "MTA NYCT::M10",
+      "route_short_name": "M10",
+      "actual_ridership": 58.0,
+      "predicted_ridership": 63.64,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T01:00:00+00:00",
+      "route_id": "MTA NYCT::M15",
+      "route_short_name": "M15",
+      "actual_ridership": 472.0,
+      "predicted_ridership": 486.88,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T01:00:00+00:00",
+      "route_id": "MTA NYCT::M22",
+      "route_short_name": "M22",
+      "actual_ridership": 31.0,
+      "predicted_ridership": 21.26,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T01:00:00+00:00",
+      "route_id": "MTA NYCT::M104",
+      "route_short_name": "M104",
+      "actual_ridership": 162.0,
+      "predicted_ridership": 132.99,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T01:00:00+00:00",
+      "route_id": "MTA NYCT::M5",
+      "route_short_name": "M5",
+      "actual_ridership": 184.0,
+      "predicted_ridership": 147.73,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T01:00:00+00:00",
+      "route_id": "MTA NYCT::M102",
+      "route_short_name": "M102",
+      "actual_ridership": 188.0,
+      "predicted_ridership": 217.99,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T01:00:00+00:00",
+      "route_id": "MTA NYCT::M14A+",
+      "route_short_name": "M14A-SBS",
+      "actual_ridership": 122.0,
+      "predicted_ridership": 136.11,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T01:00:00+00:00",
+      "route_id": "MTA NYCT::M116",
+      "route_short_name": "M116",
+      "actual_ridership": 64.0,
+      "predicted_ridership": 65.42,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T01:00:00+00:00",
+      "route_id": "MTA NYCT::M4",
+      "route_short_name": "M4",
+      "actual_ridership": 302.0,
+      "predicted_ridership": 222.07,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T01:00:00+00:00",
+      "route_id": "MTA NYCT::M57",
+      "route_short_name": "M57",
+      "actual_ridership": 108.0,
+      "predicted_ridership": 123.0,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T01:00:00+00:00",
+      "route_id": "MTA NYCT::M90",
+      "route_short_name": "M90",
+      "actual_ridership": 0.0,
+      "predicted_ridership": 1.12,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T01:00:00+00:00",
+      "route_id": "MTA NYCT::M12",
+      "route_short_name": "M12",
+      "actual_ridership": 37.0,
+      "predicted_ridership": 32.76,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T01:00:00+00:00",
+      "route_id": "MTA NYCT::M86+",
+      "route_short_name": "M86-SBS",
+      "actual_ridership": 348.0,
+      "predicted_ridership": 352.34,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T01:00:00+00:00",
+      "route_id": "MTA NYCT::M96",
+      "route_short_name": "M96",
+      "actual_ridership": 226.0,
+      "predicted_ridership": 202.11,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T01:00:00+00:00",
+      "route_id": "MTA NYCT::M66",
+      "route_short_name": "M66",
+      "actual_ridership": 210.0,
+      "predicted_ridership": 165.31,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T01:00:00+00:00",
+      "route_id": "MTA NYCT::M34A+",
+      "route_short_name": "M34A-SBS",
+      "actual_ridership": 86.0,
+      "predicted_ridership": 122.58,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T01:00:00+00:00",
+      "route_id": "MTA NYCT::M42",
+      "route_short_name": "M42",
+      "actual_ridership": 157.0,
+      "predicted_ridership": 168.84,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T01:00:00+00:00",
+      "route_id": "MTA NYCT::M103",
+      "route_short_name": "M103",
+      "actual_ridership": 202.0,
+      "predicted_ridership": 180.49,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T01:00:00+00:00",
+      "route_id": "MTA NYCT::M1",
+      "route_short_name": "M1",
+      "actual_ridership": 147.0,
+      "predicted_ridership": 135.31,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T01:00:00+00:00",
+      "route_id": "MTA NYCT::M55",
+      "route_short_name": "M55",
+      "actual_ridership": 47.0,
+      "predicted_ridership": 41.85,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T01:00:00+00:00",
+      "route_id": "MTA NYCT::M100",
+      "route_short_name": "M100",
+      "actual_ridership": 68.0,
+      "predicted_ridership": 66.42,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T01:00:00+00:00",
+      "route_id": "MTA NYCT::M15+",
+      "route_short_name": "M15-SBS",
+      "actual_ridership": 491.0,
+      "predicted_ridership": 519.77,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T01:00:00+00:00",
+      "route_id": "MTA NYCT::M72",
+      "route_short_name": "M72",
+      "actual_ridership": 79.0,
+      "predicted_ridership": 68.13,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T01:00:00+00:00",
+      "route_id": "MTA NYCT::M35",
+      "route_short_name": "M35",
+      "actual_ridership": 4.0,
+      "predicted_ridership": 4.08,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T01:00:00+00:00",
+      "route_id": "MTA NYCT::M3",
+      "route_short_name": "M3",
+      "actual_ridership": 201.0,
+      "predicted_ridership": 210.47,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T01:00:00+00:00",
+      "route_id": "MTA NYCT::M11",
+      "route_short_name": "M11",
+      "actual_ridership": 244.0,
+      "predicted_ridership": 204.42,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T01:00:00+00:00",
+      "route_id": "MTA NYCT::M14D+",
+      "route_short_name": "M14D-SBS",
+      "actual_ridership": 244.0,
+      "predicted_ridership": 208.38,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T01:00:00+00:00",
+      "route_id": "MTA NYCT::M31",
+      "route_short_name": "M31",
+      "actual_ridership": 237.0,
+      "predicted_ridership": 207.37,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T01:00:00+00:00",
+      "route_id": "MTA NYCT::M125",
+      "route_short_name": "M125",
+      "actual_ridership": 77.0,
+      "predicted_ridership": 76.22,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T01:00:00+00:00",
+      "route_id": "MTA NYCT::M101",
+      "route_short_name": "M101",
+      "actual_ridership": 384.0,
+      "predicted_ridership": 366.96,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T01:00:00+00:00",
+      "route_id": "MTA NYCT::M60+",
+      "route_short_name": "M60-SBS",
+      "actual_ridership": 253.0,
+      "predicted_ridership": 216.41,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T01:00:00+00:00",
+      "route_id": "MTA NYCT::M20",
+      "route_short_name": "M20",
+      "actual_ridership": 40.0,
+      "predicted_ridership": 31.44,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T01:00:00+00:00",
+      "route_id": "MTA NYCT::M8",
+      "route_short_name": "M8",
+      "actual_ridership": 28.0,
+      "predicted_ridership": 28.21,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T01:00:00+00:00",
+      "route_id": "MTA NYCT::M34+",
+      "route_short_name": "M34-SBS",
+      "actual_ridership": 121.0,
+      "predicted_ridership": 105.85,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T01:00:00+00:00",
+      "route_id": "MTA NYCT::M106",
+      "route_short_name": "M106",
+      "actual_ridership": 0.0,
+      "predicted_ridership": 1.66,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T01:00:00+00:00",
+      "route_id": "MTA NYCT::M21",
+      "route_short_name": "M21",
+      "actual_ridership": 26.0,
+      "predicted_ridership": 30.83,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T01:00:00+00:00",
+      "route_id": "MTA NYCT::M9",
+      "route_short_name": "M9",
+      "actual_ridership": 52.0,
+      "predicted_ridership": 56.32,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T01:00:00+00:00",
+      "route_id": "MTA NYCT::M7",
+      "route_short_name": "M7",
+      "actual_ridership": 176.0,
+      "predicted_ridership": 180.13,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T01:00:00+00:00",
+      "route_id": "MTA NYCT::M50",
+      "route_short_name": "M50",
+      "actual_ridership": 72.0,
+      "predicted_ridership": 41.45,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T02:00:00+00:00",
+      "route_id": "MTA NYCT::M23+",
+      "route_short_name": "M23-SBS",
+      "actual_ridership": 127.0,
+      "predicted_ridership": 112.65,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T02:00:00+00:00",
+      "route_id": "MTA NYCT::M12",
+      "route_short_name": "M12",
+      "actual_ridership": 18.0,
+      "predicted_ridership": 18.02,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T02:00:00+00:00",
+      "route_id": "MTA NYCT::M20",
+      "route_short_name": "M20",
+      "actual_ridership": 30.0,
+      "predicted_ridership": 37.18,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T02:00:00+00:00",
+      "route_id": "MTA NYCT::M5",
+      "route_short_name": "M5",
+      "actual_ridership": 138.0,
+      "predicted_ridership": 128.19,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T02:00:00+00:00",
+      "route_id": "MTA NYCT::M7",
+      "route_short_name": "M7",
+      "actual_ridership": 138.0,
+      "predicted_ridership": 138.53,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T02:00:00+00:00",
+      "route_id": "MTA NYCT::M106",
+      "route_short_name": "M106",
+      "actual_ridership": 0.0,
+      "predicted_ridership": 1.22,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T02:00:00+00:00",
+      "route_id": "MTA NYCT::M66",
+      "route_short_name": "M66",
+      "actual_ridership": 135.0,
+      "predicted_ridership": 130.43,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T02:00:00+00:00",
+      "route_id": "MTA NYCT::M11",
+      "route_short_name": "M11",
+      "actual_ridership": 141.0,
+      "predicted_ridership": 151.65,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T02:00:00+00:00",
+      "route_id": "MTA NYCT::M2",
+      "route_short_name": "M2",
+      "actual_ridership": 86.0,
+      "predicted_ridership": 113.38,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T02:00:00+00:00",
+      "route_id": "MTA NYCT::M35",
+      "route_short_name": "M35",
+      "actual_ridership": 7.0,
+      "predicted_ridership": 2.82,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T02:00:00+00:00",
+      "route_id": "MTA NYCT::M60+",
+      "route_short_name": "M60-SBS",
+      "actual_ridership": 191.0,
+      "predicted_ridership": 173.53,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T02:00:00+00:00",
+      "route_id": "MTA NYCT::M104",
+      "route_short_name": "M104",
+      "actual_ridership": 137.0,
+      "predicted_ridership": 106.47,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T02:00:00+00:00",
+      "route_id": "MTA NYCT::M116",
+      "route_short_name": "M116",
+      "actual_ridership": 62.0,
+      "predicted_ridership": 43.02,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T02:00:00+00:00",
+      "route_id": "MTA NYCT::M57",
+      "route_short_name": "M57",
+      "actual_ridership": 64.0,
+      "predicted_ridership": 68.22,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T02:00:00+00:00",
+      "route_id": "MTA NYCT::M1",
+      "route_short_name": "M1",
+      "actual_ridership": 79.0,
+      "predicted_ridership": 83.79,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T02:00:00+00:00",
+      "route_id": "MTA NYCT::M4",
+      "route_short_name": "M4",
+      "actual_ridership": 135.0,
+      "predicted_ridership": 158.61,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T02:00:00+00:00",
+      "route_id": "MTA NYCT::M55",
+      "route_short_name": "M55",
+      "actual_ridership": 52.0,
+      "predicted_ridership": 31.26,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T02:00:00+00:00",
+      "route_id": "MTA NYCT::M125",
+      "route_short_name": "M125",
+      "actual_ridership": 31.0,
+      "predicted_ridership": 58.73,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T02:00:00+00:00",
+      "route_id": "MTA NYCT::M15",
+      "route_short_name": "M15",
+      "actual_ridership": 477.0,
+      "predicted_ridership": 406.48,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T02:00:00+00:00",
+      "route_id": "MTA NYCT::M50",
+      "route_short_name": "M50",
+      "actual_ridership": 27.0,
+      "predicted_ridership": 41.82,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T02:00:00+00:00",
+      "route_id": "MTA NYCT::M14A+",
+      "route_short_name": "M14A-SBS",
+      "actual_ridership": 100.0,
+      "predicted_ridership": 105.63,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T02:00:00+00:00",
+      "route_id": "MTA NYCT::M42",
+      "route_short_name": "M42",
+      "actual_ridership": 104.0,
+      "predicted_ridership": 106.24,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T02:00:00+00:00",
+      "route_id": "MTA NYCT::M15+",
+      "route_short_name": "M15-SBS",
+      "actual_ridership": 279.0,
+      "predicted_ridership": 298.53,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T02:00:00+00:00",
+      "route_id": "MTA NYCT::M72",
+      "route_short_name": "M72",
+      "actual_ridership": 47.0,
+      "predicted_ridership": 49.11,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T02:00:00+00:00",
+      "route_id": "MTA NYCT::M34A+",
+      "route_short_name": "M34A-SBS",
+      "actual_ridership": 78.0,
+      "predicted_ridership": 84.17,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T02:00:00+00:00",
+      "route_id": "MTA NYCT::M14D+",
+      "route_short_name": "M14D-SBS",
+      "actual_ridership": 141.0,
+      "predicted_ridership": 155.65,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T02:00:00+00:00",
+      "route_id": "MTA NYCT::M9",
+      "route_short_name": "M9",
+      "actual_ridership": 42.0,
+      "predicted_ridership": 32.28,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T02:00:00+00:00",
+      "route_id": "MTA NYCT::M100",
+      "route_short_name": "M100",
+      "actual_ridership": 28.0,
+      "predicted_ridership": 40.32,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T02:00:00+00:00",
+      "route_id": "MTA NYCT::M22",
+      "route_short_name": "M22",
+      "actual_ridership": 26.0,
+      "predicted_ridership": 19.49,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T02:00:00+00:00",
+      "route_id": "MTA NYCT::M90",
+      "route_short_name": "M90",
+      "actual_ridership": 0.0,
+      "predicted_ridership": 1.12,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T02:00:00+00:00",
+      "route_id": "MTA NYCT::M31",
+      "route_short_name": "M31",
+      "actual_ridership": 149.0,
+      "predicted_ridership": 151.74,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T02:00:00+00:00",
+      "route_id": "MTA NYCT::M86+",
+      "route_short_name": "M86-SBS",
+      "actual_ridership": 201.0,
+      "predicted_ridership": 213.92,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T02:00:00+00:00",
+      "route_id": "MTA NYCT::M101",
+      "route_short_name": "M101",
+      "actual_ridership": 268.0,
+      "predicted_ridership": 264.82,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T02:00:00+00:00",
+      "route_id": "MTA NYCT::M10",
+      "route_short_name": "M10",
+      "actual_ridership": 31.0,
+      "predicted_ridership": 45.31,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T02:00:00+00:00",
+      "route_id": "MTA NYCT::M3",
+      "route_short_name": "M3",
+      "actual_ridership": 129.0,
+      "predicted_ridership": 138.38,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T02:00:00+00:00",
+      "route_id": "MTA NYCT::M8",
+      "route_short_name": "M8",
+      "actual_ridership": 23.0,
+      "predicted_ridership": 24.8,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T02:00:00+00:00",
+      "route_id": "MTA NYCT::M96",
+      "route_short_name": "M96",
+      "actual_ridership": 145.0,
+      "predicted_ridership": 146.11,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T02:00:00+00:00",
+      "route_id": "MTA NYCT::M102",
+      "route_short_name": "M102",
+      "actual_ridership": 129.0,
+      "predicted_ridership": 138.61,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T02:00:00+00:00",
+      "route_id": "MTA NYCT::M21",
+      "route_short_name": "M21",
+      "actual_ridership": 56.0,
+      "predicted_ridership": 26.3,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T02:00:00+00:00",
+      "route_id": "MTA NYCT::M34+",
+      "route_short_name": "M34-SBS",
+      "actual_ridership": 67.0,
+      "predicted_ridership": 87.1,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T02:00:00+00:00",
+      "route_id": "MTA NYCT::M79+",
+      "route_short_name": "M79-SBS",
+      "actual_ridership": 152.0,
+      "predicted_ridership": 127.47,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T02:00:00+00:00",
+      "route_id": "MTA NYCT::M103",
+      "route_short_name": "M103",
+      "actual_ridership": 140.0,
+      "predicted_ridership": 143.89,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T02:00:00+00:00",
+      "route_id": "MTA NYCT::M98",
+      "route_short_name": "M98",
+      "actual_ridership": 0.0,
+      "predicted_ridership": 1.03,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T03:00:00+00:00",
+      "route_id": "MTA NYCT::M42",
+      "route_short_name": "M42",
+      "actual_ridership": 52.0,
+      "predicted_ridership": 67.54,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T03:00:00+00:00",
+      "route_id": "MTA NYCT::M15",
+      "route_short_name": "M15",
+      "actual_ridership": 340.0,
+      "predicted_ridership": 363.42,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T03:00:00+00:00",
+      "route_id": "MTA NYCT::M3",
+      "route_short_name": "M3",
+      "actual_ridership": 106.0,
+      "predicted_ridership": 85.67,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T03:00:00+00:00",
+      "route_id": "MTA NYCT::M34+",
+      "route_short_name": "M34-SBS",
+      "actual_ridership": 70.0,
+      "predicted_ridership": 46.81,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T03:00:00+00:00",
+      "route_id": "MTA NYCT::M22",
+      "route_short_name": "M22",
+      "actual_ridership": 21.0,
+      "predicted_ridership": 14.35,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T03:00:00+00:00",
+      "route_id": "MTA NYCT::M20",
+      "route_short_name": "M20",
+      "actual_ridership": 25.0,
+      "predicted_ridership": 27.84,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T03:00:00+00:00",
+      "route_id": "MTA NYCT::M35",
+      "route_short_name": "M35",
+      "actual_ridership": 0.0,
+      "predicted_ridership": 2.82,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T03:00:00+00:00",
+      "route_id": "MTA NYCT::M31",
+      "route_short_name": "M31",
+      "actual_ridership": 70.0,
+      "predicted_ridership": 73.76,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T03:00:00+00:00",
+      "route_id": "MTA NYCT::M21",
+      "route_short_name": "M21",
+      "actual_ridership": 6.0,
+      "predicted_ridership": 15.8,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T03:00:00+00:00",
+      "route_id": "MTA NYCT::M2",
+      "route_short_name": "M2",
+      "actual_ridership": 47.0,
+      "predicted_ridership": 63.49,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T03:00:00+00:00",
+      "route_id": "MTA NYCT::M34A+",
+      "route_short_name": "M34A-SBS",
+      "actual_ridership": 50.0,
+      "predicted_ridership": 50.09,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T03:00:00+00:00",
+      "route_id": "MTA NYCT::M4",
+      "route_short_name": "M4",
+      "actual_ridership": 92.0,
+      "predicted_ridership": 80.74,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T03:00:00+00:00",
+      "route_id": "MTA NYCT::M15+",
+      "route_short_name": "M15-SBS",
+      "actual_ridership": 85.0,
+      "predicted_ridership": 103.44,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T03:00:00+00:00",
+      "route_id": "MTA NYCT::M96",
+      "route_short_name": "M96",
+      "actual_ridership": 90.0,
+      "predicted_ridership": 101.3,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T03:00:00+00:00",
+      "route_id": "MTA NYCT::M5",
+      "route_short_name": "M5",
+      "actual_ridership": 83.0,
+      "predicted_ridership": 70.89,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T03:00:00+00:00",
+      "route_id": "MTA NYCT::M1",
+      "route_short_name": "M1",
+      "actual_ridership": 55.0,
+      "predicted_ridership": 61.73,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T03:00:00+00:00",
+      "route_id": "MTA NYCT::M90",
+      "route_short_name": "M90",
+      "actual_ridership": 0.0,
+      "predicted_ridership": 1.12,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T03:00:00+00:00",
+      "route_id": "MTA NYCT::M10",
+      "route_short_name": "M10",
+      "actual_ridership": 40.0,
+      "predicted_ridership": 39.13,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T03:00:00+00:00",
+      "route_id": "MTA NYCT::M9",
+      "route_short_name": "M9",
+      "actual_ridership": 0.0,
+      "predicted_ridership": 3.93,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T03:00:00+00:00",
+      "route_id": "MTA NYCT::M100",
+      "route_short_name": "M100",
+      "actual_ridership": 21.0,
+      "predicted_ridership": 27.05,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T03:00:00+00:00",
+      "route_id": "MTA NYCT::M86+",
+      "route_short_name": "M86-SBS",
+      "actual_ridership": 70.0,
+      "predicted_ridership": 96.49,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T03:00:00+00:00",
+      "route_id": "MTA NYCT::M101",
+      "route_short_name": "M101",
+      "actual_ridership": 212.0,
+      "predicted_ridership": 207.66,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T03:00:00+00:00",
+      "route_id": "MTA NYCT::M8",
+      "route_short_name": "M8",
+      "actual_ridership": 16.0,
+      "predicted_ridership": 11.35,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T03:00:00+00:00",
+      "route_id": "MTA NYCT::M102",
+      "route_short_name": "M102",
+      "actual_ridership": 83.0,
+      "predicted_ridership": 77.75,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T03:00:00+00:00",
+      "route_id": "MTA NYCT::M79+",
+      "route_short_name": "M79-SBS",
+      "actual_ridership": 44.0,
+      "predicted_ridership": 61.09,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T03:00:00+00:00",
+      "route_id": "MTA NYCT::M103",
+      "route_short_name": "M103",
+      "actual_ridership": 101.0,
+      "predicted_ridership": 98.48,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T03:00:00+00:00",
+      "route_id": "MTA NYCT::M72",
+      "route_short_name": "M72",
+      "actual_ridership": 24.0,
+      "predicted_ridership": 30.84,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T03:00:00+00:00",
+      "route_id": "MTA NYCT::M14D+",
+      "route_short_name": "M14D-SBS",
+      "actual_ridership": 112.0,
+      "predicted_ridership": 109.14,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T03:00:00+00:00",
+      "route_id": "MTA NYCT::M104",
+      "route_short_name": "M104",
+      "actual_ridership": 60.0,
+      "predicted_ridership": 53.95,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T03:00:00+00:00",
+      "route_id": "MTA NYCT::M106",
+      "route_short_name": "M106",
+      "actual_ridership": 0.0,
+      "predicted_ridership": 1.22,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T03:00:00+00:00",
+      "route_id": "MTA NYCT::M66",
+      "route_short_name": "M66",
+      "actual_ridership": 102.0,
+      "predicted_ridership": 74.38,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T03:00:00+00:00",
+      "route_id": "MTA NYCT::M11",
+      "route_short_name": "M11",
+      "actual_ridership": 62.0,
+      "predicted_ridership": 82.71,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T03:00:00+00:00",
+      "route_id": "MTA NYCT::M60+",
+      "route_short_name": "M60-SBS",
+      "actual_ridership": 125.0,
+      "predicted_ridership": 132.4,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T03:00:00+00:00",
+      "route_id": "MTA NYCT::M116",
+      "route_short_name": "M116",
+      "actual_ridership": 33.0,
+      "predicted_ridership": 32.69,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T03:00:00+00:00",
+      "route_id": "MTA NYCT::M23+",
+      "route_short_name": "M23-SBS",
+      "actual_ridership": 41.0,
+      "predicted_ridership": 65.72,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T03:00:00+00:00",
+      "route_id": "MTA NYCT::M57",
+      "route_short_name": "M57",
+      "actual_ridership": 42.0,
+      "predicted_ridership": 42.15,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T03:00:00+00:00",
+      "route_id": "MTA NYCT::M12",
+      "route_short_name": "M12",
+      "actual_ridership": 0.0,
+      "predicted_ridership": 2.54,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T03:00:00+00:00",
+      "route_id": "MTA NYCT::M55",
+      "route_short_name": "M55",
+      "actual_ridership": 14.0,
+      "predicted_ridership": 23.99,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T03:00:00+00:00",
+      "route_id": "MTA NYCT::M125",
+      "route_short_name": "M125",
+      "actual_ridership": 29.0,
+      "predicted_ridership": 28.4,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T03:00:00+00:00",
+      "route_id": "MTA NYCT::M50",
+      "route_short_name": "M50",
+      "actual_ridership": 36.0,
+      "predicted_ridership": 27.74,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T03:00:00+00:00",
+      "route_id": "MTA NYCT::M14A+",
+      "route_short_name": "M14A-SBS",
+      "actual_ridership": 71.0,
+      "predicted_ridership": 80.53,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T03:00:00+00:00",
+      "route_id": "MTA NYCT::M7",
+      "route_short_name": "M7",
+      "actual_ridership": 63.0,
+      "predicted_ridership": 90.59,
+      "is_peak_hour": 0
+    },
+    {
+      "timestamp": "2026-10-29T03:00:00+00:00",
+      "route_id": "MTA NYCT::M98",
+      "route_short_name": "M98",
+      "actual_ridership": 0.0,
+      "predicted_ridership": 1.03,
+      "is_peak_hour": 0
+    }
+  ],
+  "monitoring_status": {
+    "continuous_drift_monitoring": false,
+    "status_note": "Offline batch evaluation only; automated live production drift telemetry is not configured."
+  },
+  "limitations": [
+    "Forecasts require valid GTFS schedule alignment and prior hourly ridership history; routes without historical lag features are marked unsupported.",
+    "External disruption factors (weather, construction detours, special events, public holidays) are not present in MTA ridership or GTFS tables.",
+    "Validation vs test regime shifts (weekday vs weekend composition) can invert narrow MAE margins between Random Forest and XGBoost; model selection strictly excludes test-set peeking.",
+    "Continuous live production drift monitoring is not active; retrain manually after importing new dataset slices."
+  ]
+}

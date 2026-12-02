@@ -1,0 +1,1063 @@
+{
+  "supported": true,
+  "algorithm": "KMeans",
+  "alternative_evaluated": {
+    "algorithm": "DBSCAN",
+    "eps": 1.4,
+    "clusters_found": 2,
+    "noise_routes": 7,
+    "outlier_route_names": [
+      "M4",
+      "M101",
+      "M14D-SBS",
+      "M15",
+      "M15-SBS",
+      "M60-SBS",
+      "M86-SBS"
+    ],
+    "comparison_note": "KMeans (k=4) partitions all 41 routes into balanced structural peer groups, whereas DBSCAN (eps=1.4) isolates 7 high-magnitude/atypical corridors (M4, M101, M14D-SBS, M15, M15-SBS, M60-SBS, M86-SBS) as density outliers."
+  },
+  "selected_k": 4,
+  "silhouette_score": 0.4043,
+  "k_comparisons": [
+    {
+      "k": 2,
+      "silhouette_score": 0.4414,
+      "inertia": 149.97,
+      "cluster_sizes": {
+        "0": 26,
+        "1": 15
+      }
+    },
+    {
+      "k": 3,
+      "silhouette_score": 0.3822,
+      "inertia": 103.62,
+      "cluster_sizes": {
+        "0": 13,
+        "1": 16,
+        "2": 12
+      }
+    },
+    {
+      "k": 4,
+      "silhouette_score": 0.4043,
+      "inertia": 71.92,
+      "cluster_sizes": {
+        "0": 12,
+        "1": 17,
+        "2": 11,
+        "3": 1
+      }
+    },
+    {
+      "k": 5,
+      "silhouette_score": 0.3952,
+      "inertia": 54.44,
+      "cluster_sizes": {
+        "0": 12,
+        "1": 14,
+        "2": 10,
+        "3": 4,
+        "4": 1
+      }
+    },
+    {
+      "k": 6,
+      "silhouette_score": 0.3771,
+      "inertia": 41.1,
+      "cluster_sizes": {
+        "0": 14,
+        "1": 4,
+        "2": 4,
+        "3": 10,
+        "4": 1,
+        "5": 8
+      }
+    }
+  ],
+  "features_used": [
+    "avg_hourly_demand",
+    "demand_std",
+    "scheduled_trips_weekday",
+    "scheduled_service_hours_weekday",
+    "route_length_km",
+    "stop_count",
+    "demand_per_scheduled_trip"
+  ],
+  "pca_explained_variance_ratio": [
+    0.6629,
+    0.2455
+  ],
+  "pca_loadings": [
+    {
+      "feature": "avg_hourly_demand",
+      "pc1_loading": 0.427,
+      "pc2_loading": -0.282
+    },
+    {
+      "feature": "demand_std",
+      "pc1_loading": 0.406,
+      "pc2_loading": -0.332
+    },
+    {
+      "feature": "scheduled_trips_weekday",
+      "pc1_loading": 0.284,
+      "pc2_loading": -0.511
+    },
+    {
+      "feature": "scheduled_service_hours_weekday",
+      "pc1_loading": 0.436,
+      "pc2_loading": 0.172
+    },
+    {
+      "feature": "route_length_km",
+      "pc1_loading": 0.34,
+      "pc2_loading": 0.472
+    },
+    {
+      "feature": "stop_count",
+      "pc1_loading": 0.291,
+      "pc2_loading": 0.545
+    },
+    {
+      "feature": "demand_per_scheduled_trip",
+      "pc1_loading": 0.425,
+      "pc2_loading": 0.014
+    }
+  ],
+  "disclaimer": "Route clustering identifies peer similarity across service and demand profiles; it does not evaluate route quality or label routes as efficient/inefficient.",
+  "clusters": [
+    {
+      "cluster_id": 0,
+      "label": "Peer Group 1",
+      "size": 12,
+      "feature_means": {
+        "avg_hourly_demand": 361.02,
+        "demand_std": 278.45,
+        "scheduled_trips_weekday": 223.58,
+        "scheduled_service_hours_weekday": 299.7,
+        "route_length_km": 13.95,
+        "stop_count": 123.5,
+        "demand_per_scheduled_trip": 38.54
+      },
+      "explanation": "Cluster 0 groups 12 routes characterized by higher-than-average hourly boardings, longer corridor span. Clustering reflects structural and operational similarity only, not service quality.",
+      "member_routes": [
+        "M1",
+        "M2",
+        "M3",
+        "M4",
+        "M5",
+        "M7",
+        "M101",
+        "M102",
+        "M103",
+        "M11",
+        "M15",
+        "M60-SBS"
+      ]
+    },
+    {
+      "cluster_id": 1,
+      "label": "Peer Group 2",
+      "size": 17,
+      "feature_means": {
+        "avg_hourly_demand": 98.17,
+        "demand_std": 93.15,
+        "scheduled_trips_weekday": 131.65,
+        "scheduled_service_hours_weekday": 68.97,
+        "route_length_km": 5.58,
+        "stop_count": 44.82,
+        "demand_per_scheduled_trip": 17.32
+      },
+      "explanation": "Cluster 1 groups 17 routes characterized by lower-than-average hourly boardings, lower scheduled trip frequency, compact corridor span. Clustering reflects structural and operational similarity only, not service quality.",
+      "member_routes": [
+        "M8",
+        "M9",
+        "M10",
+        "M106",
+        "M116",
+        "M12",
+        "M20",
+        "M21",
+        "M22",
+        "M34-SBS",
+        "M34A-SBS",
+        "M35",
+        "M50",
+        "M55",
+        "M57",
+        "M72",
+        "M98"
+      ]
+    },
+    {
+      "cluster_id": 2,
+      "label": "Peer Group 3",
+      "size": 11,
+      "feature_means": {
+        "avg_hourly_demand": 323.46,
+        "demand_std": 280.69,
+        "scheduled_trips_weekday": 301.27,
+        "scheduled_service_hours_weekday": 145.19,
+        "route_length_km": 4.67,
+        "stop_count": 39.18,
+        "demand_per_scheduled_trip": 26.06
+      },
+      "explanation": "Cluster 2 groups 11 routes characterized by higher-than-average hourly boardings, high scheduled trip frequency, compact corridor span. Clustering reflects structural and operational similarity only, not service quality.",
+      "member_routes": [
+        "M104",
+        "M125",
+        "M14A-SBS",
+        "M14D-SBS",
+        "M23-SBS",
+        "M31",
+        "M42",
+        "M66",
+        "M79-SBS",
+        "M86-SBS",
+        "M96"
+      ]
+    },
+    {
+      "cluster_id": 3,
+      "label": "Peer Group 4",
+      "size": 1,
+      "feature_means": {
+        "avg_hourly_demand": 944.72,
+        "demand_std": 852.82,
+        "scheduled_trips_weekday": 340.0,
+        "scheduled_service_hours_weekday": 361.22,
+        "route_length_km": 13.9,
+        "stop_count": 42.0,
+        "demand_per_scheduled_trip": 66.69
+      },
+      "explanation": "Cluster 3 groups 1 routes characterized by higher-than-average hourly boardings, high scheduled trip frequency, longer corridor span. Clustering reflects structural and operational similarity only, not service quality.",
+      "member_routes": [
+        "M15-SBS"
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "route_id": "MTA NYCT::M1",
+      "route_short_name": "M1",
+      "route_long_name": "Harlem - East Village",
+      "cluster_id": 0,
+      "cluster_label": "Peer Group 1",
+      "dbscan_cluster_id": 0,
+      "dbscan_label": "DBSCAN Core 1",
+      "pca_x": 2.0381,
+      "pca_y": 1.3805,
+      "features": {
+        "avg_hourly_demand": 318.43,
+        "demand_std": 293.1,
+        "scheduled_trips_weekday": 210.0,
+        "scheduled_service_hours_weekday": 293.48,
+        "route_length_km": 13.51,
+        "stop_count": 134.0,
+        "demand_per_scheduled_trip": 36.39
+      }
+    },
+    {
+      "route_id": "MTA NYCT::M2",
+      "route_short_name": "M2",
+      "route_long_name": "Washington Heights - East Village",
+      "cluster_id": 0,
+      "cluster_label": "Peer Group 1",
+      "dbscan_cluster_id": 0,
+      "dbscan_label": "DBSCAN Core 1",
+      "pca_x": 1.4929,
+      "pca_y": 1.9262,
+      "features": {
+        "avg_hourly_demand": 252.13,
+        "demand_std": 207.18,
+        "scheduled_trips_weekday": 196.0,
+        "scheduled_service_hours_weekday": 276.33,
+        "route_length_km": 14.33,
+        "stop_count": 144.0,
+        "demand_per_scheduled_trip": 30.87
+      }
+    },
+    {
+      "route_id": "MTA NYCT::M3",
+      "route_short_name": "M3",
+      "route_long_name": "Fort George - East Village",
+      "cluster_id": 0,
+      "cluster_label": "Peer Group 1",
+      "dbscan_cluster_id": 0,
+      "dbscan_label": "DBSCAN Core 1",
+      "pca_x": 2.9743,
+      "pca_y": 2.2,
+      "features": {
+        "avg_hourly_demand": 359.12,
+        "demand_std": 298.11,
+        "scheduled_trips_weekday": 193.0,
+        "scheduled_service_hours_weekday": 330.87,
+        "route_length_km": 17.11,
+        "stop_count": 162.0,
+        "demand_per_scheduled_trip": 44.66
+      }
+    },
+    {
+      "route_id": "MTA NYCT::M4",
+      "route_short_name": "M4",
+      "route_long_name": "The Cloisters - 32 St",
+      "cluster_id": 0,
+      "cluster_label": "Peer Group 1",
+      "dbscan_cluster_id": -1,
+      "dbscan_label": "Density Outlier",
+      "pca_x": 3.55,
+      "pca_y": 1.1743,
+      "features": {
+        "avg_hourly_demand": 451.19,
+        "demand_std": 398.36,
+        "scheduled_trips_weekday": 262.0,
+        "scheduled_service_hours_weekday": 394.13,
+        "route_length_km": 14.71,
+        "stop_count": 152.0,
+        "demand_per_scheduled_trip": 41.33
+      }
+    },
+    {
+      "route_id": "MTA NYCT::M5",
+      "route_short_name": "M5",
+      "route_long_name": "George Washington Bridge - 31 St & 6 Av",
+      "cluster_id": 0,
+      "cluster_label": "Peer Group 1",
+      "dbscan_cluster_id": 0,
+      "dbscan_label": "DBSCAN Core 1",
+      "pca_x": 0.6967,
+      "pca_y": 1.7028,
+      "features": {
+        "avg_hourly_demand": 214.01,
+        "demand_std": 161.85,
+        "scheduled_trips_weekday": 182.0,
+        "scheduled_service_hours_weekday": 212.62,
+        "route_length_km": 13.35,
+        "stop_count": 124.0,
+        "demand_per_scheduled_trip": 28.22
+      }
+    },
+    {
+      "route_id": "MTA NYCT::M7",
+      "route_short_name": "M7",
+      "route_long_name": "Harlem - 14th Street",
+      "cluster_id": 0,
+      "cluster_label": "Peer Group 1",
+      "dbscan_cluster_id": 0,
+      "dbscan_label": "DBSCAN Core 1",
+      "pca_x": 1.4504,
+      "pca_y": 1.235,
+      "features": {
+        "avg_hourly_demand": 294.98,
+        "demand_std": 238.08,
+        "scheduled_trips_weekday": 190.0,
+        "scheduled_service_hours_weekday": 258.15,
+        "route_length_km": 12.15,
+        "stop_count": 117.0,
+        "demand_per_scheduled_trip": 37.26
+      }
+    },
+    {
+      "route_id": "MTA NYCT::M8",
+      "route_short_name": "M8",
+      "route_long_name": "West Village - East Village",
+      "cluster_id": 1,
+      "cluster_label": "Peer Group 2",
+      "dbscan_cluster_id": 1,
+      "dbscan_label": "DBSCAN Core 2",
+      "pca_x": -2.848,
+      "pca_y": 0.2437,
+      "features": {
+        "avg_hourly_demand": 41.5,
+        "demand_std": 40.94,
+        "scheduled_trips_weekday": 114.0,
+        "scheduled_service_hours_weekday": 41.57,
+        "route_length_km": 3.43,
+        "stop_count": 42.0,
+        "demand_per_scheduled_trip": 8.74
+      }
+    },
+    {
+      "route_id": "MTA NYCT::M9",
+      "route_short_name": "M9",
+      "route_long_name": "Battery Park City - Kips Bay",
+      "cluster_id": 1,
+      "cluster_label": "Peer Group 2",
+      "dbscan_cluster_id": 1,
+      "dbscan_label": "DBSCAN Core 2",
+      "pca_x": -0.9432,
+      "pca_y": 0.3481,
+      "features": {
+        "avg_hourly_demand": 159.65,
+        "demand_std": 151.54,
+        "scheduled_trips_weekday": 143.0,
+        "scheduled_service_hours_weekday": 113.73,
+        "route_length_km": 7.04,
+        "stop_count": 56.0,
+        "demand_per_scheduled_trip": 26.79
+      }
+    },
+    {
+      "route_id": "MTA NYCT::M10",
+      "route_short_name": "M10",
+      "route_long_name": "Harlem - Columbus Circle",
+      "cluster_id": 1,
+      "cluster_label": "Peer Group 2",
+      "dbscan_cluster_id": 1,
+      "dbscan_label": "DBSCAN Core 2",
+      "pca_x": -0.8477,
+      "pca_y": 0.9466,
+      "features": {
+        "avg_hourly_demand": 135.29,
+        "demand_std": 119.12,
+        "scheduled_trips_weekday": 157.0,
+        "scheduled_service_hours_weekday": 135.35,
+        "route_length_km": 8.34,
+        "stop_count": 88.0,
+        "demand_per_scheduled_trip": 20.68
+      }
+    },
+    {
+      "route_id": "MTA NYCT::M101",
+      "route_short_name": "M101",
+      "route_long_name": "East Village - Fort George",
+      "cluster_id": 0,
+      "cluster_label": "Peer Group 1",
+      "dbscan_cluster_id": -1,
+      "dbscan_label": "Density Outlier",
+      "pca_x": 4.3296,
+      "pca_y": 1.1065,
+      "features": {
+        "avg_hourly_demand": 517.08,
+        "demand_std": 374.61,
+        "scheduled_trips_weekday": 336.0,
+        "scheduled_service_hours_weekday": 510.55,
+        "route_length_km": 16.93,
+        "stop_count": 151.0,
+        "demand_per_scheduled_trip": 36.93
+      }
+    },
+    {
+      "route_id": "MTA NYCT::M102",
+      "route_short_name": "M102",
+      "route_long_name": "Harlem - East Village",
+      "cluster_id": 0,
+      "cluster_label": "Peer Group 1",
+      "dbscan_cluster_id": 0,
+      "dbscan_label": "DBSCAN Core 1",
+      "pca_x": 1.5527,
+      "pca_y": 0.9651,
+      "features": {
+        "avg_hourly_demand": 319.29,
+        "demand_std": 245.15,
+        "scheduled_trips_weekday": 220.0,
+        "scheduled_service_hours_weekday": 273.18,
+        "route_length_km": 11.95,
+        "stop_count": 113.0,
+        "demand_per_scheduled_trip": 34.83
+      }
+    },
+    {
+      "route_id": "MTA NYCT::M103",
+      "route_short_name": "M103",
+      "route_long_name": "East Harlem - City Hall",
+      "cluster_id": 0,
+      "cluster_label": "Peer Group 1",
+      "dbscan_cluster_id": 0,
+      "dbscan_label": "DBSCAN Core 1",
+      "pca_x": 1.273,
+      "pca_y": 1.2278,
+      "features": {
+        "avg_hourly_demand": 283.75,
+        "demand_std": 222.3,
+        "scheduled_trips_weekday": 176.0,
+        "scheduled_service_hours_weekday": 242.45,
+        "route_length_km": 12.52,
+        "stop_count": 105.0,
+        "demand_per_scheduled_trip": 38.69
+      }
+    },
+    {
+      "route_id": "MTA NYCT::M104",
+      "route_short_name": "M104",
+      "route_long_name": "West Harlem - Times Square",
+      "cluster_id": 2,
+      "cluster_label": "Peer Group 3",
+      "dbscan_cluster_id": 1,
+      "dbscan_label": "DBSCAN Core 2",
+      "pca_x": 0.2167,
+      "pca_y": 0.2339,
+      "features": {
+        "avg_hourly_demand": 255.19,
+        "demand_std": 219.77,
+        "scheduled_trips_weekday": 190.0,
+        "scheduled_service_hours_weekday": 174.78,
+        "route_length_km": 7.75,
+        "stop_count": 77.0,
+        "demand_per_scheduled_trip": 32.23
+      }
+    },
+    {
+      "route_id": "MTA NYCT::M106",
+      "route_short_name": "M106",
+      "route_long_name": "East Harlem - West Side",
+      "cluster_id": 1,
+      "cluster_label": "Peer Group 2",
+      "dbscan_cluster_id": 1,
+      "dbscan_label": "DBSCAN Core 2",
+      "pca_x": -2.6767,
+      "pca_y": 0.257,
+      "features": {
+        "avg_hourly_demand": 53.54,
+        "demand_std": 67.08,
+        "scheduled_trips_weekday": 86.0,
+        "scheduled_service_hours_weekday": 36.15,
+        "route_length_km": 3.9,
+        "stop_count": 33.0,
+        "demand_per_scheduled_trip": 14.94
+      }
+    },
+    {
+      "route_id": "MTA NYCT::M11",
+      "route_short_name": "M11",
+      "route_long_name": "Riverbank Park & Harlem - West Village",
+      "cluster_id": 0,
+      "cluster_label": "Peer Group 1",
+      "dbscan_cluster_id": 0,
+      "dbscan_label": "DBSCAN Core 1",
+      "pca_x": 1.841,
+      "pca_y": 1.1052,
+      "features": {
+        "avg_hourly_demand": 344.81,
+        "demand_std": 284.02,
+        "scheduled_trips_weekday": 182.0,
+        "scheduled_service_hours_weekday": 228.97,
+        "route_length_km": 12.01,
+        "stop_count": 121.0,
+        "demand_per_scheduled_trip": 45.47
+      }
+    },
+    {
+      "route_id": "MTA NYCT::M116",
+      "route_short_name": "M116",
+      "route_long_name": "West Side - East Harlem",
+      "cluster_id": 1,
+      "cluster_label": "Peer Group 2",
+      "dbscan_cluster_id": 1,
+      "dbscan_label": "DBSCAN Core 2",
+      "pca_x": -1.2427,
+      "pca_y": -0.7667,
+      "features": {
+        "avg_hourly_demand": 175.29,
+        "demand_std": 159.51,
+        "scheduled_trips_weekday": 242.0,
+        "scheduled_service_hours_weekday": 108.95,
+        "route_length_km": 4.02,
+        "stop_count": 41.0,
+        "demand_per_scheduled_trip": 17.38
+      }
+    },
+    {
+      "route_id": "MTA NYCT::M12",
+      "route_short_name": "M12",
+      "route_long_name": "Midtown West - West Village",
+      "cluster_id": 1,
+      "cluster_label": "Peer Group 2",
+      "dbscan_cluster_id": 1,
+      "dbscan_label": "DBSCAN Core 2",
+      "pca_x": -2.5481,
+      "pca_y": 0.7216,
+      "features": {
+        "avg_hourly_demand": 47.91,
+        "demand_std": 42.22,
+        "scheduled_trips_weekday": 64.0,
+        "scheduled_service_hours_weekday": 33.15,
+        "route_length_km": 5.74,
+        "stop_count": 40.0,
+        "demand_per_scheduled_trip": 17.97
+      }
+    },
+    {
+      "route_id": "MTA NYCT::M125",
+      "route_short_name": "M125",
+      "route_long_name": "Manhattanville - The Hub",
+      "cluster_id": 2,
+      "cluster_label": "Peer Group 3",
+      "dbscan_cluster_id": 1,
+      "dbscan_label": "DBSCAN Core 2",
+      "pca_x": -0.9137,
+      "pca_y": -0.6806,
+      "features": {
+        "avg_hourly_demand": 166.86,
+        "demand_std": 133.5,
+        "scheduled_trips_weekday": 287.0,
+        "scheduled_service_hours_weekday": 179.82,
+        "route_length_km": 5.7,
+        "stop_count": 40.0,
+        "demand_per_scheduled_trip": 13.95
+      }
+    },
+    {
+      "route_id": "MTA NYCT::M14A+",
+      "route_short_name": "M14A-SBS",
+      "route_long_name": "Lower East Side - Abingdon Sq",
+      "cluster_id": 2,
+      "cluster_label": "Peer Group 3",
+      "dbscan_cluster_id": 1,
+      "dbscan_label": "DBSCAN Core 2",
+      "pca_x": -0.5009,
+      "pca_y": -0.6911,
+      "features": {
+        "avg_hourly_demand": 257.53,
+        "demand_std": 203.74,
+        "scheduled_trips_weekday": 218.0,
+        "scheduled_service_hours_weekday": 121.98,
+        "route_length_km": 5.16,
+        "stop_count": 42.0,
+        "demand_per_scheduled_trip": 28.35
+      }
+    },
+    {
+      "route_id": "MTA NYCT::M14D+",
+      "route_short_name": "M14D-SBS",
+      "route_long_name": "Lower East Side - Chelsea Piers",
+      "cluster_id": 2,
+      "cluster_label": "Peer Group 3",
+      "dbscan_cluster_id": -1,
+      "dbscan_label": "Density Outlier",
+      "pca_x": 1.5689,
+      "pca_y": -2.2928,
+      "features": {
+        "avg_hourly_demand": 489.33,
+        "demand_std": 392.89,
+        "scheduled_trips_weekday": 414.0,
+        "scheduled_service_hours_weekday": 214.35,
+        "route_length_km": 5.83,
+        "stop_count": 45.0,
+        "demand_per_scheduled_trip": 28.37
+      }
+    },
+    {
+      "route_id": "MTA NYCT::M15",
+      "route_short_name": "M15",
+      "route_long_name": "East Harlem - South Ferry",
+      "cluster_id": 0,
+      "cluster_label": "Peer Group 1",
+      "dbscan_cluster_id": -1,
+      "dbscan_label": "Density Outlier",
+      "pca_x": 3.7644,
+      "pca_y": 0.4692,
+      "features": {
+        "avg_hourly_demand": 600.49,
+        "demand_std": 365.5,
+        "scheduled_trips_weekday": 264.0,
+        "scheduled_service_hours_weekday": 335.97,
+        "route_length_km": 13.79,
+        "stop_count": 123.0,
+        "demand_per_scheduled_trip": 54.59
+      }
+    },
+    {
+      "route_id": "MTA NYCT::M15+",
+      "route_short_name": "M15-SBS",
+      "route_long_name": "East Harlem - South Ferry",
+      "cluster_id": 3,
+      "cluster_label": "Peer Group 4",
+      "dbscan_cluster_id": -1,
+      "dbscan_label": "Density Outlier",
+      "pca_x": 6.0448,
+      "pca_y": -2.5026,
+      "features": {
+        "avg_hourly_demand": 944.72,
+        "demand_std": 852.82,
+        "scheduled_trips_weekday": 340.0,
+        "scheduled_service_hours_weekday": 361.22,
+        "route_length_km": 13.9,
+        "stop_count": 42.0,
+        "demand_per_scheduled_trip": 66.69
+      }
+    },
+    {
+      "route_id": "MTA NYCT::M20",
+      "route_short_name": "M20",
+      "route_long_name": "Lincoln Center - South Ferry",
+      "cluster_id": 1,
+      "cluster_label": "Peer Group 2",
+      "dbscan_cluster_id": 1,
+      "dbscan_label": "DBSCAN Core 2",
+      "pca_x": -1.7484,
+      "pca_y": 1.5838,
+      "features": {
+        "avg_hourly_demand": 55.04,
+        "demand_std": 46.3,
+        "scheduled_trips_weekday": 87.0,
+        "scheduled_service_hours_weekday": 89.05,
+        "route_length_km": 9.99,
+        "stop_count": 78.0,
+        "demand_per_scheduled_trip": 15.18
+      }
+    },
+    {
+      "route_id": "MTA NYCT::M21",
+      "route_short_name": "M21",
+      "route_long_name": "Lower East Side - West Village",
+      "cluster_id": 1,
+      "cluster_label": "Peer Group 2",
+      "dbscan_cluster_id": 1,
+      "dbscan_label": "DBSCAN Core 2",
+      "pca_x": -2.8066,
+      "pca_y": 0.4018,
+      "features": {
+        "avg_hourly_demand": 42.25,
+        "demand_std": 45.53,
+        "scheduled_trips_weekday": 91.0,
+        "scheduled_service_hours_weekday": 37.1,
+        "route_length_km": 3.99,
+        "stop_count": 41.0,
+        "demand_per_scheduled_trip": 11.14
+      }
+    },
+    {
+      "route_id": "MTA NYCT::M22",
+      "route_short_name": "M22",
+      "route_long_name": "Lower East Side - Battery Park City",
+      "cluster_id": 1,
+      "cluster_label": "Peer Group 2",
+      "dbscan_cluster_id": 1,
+      "dbscan_label": "DBSCAN Core 2",
+      "pca_x": -2.4879,
+      "pca_y": 0.3168,
+      "features": {
+        "avg_hourly_demand": 58.22,
+        "demand_std": 61.62,
+        "scheduled_trips_weekday": 118.0,
+        "scheduled_service_hours_weekday": 54.55,
+        "route_length_km": 4.67,
+        "stop_count": 43.0,
+        "demand_per_scheduled_trip": 11.84
+      }
+    },
+    {
+      "route_id": "MTA NYCT::M23+",
+      "route_short_name": "M23-SBS",
+      "route_long_name": "Chelsea Piers - East Side",
+      "cluster_id": 2,
+      "cluster_label": "Peer Group 3",
+      "dbscan_cluster_id": 1,
+      "dbscan_label": "DBSCAN Core 2",
+      "pca_x": -0.1736,
+      "pca_y": -1.6091,
+      "features": {
+        "avg_hourly_demand": 323.31,
+        "demand_std": 289.51,
+        "scheduled_trips_weekday": 278.0,
+        "scheduled_service_hours_weekday": 109.77,
+        "route_length_km": 3.82,
+        "stop_count": 31.0,
+        "demand_per_scheduled_trip": 27.91
+      }
+    },
+    {
+      "route_id": "MTA NYCT::M31",
+      "route_short_name": "M31",
+      "route_long_name": "Yorkville - Clinton",
+      "cluster_id": 2,
+      "cluster_label": "Peer Group 3",
+      "dbscan_cluster_id": 1,
+      "dbscan_label": "DBSCAN Core 2",
+      "pca_x": 0.1607,
+      "pca_y": -0.4226,
+      "features": {
+        "avg_hourly_demand": 289.76,
+        "demand_std": 250.68,
+        "scheduled_trips_weekday": 206.0,
+        "scheduled_service_hours_weekday": 159.8,
+        "route_length_km": 6.1,
+        "stop_count": 57.0,
+        "demand_per_scheduled_trip": 33.76
+      }
+    },
+    {
+      "route_id": "MTA NYCT::M34+",
+      "route_short_name": "M34-SBS",
+      "route_long_name": "East Side - Javits Center",
+      "cluster_id": 1,
+      "cluster_label": "Peer Group 2",
+      "dbscan_cluster_id": 1,
+      "dbscan_label": "DBSCAN Core 2",
+      "pca_x": -1.3289,
+      "pca_y": -0.642,
+      "features": {
+        "avg_hourly_demand": 192.02,
+        "demand_std": 175.18,
+        "scheduled_trips_weekday": 173.0,
+        "scheduled_service_hours_weekday": 62.52,
+        "route_length_km": 3.55,
+        "stop_count": 34.0,
+        "demand_per_scheduled_trip": 26.64
+      }
+    },
+    {
+      "route_id": "MTA NYCT::M34A+",
+      "route_short_name": "M34A-SBS",
+      "route_long_name": "Waterside - Port Authority Terminal",
+      "cluster_id": 1,
+      "cluster_label": "Peer Group 2",
+      "dbscan_cluster_id": 1,
+      "dbscan_label": "DBSCAN Core 2",
+      "pca_x": -1.3312,
+      "pca_y": -0.6442,
+      "features": {
+        "avg_hourly_demand": 193.48,
+        "demand_std": 168.88,
+        "scheduled_trips_weekday": 166.0,
+        "scheduled_service_hours_weekday": 67.98,
+        "route_length_km": 3.56,
+        "stop_count": 29.0,
+        "demand_per_scheduled_trip": 27.97
+      }
+    },
+    {
+      "route_id": "MTA NYCT::M35",
+      "route_short_name": "M35",
+      "route_long_name": "Ward's Island - East Harlem",
+      "cluster_id": 1,
+      "cluster_label": "Peer Group 2",
+      "dbscan_cluster_id": 1,
+      "dbscan_label": "DBSCAN Core 2",
+      "pca_x": -3.0951,
+      "pca_y": -0.1957,
+      "features": {
+        "avg_hourly_demand": 9.78,
+        "demand_std": 12.08,
+        "scheduled_trips_weekday": 184.0,
+        "scheduled_service_hours_weekday": 41.93,
+        "route_length_km": 4.27,
+        "stop_count": 23.0,
+        "demand_per_scheduled_trip": 1.28
+      }
+    },
+    {
+      "route_id": "MTA NYCT::M42",
+      "route_short_name": "M42",
+      "route_long_name": "United Nations - W 42 St Pier",
+      "cluster_id": 2,
+      "cluster_label": "Peer Group 3",
+      "dbscan_cluster_id": 1,
+      "dbscan_label": "DBSCAN Core 2",
+      "pca_x": -0.4947,
+      "pca_y": -1.5783,
+      "features": {
+        "avg_hourly_demand": 285.52,
+        "demand_std": 253.62,
+        "scheduled_trips_weekday": 289.0,
+        "scheduled_service_hours_weekday": 109.02,
+        "route_length_km": 3.34,
+        "stop_count": 32.0,
+        "demand_per_scheduled_trip": 23.71
+      }
+    },
+    {
+      "route_id": "MTA NYCT::M50",
+      "route_short_name": "M50",
+      "route_long_name": "W 42 St Pier - East Side",
+      "cluster_id": 1,
+      "cluster_label": "Peer Group 2",
+      "dbscan_cluster_id": 1,
+      "dbscan_label": "DBSCAN Core 2",
+      "pca_x": -2.5313,
+      "pca_y": 0.0505,
+      "features": {
+        "avg_hourly_demand": 69.35,
+        "demand_std": 62.17,
+        "scheduled_trips_weekday": 123.0,
+        "scheduled_service_hours_weekday": 51.58,
+        "route_length_km": 3.93,
+        "stop_count": 32.0,
+        "demand_per_scheduled_trip": 13.53
+      }
+    },
+    {
+      "route_id": "MTA NYCT::M55",
+      "route_short_name": "M55",
+      "route_long_name": "W 44 St  - South Ferry",
+      "cluster_id": 1,
+      "cluster_label": "Peer Group 2",
+      "dbscan_cluster_id": 1,
+      "dbscan_label": "DBSCAN Core 2",
+      "pca_x": -2.0864,
+      "pca_y": 0.9634,
+      "features": {
+        "avg_hourly_demand": 56.03,
+        "demand_std": 46.44,
+        "scheduled_trips_weekday": 118.0,
+        "scheduled_service_hours_weekday": 82.9,
+        "route_length_km": 7.18,
+        "stop_count": 67.0,
+        "demand_per_scheduled_trip": 11.4
+      }
+    },
+    {
+      "route_id": "MTA NYCT::M57",
+      "route_short_name": "M57",
+      "route_long_name": "East Side - West Side",
+      "cluster_id": 1,
+      "cluster_label": "Peer Group 2",
+      "dbscan_cluster_id": 1,
+      "dbscan_label": "DBSCAN Core 2",
+      "pca_x": -0.9045,
+      "pca_y": -0.4296,
+      "features": {
+        "avg_hourly_demand": 209.28,
+        "demand_std": 190.47,
+        "scheduled_trips_weekday": 168.0,
+        "scheduled_service_hours_weekday": 97.33,
+        "route_length_km": 4.37,
+        "stop_count": 42.0,
+        "demand_per_scheduled_trip": 29.9
+      }
+    },
+    {
+      "route_id": "MTA NYCT::M60+",
+      "route_short_name": "M60-SBS",
+      "route_long_name": "West Side - LaGuardia Airport",
+      "cluster_id": 0,
+      "cluster_label": "Peer Group 1",
+      "dbscan_cluster_id": -1,
+      "dbscan_label": "Density Outlier",
+      "pca_x": 1.3934,
+      "pca_y": -0.1396,
+      "features": {
+        "avg_hourly_demand": 376.93,
+        "demand_std": 253.11,
+        "scheduled_trips_weekday": 272.0,
+        "scheduled_service_hours_weekday": 239.73,
+        "route_length_km": 15.04,
+        "stop_count": 36.0,
+        "demand_per_scheduled_trip": 33.26
+      }
+    },
+    {
+      "route_id": "MTA NYCT::M66",
+      "route_short_name": "M66",
+      "route_long_name": "East Side - Lincoln Center",
+      "cluster_id": 2,
+      "cluster_label": "Peer Group 3",
+      "dbscan_cluster_id": 1,
+      "dbscan_label": "DBSCAN Core 2",
+      "pca_x": -0.9719,
+      "pca_y": -1.4802,
+      "features": {
+        "avg_hourly_demand": 230.37,
+        "demand_std": 217.34,
+        "scheduled_trips_weekday": 280.0,
+        "scheduled_service_hours_weekday": 97.85,
+        "route_length_km": 3.3,
+        "stop_count": 25.0,
+        "demand_per_scheduled_trip": 19.75
+      }
+    },
+    {
+      "route_id": "MTA NYCT::M72",
+      "route_short_name": "M72",
+      "route_long_name": "East Side - West Side",
+      "cluster_id": 1,
+      "cluster_label": "Peer Group 2",
+      "dbscan_cluster_id": 1,
+      "dbscan_label": "DBSCAN Core 2",
+      "pca_x": -1.6582,
+      "pca_y": -0.1282,
+      "features": {
+        "avg_hourly_demand": 133.16,
+        "demand_std": 123.47,
+        "scheduled_trips_weekday": 156.0,
+        "scheduled_service_hours_weekday": 80.37,
+        "route_length_km": 4.95,
+        "stop_count": 38.0,
+        "demand_per_scheduled_trip": 20.49
+      }
+    },
+    {
+      "route_id": "MTA NYCT::M79+",
+      "route_short_name": "M79-SBS",
+      "route_long_name": "Yorkville - West Side",
+      "cluster_id": 2,
+      "cluster_label": "Peer Group 3",
+      "dbscan_cluster_id": 1,
+      "dbscan_label": "DBSCAN Core 2",
+      "pca_x": 0.0422,
+      "pca_y": -2.0112,
+      "features": {
+        "avg_hourly_demand": 342.4,
+        "demand_std": 304.66,
+        "scheduled_trips_weekday": 334.0,
+        "scheduled_service_hours_weekday": 138.05,
+        "route_length_km": 3.65,
+        "stop_count": 27.0,
+        "demand_per_scheduled_trip": 24.6
+      }
+    },
+    {
+      "route_id": "MTA NYCT::M86+",
+      "route_short_name": "M86-SBS",
+      "route_long_name": "Yorkville - West Side",
+      "cluster_id": 2,
+      "cluster_label": "Peer Group 3",
+      "dbscan_cluster_id": -1,
+      "dbscan_label": "Density Outlier",
+      "pca_x": 1.5024,
+      "pca_y": -2.9842,
+      "features": {
+        "avg_hourly_demand": 544.13,
+        "demand_std": 473.37,
+        "scheduled_trips_weekday": 404.0,
+        "scheduled_service_hours_weekday": 147.18,
+        "route_length_km": 3.79,
+        "stop_count": 31.0,
+        "demand_per_scheduled_trip": 32.32
+      }
+    },
+    {
+      "route_id": "MTA NYCT::M96",
+      "route_short_name": "M96",
+      "route_long_name": "East Side - West Side",
+      "cluster_id": 2,
+      "cluster_label": "Peer Group 3",
+      "dbscan_cluster_id": 1,
+      "dbscan_label": "DBSCAN Core 2",
+      "pca_x": 0.3279,
+      "pca_y": -2.7079,
+      "features": {
+        "avg_hourly_demand": 373.65,
+        "demand_std": 348.55,
+        "scheduled_trips_weekday": 414.0,
+        "scheduled_service_hours_weekday": 144.53,
+        "route_length_km": 2.9,
+        "stop_count": 24.0,
+        "demand_per_scheduled_trip": 21.66
+      }
+    },
+    {
+      "route_id": "MTA NYCT::M98",
+      "route_short_name": "M98",
+      "route_long_name": "Washington Heights - Upper East Side LTD",
+      "cluster_id": 1,
+      "cluster_label": "Peer Group 2",
+      "dbscan_cluster_id": 1,
+      "dbscan_label": "DBSCAN Core 2",
+      "pca_x": -2.0805,
+      "pca_y": 1.3469,
+      "features": {
+        "avg_hourly_demand": 37.09,
+        "demand_std": 71.09,
+        "scheduled_trips_weekday": 48.0,
+        "scheduled_service_hours_weekday": 38.22,
+        "route_length_km": 11.86,
+        "stop_count": 35.0,
+        "demand_per_scheduled_trip": 18.54
+      }
+    }
+  ]
+}

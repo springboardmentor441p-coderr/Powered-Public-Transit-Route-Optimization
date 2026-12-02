@@ -1,0 +1,19 @@
+{
+  "captured_at": "2026-11-30T13:09:28.487330+00:00",
+  "gtfs_source": {
+    "name": "MTA Manhattan Bus GTFS Feed",
+    "url": "https://rrgtfsfeeds.s3.amazonaws.com/gtfs_m.zip",
+    "local_file": "./data/raw/mta_manhattan_gtfs.zip",
+    "sha256": "90ec42315b57b218cbdc8096e36b2b850db8d20d23e231585c4bf6d6fd1cc16f",
+    "bytes": 8322100
+  },
+  "ridership_source": {
+    "name": "MTA Bus Hourly Ridership (Beginning 2025) - Manhattan Routes",
+    "portal_url": "https://data.ny.gov/Transportation/MTA-Bus-Hourly-Ridership-Beginning-2025/gxb3-akrn",
+    "api_url": "https://data.ny.gov/resource/gxb3-akrn.json",
+    "local_file": "./data/raw/mta_manhattan_hourly_ridership.csv",
+    "sha256": "141397b57cef536ccdb0843557eca1943b051248ed57f627f84d4b9a6d6def8e",
+    "raw_records_downloaded": 46368,
+    "bytes": 2241604
+  }
+}
