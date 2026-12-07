@@ -10,7 +10,7 @@
 
 **RouteRanker** is an end-to-end transit analytics, route-ranking and schedule-optimisation platform built on real-world **MTA (New York City) hourly bus ridership** and **GTFS-derived schedule, route, stop and speed data** from the NY Open Data portal.
 
-It reconciles **4,354,344 raw hourly ridership records** with scheduled service, operating speeds, reliability and fare-evasion rates into an hourly **route x clock-hour** analytical table. On top of that it runs **K-Means + DBSCAN route clustering**, a **Random Forest / XGBoost performance classifier** (Underutilized / Balanced / Overcrowded), a **Random Forest / XGBoost hourly demand forecaster**, a **RouteRank scoring engine** that picks the best route for any date and time in **IST** and explains why, a **frequency optimiser**, a **what-if scenario simulator**, and a **12-page Streamlit dashboard (black theme) + FastAPI REST backend**.
+It reconciles **4,354,344 raw hourly ridership records** with scheduled service, operating speeds, reliability and fare-evasion rates into an hourly **route x clock-hour** analytical table. On top of that it runs **K-Means + DBSCAN route clustering**, a **Random Forest / XGBoost performance classifier** (Underutilized / Balanced / Overcrowded), a **Random Forest / XGBoost hourly demand forecaster**, a **RouteRank scoring engine** that picks the best route for any date and time in **IST** and explains why, a **frequency optimiser**, a **what-if scenario simulator**, and a **12-page Streamlit dashboard (official white theme) + FastAPI REST backend**.
 
 ### Key Performance Highlights
 * **Analytical dataset (hourly granularity):** **3,370,080** route-hour observations across **413 calendar days** and **340 active routes** (`2025-10-01` to `2026-11-17`), **425.7 million** boardings.
@@ -31,7 +31,7 @@ It reconciles **4,354,344 raw hourly ridership records** with scheduled service,
 |---|---|---|
 | `backend/` | `backend/main.py` | configuration, data collection, cleaning, feature engineering, preprocessing, clustering, classification & forecasting models, optimisation, inference service (`RouteRankerService`), GTFS analyser, diagrams, training pipeline, **FastAPI REST API**, CLI |
 | `eda/` | `eda/main.py` | all exploratory data analysis → `eda/figures/*.png`, `eda/eda_summary.json` |
-| `frontend/` | `frontend/main.py` | UI helpers (black theme) + all **12 Streamlit pages** + navigation |
+| `frontend/` | `frontend/main.py` | UI helpers (official white theme) + all **12 Streamlit pages** + navigation |
 
 A batch ML pipeline (offline training) feeds the shared service layer, which serves the Streamlit frontend and the REST API. Storage is file-based (Parquet, joblib, JSON), so the whole system runs on a laptop.
 
@@ -60,7 +60,7 @@ flowchart TD
 
     subgraph App ["4. Service & Application Layer"]
         M["backend/main.py: RouteRankerService<br/>(predict · rank · explain · validate · optimise · simulate)"]
-        N["frontend/main.py: Streamlit Dashboard<br/>(12 pages, IST clock, black theme)"]
+        N["frontend/main.py: Streamlit Dashboard<br/>(12 pages, IST clock, official white theme)"]
         O["backend/main.py: FastAPI REST API<br/>(/api/best-route, /api/predict ...)"]
     end
 
@@ -212,7 +212,7 @@ The app then writes a plain-language **"why it's the best"** explanation (winner
 
 ## 4. User Interface & Operational Modules
 
-The Streamlit dashboard has **12 pages** in 4 groups. It uses a **black background** with **highlighted (amber) section headings**, accent-bordered metric tiles, a shared black chart template and dark basemaps. A live **IST clock** (with the matching New York time) sits in the sidebar, and every forecast is stamped with its IST generation time.
+The Streamlit dashboard has **12 pages** in 4 groups. It uses an **official white theme**: navy accent, IBM Plex Sans typography, navy section headings with a thin rule, bordered metric tiles, a shared report-style chart template with light gridlines and a light basemap. A live **IST clock** (with the matching New York time) sits in the sidebar, and every forecast is stamped with its IST generation time.
 
 ### 4.1 Network Overview
 KPIs, route map coloured by K-Means segment, predicted status, borough or route type, a segment table, borough share, today's forecast curve and the predicted class mix by hour.
@@ -311,7 +311,7 @@ Route Ranker/
 │   ├── eda_summary.json        # statistics, peak windows, outliers, correlations ...
 │   └── README.md
 ├── frontend/
-│   ├── main.py                 # ALL frontend code: UI helpers + black theme + 12 Streamlit pages + navigation
+│   ├── main.py                 # ALL frontend code: UI helpers + official white theme + 12 Streamlit pages + navigation
 │   └── README.md
 ├── tests/                      # unit tests (backend) + headless smoke test of every page
 ├── reports/figures/            # model + architecture figures, app screenshots

@@ -568,8 +568,9 @@ T(["Page", "What it does"], [
     ["Pipeline & Architecture", "architecture & pipeline diagrams, stage timings, model figures"],
 ], [4.2, 12.4], size=8.5)
 P("UI/UX principles applied:")
-B(["Black application background with highlighted (amber) section headings and accent-bordered metric "
-   "tiles; every Plotly chart uses one shared black template and maps use a dark basemap.",
+B(["Official white theme: white background, navy (#0b3c5d) accent with a gold rule under page headers, IBM "
+   "Plex Sans typography, navy section headings with a thin rule, bordered metric tiles; every Plotly chart uses "
+   "one report-style template with light gridlines and muted colours, and maps use a light basemap.",
    "Consistent gradient hero header per page, metric tiles at the top, details in tabs and expanders "
    "(progressive disclosure).",
    "Colour semantics fixed app-wide: grey = underutilised, green = balanced, red = overcrowded.",

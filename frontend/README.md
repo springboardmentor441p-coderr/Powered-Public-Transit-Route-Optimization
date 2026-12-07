@@ -2,7 +2,7 @@
 
 The whole Streamlit dashboard is in **one file**, `main.py`:
 
-* **Shared UI helpers:** black theme (CSS + Plotly template, highlighted headings), cached backend service, live **IST clock**, IST date/time picker
+* **Shared UI helpers:** official white theme (CSS, IBM Plex Sans, navy headings, light-grid Plotly template, light basemap), cached backend service, live **IST clock**, IST date/time picker
   (converted to the bus network's New York time), scoring-weight picker, route map.
 * **12 pages**, one function each:
 

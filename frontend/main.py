@@ -41,57 +41,75 @@ from backend.main import (COMPONENTS, PRESETS, RouteRankerService, analyse_gtfs,
 # ====================================================================================================
 # SHARED UI HELPERS
 # ====================================================================================================
-CLASS_COLORS = {"Underutilized": "#94a3b8", "Balanced": "#22c55e", "Overcrowded": "#ef4444", "No service": "#374151"}
-SEQ = ["#38bdf8", "#f97316", "#22c55e", "#a855f7", "#f43f5e", "#2dd4bf", "#fbbf24", "#818cf8"]
+CLASS_COLORS = {"Underutilized": "#9aa5b1", "Balanced": "#2a7f62", "Overcrowded": "#b3261e", "No service": "#e4e7eb"}
+SEQ = ["#0b3c5d", "#c58b2b", "#2a7f62", "#5b6c8f", "#8c2f39", "#3c8dbc", "#7a5c99", "#6b7b8c"]
 
-# ---- dark theme: black background, highlighted headings -------------------------------------
-BG, PANEL, ACCENT, HEAD = "#000000", "#111418", "#38bdf8", "#fbbf24"
+# ---- official white theme: navy accent, serif-free professional typography, light grids ----------
+BG, PANEL, ACCENT, HEAD, INK, MUTED, LINE = ("#ffffff", "#f7f8fa", "#0b3c5d", "#0b3c5d", "#1f2933", "#52606d",
+                                             "#e4e7eb")
+FONT = "IBM Plex Sans, Inter, Segoe UI, Helvetica Neue, Arial, sans-serif"
 CSS = """
 <style>
-.stApp, [data-testid="stAppViewContainer"], [data-testid="stHeader"] {background: #000000;}
-[data-testid="stSidebar"] {background: #07090c; border-right: 1px solid #1f2937;}
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap');
+html, body, .stApp, [data-testid="stAppViewContainer"], [data-testid="stMarkdownContainer"],
+button, input, textarea, select, label, p, li, td, th {
+     font-family: 'IBM Plex Sans', 'Inter', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;}
+.stApp, [data-testid="stAppViewContainer"], [data-testid="stHeader"] {background: #ffffff; color: #1f2933;}
+[data-testid="stSidebar"] {background: #f7f8fa; border-right: 1px solid #e4e7eb;}
 .block-container {padding-top: 1.4rem; max-width: 1400px;}
-/* highlighted headings */
+/* headings: navy, with a thin rule - formal report style */
 [data-testid="stMain"] h2, [data-testid="stMain"] h3, [data-testid="stMain"] h4, [data-testid="stMain"] h5 {
-     color: #fbbf24 !important; border-left: 4px solid #38bdf8; padding: 4px 0 4px 12px !important;
-     background: linear-gradient(90deg, rgba(56,189,248,.16), rgba(56,189,248,0) 70%); border-radius: 4px;}
-[data-testid="stSidebar"] h3 {color: #fbbf24 !important;}
-[data-testid="stMain"] strong {color: #f8fafc;}
-div[data-testid="stMetric"] {background: #111418; border-radius: 12px; padding: 12px 16px;
-     border: 1px solid #1f2937; border-top: 3px solid #38bdf8;}
-div[data-testid="stMetricLabel"] p {color: #fbbf24 !important; font-weight: 600;}
-div[data-testid="stMetricValue"] {font-size: 1.6rem; color: #f8fafc;}
-.stTabs [data-baseweb="tab"] p {font-weight: 600;}
-.stTabs [aria-selected="true"] p {color: #fbbf24 !important;}
-.rr-hero {background: linear-gradient(120deg,#1e3a8a 0%,#7e22ce 60%,#be185d 100%); color: white;
-     padding: 18px 24px; border-radius: 16px; margin-bottom: 14px; box-shadow: 0 0 24px rgba(126,34,206,.35);}
-.rr-hero h1 {color: #ffffff !important; margin: 0; font-size: 1.9rem; border: none !important; background: none !important;}
-.rr-hero p {margin: 4px 0 0 0; opacity: .92;}
-.rr-card {border: 1px solid #1f2937; border-radius: 14px; padding: 14px 18px; margin-bottom: 10px; background: #111418;}
-.rr-card h2 {background: none !important; border: none !important; padding-left: 0 !important;}
-.rr-win {border-left: 6px solid #22c55e;}
-.rr-pill {display:inline-block; padding: 2px 10px; border-radius: 999px; font-size: .78rem; font-weight: 600;
-     margin-right: 6px; background: rgba(56,189,248,.15); color: #38bdf8;}
-.rr-insight {border: 1px solid #1f2937; border-left: 5px solid #fbbf24; border-radius: 10px; padding: 10px 16px;
-     background: #0b0d10; margin-bottom: 12px;}
-.rr-clock {font-variant-numeric: tabular-nums; font-size: .95rem;}
-[data-testid="stImage"] img {border-radius: 10px;}
+     color: #0b3c5d !important; font-weight: 600 !important; letter-spacing: .1px;
+     border-left: 3px solid #0b3c5d; padding: 2px 0 2px 10px !important; background: none;
+     border-bottom: 1px solid #e4e7eb; border-radius: 0;}
+[data-testid="stSidebar"] h3 {color: #0b3c5d !important; font-weight: 700 !important;}
+[data-testid="stMain"] strong {color: #102a43;}
+div[data-testid="stMetric"] {background: #ffffff; border-radius: 6px; padding: 12px 16px;
+     border: 1px solid #e4e7eb; border-top: 3px solid #0b3c5d; box-shadow: 0 1px 2px rgba(16,42,67,.06);}
+div[data-testid="stMetricLabel"] p {color: #52606d !important; font-weight: 600; text-transform: uppercase;
+     font-size: .74rem !important; letter-spacing: .6px;}
+div[data-testid="stMetricValue"] {font-size: 1.55rem; color: #102a43; font-weight: 600;
+     font-variant-numeric: tabular-nums;}
+.stTabs [data-baseweb="tab"] p {font-weight: 500; color: #52606d;}
+.stTabs [aria-selected="true"] p {color: #0b3c5d !important; font-weight: 600;}
+.stTabs [data-baseweb="tab-highlight"] {background-color: #0b3c5d;}
+.rr-hero {background: #0b3c5d; color: white; padding: 26px 28px 20px 28px; border-radius: 6px; margin: 8px 0 16px 0;
+     border-bottom: 4px solid #c58b2b;}
+.rr-hero h1 {color: #ffffff !important; margin: 0; font-size: 1.75rem; font-weight: 600; letter-spacing: .2px;
+     border: none !important; background: none !important; padding: 0 !important;}
+.rr-hero p {margin: 4px 0 0 0; color: #d9e2ec;}
+.rr-card {border: 1px solid #e4e7eb; border-radius: 6px; padding: 14px 18px; margin-bottom: 10px; background: #ffffff;
+     box-shadow: 0 1px 2px rgba(16,42,67,.06);}
+.rr-card h2 {background: none !important; border: none !important; padding-left: 0 !important; color: #102a43 !important;}
+.rr-win {border-left: 5px solid #2a7f62;}
+.rr-pill {display:inline-block; padding: 2px 10px; border-radius: 4px; font-size: .74rem; font-weight: 600;
+     margin-right: 6px; background: #e8eef4; color: #0b3c5d; letter-spacing: .4px; text-transform: uppercase;}
+.rr-insight {border: 1px solid #e4e7eb; border-left: 4px solid #0b3c5d; border-radius: 6px; padding: 10px 16px;
+     background: #f7f8fa; margin-bottom: 12px; color: #1f2933;}
+.rr-clock {font-variant-numeric: tabular-nums; font-size: .92rem; color: #1f2933;}
+[data-testid="stImage"] img {border-radius: 4px; border: 1px solid #e4e7eb;}
+[data-testid="stDataFrame"] {border: 1px solid #e4e7eb; border-radius: 4px;}
 </style>
 """
 
-# Plotly: one black template for every chart in the app
-pio.templates["routeranker_dark"] = go.layout.Template(pio.templates["plotly_dark"])
-pio.templates["routeranker_dark"].layout.update(
-    paper_bgcolor=BG, plot_bgcolor="#07090c", font=dict(color="#e5e7eb"),
-    title=dict(font=dict(color=HEAD, size=16)), colorway=SEQ,
-    xaxis=dict(gridcolor="#1f2937", zerolinecolor="#1f2937"), yaxis=dict(gridcolor="#1f2937", zerolinecolor="#1f2937"),
-    legend=dict(bgcolor="rgba(0,0,0,0)"))
-pio.templates.default = "routeranker_dark"
-MAP_STYLE = "carto-darkmatter"
+# Plotly: one formal white template for every chart (thin light grids, navy titles, muted palette)
+pio.templates["routeranker_official"] = go.layout.Template(pio.templates["plotly_white"])
+pio.templates["routeranker_official"].layout.update(
+    paper_bgcolor=BG, plot_bgcolor=BG, font=dict(family=FONT, color=INK, size=12),
+    title=dict(font=dict(family=FONT, color=HEAD, size=15), x=0.0, xanchor="left"), colorway=SEQ,
+    xaxis=dict(gridcolor="#eef1f4", zerolinecolor=LINE, linecolor="#cbd2d9", ticks="outside", tickcolor="#cbd2d9",
+               title_font=dict(color=MUTED), tickfont=dict(color=MUTED)),
+    yaxis=dict(gridcolor="#eef1f4", zerolinecolor=LINE, linecolor="#cbd2d9", title_font=dict(color=MUTED),
+               tickfont=dict(color=MUTED)),
+    legend=dict(bgcolor="rgba(255,255,255,0)", font=dict(color=INK)),
+    hoverlabel=dict(bgcolor="#ffffff", bordercolor="#cbd2d9", font=dict(family=FONT, color=INK)),
+    polar=dict(bgcolor=BG, radialaxis=dict(gridcolor=LINE, linecolor=LINE), angularaxis=dict(gridcolor=LINE)))
+pio.templates.default = "routeranker_official"
+MAP_STYLE = "carto-positron"
 
 
 def chart(container, fig, **kwargs):
-    """Render a Plotly figure with the app's black template (not Streamlit's theme override)."""
+    """Render a Plotly figure with the app's official white template (not Streamlit's theme override)."""
     kwargs.setdefault("theme", None)
     return container.plotly_chart(fig, **kwargs)
 
@@ -207,7 +225,7 @@ def route_map(svc: RouteRankerService, color_by: dict[str, str] | None = None, h
                                     name=str(cat), text=texts, hoverinfo="text"))
     fig.update_layout(map=dict(style=MAP_STYLE, center=dict(lat=40.70, lon=-73.93), zoom=9.6),
                       height=height, margin=dict(l=0, r=0, t=0, b=0), legend_title_text=legend_title,
-                      legend=dict(bgcolor="rgba(0,0,0,.6)", font=dict(size=10, color="#e5e7eb")))
+                      legend=dict(bgcolor="rgba(255,255,255,.85)", font=dict(size=10, color="#1f2933")))
     return fig
 
 
@@ -373,7 +391,7 @@ def page_best_route():
                               title="Percentile profile - top 5 (higher is better)")
             c1, c2 = st.columns([1, 1.2])
             chart(c1, fig, width="stretch")
-            bar = px.bar(show, x="score", y="route_id", orientation="h", color="score", color_continuous_scale="Viridis",
+            bar = px.bar(show, x="score", y="route_id", orientation="h", color="score", color_continuous_scale="Blues",
                          hover_data=["route_long_name", "riders", "productivity", "speed", "reliability"],
                          title="RouteRank score")
             chart(c2, bar.update_layout(yaxis=dict(autorange="reversed"), height=420), width="stretch")
@@ -554,7 +572,7 @@ def page_route_comparison():
     cls = h.dropna(subset=["perf_class"]).groupby(["route_id", "perf_class"]).size().reset_index(name="n")
     cls["share"] = cls["n"] / cls.groupby("route_id")["n"].transform("sum")
     chart(c2, px.bar(cls, x="route_id", y="share", color="perf_class",
-                           color_discrete_map={"Underutilized": "#94a3b8", "Balanced": "#22c55e", "Overcrowded": "#ef4444"},
+                           color_discrete_map={"Underutilized": "#9aa5b1", "Balanced": "#2a7f62", "Overcrowded": "#ef4444"},
                            title="Share of service hours by performance class"), width="stretch")
 
 
@@ -649,7 +667,7 @@ def page_eda_insights():
         sub = h[h["day_type"] == dt]
         mat = sub.pivot_table(index="route_id", columns="hour", values="ridership", aggfunc="mean")
         mat = mat.loc[mat.sum(axis=1).nlargest(top).index]
-        chart(st, px.imshow(mat, aspect="auto", color_continuous_scale="YlOrRd", height=24 * top + 120,
+        chart(st, px.imshow(mat, aspect="auto", color_continuous_scale="Blues", height=24 * top + 120,
                                   title=f"Route density heatmap ({dt})"), width="stretch")
     with tabs[2]:
         smp = h.dropna(subset=["occupancy"]).sample(min(200000, len(h)), random_state=1)
@@ -733,8 +751,8 @@ def page_scenario_simulator():
                 f"{s['revenue_hours_sim'].sum() - s['revenue_hours'].sum():+,.0f}", delta_color="inverse")
 
     hr = s.groupby("hour")[["occupancy", "occupancy_sim"]].mean().reset_index()
-    fig = go.Figure([go.Scatter(x=hr["hour"], y=hr["occupancy"], name="Current", line=dict(color="#64748b", width=3)),
-                     go.Scatter(x=hr["hour"], y=hr["occupancy_sim"], name="Simulated", line=dict(color="#f97316", width=3))])
+    fig = go.Figure([go.Scatter(x=hr["hour"], y=hr["occupancy"], name="Current", line=dict(color="#9aa5b1", width=3)),
+                     go.Scatter(x=hr["hour"], y=hr["occupancy_sim"], name="Simulated", line=dict(color="#c58b2b", width=3))])
     fig.add_hline(y=.85, line_dash="dash", line_color="red", annotation_text="overcrowded")
     fig.add_hline(y=.25, line_dash="dash", line_color="gray", annotation_text="underutilised")
     fig.update_layout(title="Current vs simulated mean occupancy by hour", height=380)
@@ -781,8 +799,8 @@ def page_recommendations():
     chart(c1, px.pie(acts.value_counts().reset_index(), names="action", values="count", hole=.5,
                            title="Recommended actions"), width="stretch")
     hr = opt[opt["trips"] > 0].groupby("hour")[["trips", "trips_opt"]].sum().reset_index()
-    fig = go.Figure([go.Bar(x=hr["hour"], y=hr["trips"], name="Current schedule", marker_color="#94a3b8"),
-                     go.Bar(x=hr["hour"], y=hr["trips_opt"], name="Optimised", marker_color="#2563eb")])
+    fig = go.Figure([go.Bar(x=hr["hour"], y=hr["trips"], name="Current schedule", marker_color="#9aa5b1"),
+                     go.Bar(x=hr["hour"], y=hr["trips_opt"], name="Optimised", marker_color="#0b3c5d")])
     chart(c2, fig.update_layout(title="Network trips per hour: current vs optimised", barmode="group"),
                     width="stretch")
 
@@ -935,7 +953,7 @@ def page_data_coverage():
     h = svc.history
     cov = h.groupby(["route_id", pd.Grouper(key="date", freq="W")])["ridership"].apply(lambda s: (s > 0).mean()).reset_index()
     mat = cov.pivot(index="route_id", columns="date", values="ridership")
-    chart(st, px.imshow(mat, aspect="auto", color_continuous_scale="Greens", height=900,
+    chart(st, px.imshow(mat, aspect="auto", color_continuous_scale="Blues", height=900,
                               title="Share of hours with recorded boardings (route x week)"), width="stretch")
     b = svc.route_info.groupby(["borough", "route_type"]).size().reset_index(name="routes")
     chart(st, px.bar(b, x="borough", y="routes", color="route_type", title="Routes by borough and type"),
@@ -1166,7 +1184,7 @@ def page_ridership_insights():
         hmin = A["holidays"].loc[A["holidays"]["impact_pct"].idxmin()]
         lines.append(f"Largest holiday dip: **{hmin['date']:%d %b %Y}** at **{hmin['impact_pct']:+.0f}%** vs a "
                      f"typical {hmin['day']}.")
-    st.markdown("<div class='rr-insight'><b style='color:#fbbf24'>💡 Key insights</b><ul>" +
+    st.markdown("<div class='rr-insight'><b style='color:#0b3c5d'>💡 Key insights</b><ul>" +
                 "".join(f"<li>{_md_bold(x)}</li>" for x in lines) + "</ul></div>", unsafe_allow_html=True)
 
     tabs = st.tabs(["📈 Trends", "🕒 Time patterns", "🗺️ Boroughs & route types", "🚌 Routes",
@@ -1174,11 +1192,11 @@ def page_ridership_insights():
     with tabs[0]:
         st.subheader("Daily ridership trend")
         f = go.Figure()
-        f.add_bar(x=d["date"], y=d["ridership"], name="Daily boardings", marker_color="#1e3a8a", opacity=.85)
-        f.add_scatter(x=d["date"], y=d["7-day average"], name="7-day average", line=dict(color="#fbbf24", width=3))
+        f.add_bar(x=d["date"], y=d["ridership"], name="Daily boardings", marker_color="#9fb3c8", opacity=.85)
+        f.add_scatter(x=d["date"], y=d["7-day average"], name="7-day average", line=dict(color="#c58b2b", width=3))
         hol = d[d["is_holiday"] == 1]
         f.add_scatter(x=hol["date"], y=hol["ridership"], mode="markers", name="Public holiday",
-                      marker=dict(color="#f43f5e", size=10, symbol="star"))
+                      marker=dict(color="#b3261e", size=10, symbol="star"))
         chart(st, f.update_layout(height=420, hovermode="x unified", legend=dict(orientation="h", y=1.08)),
               width="stretch")
         c1, c2 = st.columns(2)
@@ -1186,7 +1204,7 @@ def page_ridership_insights():
             st.subheader("Monthly average per day")
             m = A["monthly"]
             fm = px.bar(m, x="month", y="avg_daily", text=m["mom_pct"].map(lambda v: "" if pd.isna(v) else f"{v:+.1f}%"),
-                        color="avg_daily", color_continuous_scale="Turbo", labels={"avg_daily": "boardings/day"})
+                        color="avg_daily", color_continuous_scale="Blues", labels={"avg_daily": "boardings/day"})
             chart(st, fm.update_traces(textposition="outside").update_layout(height=380, coloraxis_showscale=False),
                   width="stretch")
         with c2:
@@ -1198,7 +1216,7 @@ def page_ridership_insights():
                                previous_year=yoy["last_year"].rolling(7, min_periods=1).mean())
                 fy = px.line(y, x="date", y=["this_year", "previous_year"],
                              labels={"value": "boardings/day (7-day avg)", "variable": ""},
-                             color_discrete_sequence=["#38bdf8", "#94a3b8"])
+                             color_discrete_sequence=["#0b3c5d", "#9aa5b1"])
                 chart(st, fy.update_layout(height=380, legend=dict(orientation="h", y=1.1)), width="stretch")
         st.subheader("Day-of-week distribution")
         chart(st, px.box(d, x="day", y="ridership", color="day", category_orders={"day": DOW_NAMES}, points="all")
@@ -1206,11 +1224,11 @@ def page_ridership_insights():
     with tabs[1]:
         st.subheader("Average hourly ridership by day type")
         fh = px.line(hp, x="hour", y="avg_boardings", color="day_type", markers=True,
-                     color_discrete_map={"Weekday": "#38bdf8", "Saturday": "#fbbf24", "Sunday": "#22c55e"},
+                     color_discrete_map={"Weekday": "#0b3c5d", "Saturday": "#c58b2b", "Sunday": "#2a7f62"},
                      labels={"hour": "Hour (New York local)", "avg_boardings": "avg boardings"})
         chart(st, fh.update_layout(height=380, xaxis=dict(dtick=2)), width="stretch")
         st.subheader("Hour x weekday heatmap")
-        chart(st, px.imshow(A["heat"], aspect="auto", color_continuous_scale="Inferno",
+        chart(st, px.imshow(A["heat"], aspect="auto", color_continuous_scale="Blues",
                             labels=dict(x="Hour", y="", color="avg boardings")).update_layout(height=360),
               width="stretch")
         c1, c2 = st.columns(2)
@@ -1218,13 +1236,13 @@ def page_ridership_insights():
             st.subheader("Calendar heatmap")
             cal = d.assign(week=d["date"] - pd.to_timedelta(d["dow"], unit="D"))
             pv = cal.pivot_table(index="day", columns="week", values="ridership").reindex(DOW_NAMES)
-            chart(st, px.imshow(pv, aspect="auto", color_continuous_scale="Viridis",
+            chart(st, px.imshow(pv, aspect="auto", color_continuous_scale="Blues",
                                 labels=dict(x="Week starting", y="", color="boardings")).update_layout(height=340),
                   width="stretch")
         with c2:
             st.subheader("Transfer share by hour")
             chart(st, px.area(A["transfer_hour"], x="hour", y="rate", labels={"rate": "transfers / boardings"},
-                              color_discrete_sequence=["#a855f7"]).update_layout(height=340, yaxis_tickformat=".0%"),
+                              color_discrete_sequence=["#5b6c8f"]).update_layout(height=340, yaxis_tickformat=".0%"),
                   width="stretch")
     with tabs[2]:
         c1, c2 = st.columns([1.5, 1])
@@ -1254,12 +1272,12 @@ def page_ridership_insights():
             st.subheader("Biggest movers (last 28 vs previous 28 days)")
             mvs = pd.concat([mv.head(n // 2), mv.tail(n - n // 2)]).drop_duplicates("route_id")
             fmv = px.bar(mvs, x="change_pct", y="route_id", orientation="h",
-                         color=mvs["change_pct"] > 0, color_discrete_map={True: "#22c55e", False: "#f43f5e"},
+                         color=mvs["change_pct"] > 0, color_discrete_map={True: "#2a7f62", False: "#b3261e"},
                          labels={"change_pct": "% change", "color": "growing"})
             chart(st, fmv.update_layout(height=520, showlegend=False), width="stretch")
         st.subheader("Ridership treemap (borough → route)")
         chart(st, px.treemap(rt, path=["borough", "route_id"], values="ridership", color="avg_daily",
-                             color_continuous_scale="Turbo").update_layout(height=520, margin=dict(t=30, l=0, r=0, b=0)),
+                             color_continuous_scale="Blues").update_layout(height=520, margin=dict(t=30, l=0, r=0, b=0)),
               width="stretch")
         st.dataframe(rt.head(60), hide_index=True, width="stretch",
                      column_config={"ridership": st.column_config.NumberColumn("boardings", format="%d"),
@@ -1293,20 +1311,20 @@ def page_ridership_insights():
         st.subheader(f"{rid}: daily ridership")
         rd["7-day average"] = rd["ridership"].rolling(7, min_periods=1).mean()
         chart(st, px.line(rd, x="date", y=["ridership", "7-day average"],
-                          color_discrete_sequence=["#1e40af", "#fbbf24"]).update_layout(height=360), width="stretch")
+                          color_discrete_sequence=["#9fb3c8", "#c58b2b"]).update_layout(height=360), width="stretch")
         c1, c2 = st.columns(2)
         with c1:
             st.subheader("Hourly profile by day type")
             rp = r.groupby(["day_type", "hour"])["ridership"].mean().reset_index()
             chart(st, px.line(rp, x="hour", y="ridership", color="day_type", markers=True,
-                              color_discrete_map={"Weekday": "#38bdf8", "Saturday": "#fbbf24", "Sunday": "#22c55e"})
+                              color_discrete_map={"Weekday": "#0b3c5d", "Saturday": "#c58b2b", "Sunday": "#2a7f62"})
                   .update_layout(height=360), width="stretch")
         with c2:
             st.subheader("Average day of week")
             rw = r.groupby(["date", "dow"])["ridership"].sum().reset_index().groupby("dow")["ridership"].mean()
             rw.index = rw.index.map(dict(enumerate(DOW_NAMES)))
             chart(st, px.bar(rw.reset_index(), x="dow", y="ridership", color="ridership",
-                             color_continuous_scale="Teal").update_layout(height=360, coloraxis_showscale=False),
+                             color_continuous_scale="Blues").update_layout(height=360, coloraxis_showscale=False),
                   width="stretch")
 
 

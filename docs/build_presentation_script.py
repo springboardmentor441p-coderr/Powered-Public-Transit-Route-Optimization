@@ -269,7 +269,7 @@ table(["Layer", "Where", "Responsibility"], [
     ["Models", "backend/main.py §6-7", "K-Means, DBSCAN, Random Forest & XGBoost classifier / forecaster"],
     ["Service", "backend/main.py §8-10", "optimisation, simulation, RouteRankerService, GTFS analyser"],
     ["Pipeline & API", "backend/main.py §11-14", "diagrams, training pipeline, FastAPI, command line"],
-    ["Frontend", "frontend/main.py", "12 Streamlit pages, black theme, IST clock"],
+    ["Frontend", "frontend/main.py", "12 Streamlit pages, official white theme, IST clock"],
 ], [3.2, 3.8, 10.0])
 story.append(PageBreak())
 
@@ -604,9 +604,9 @@ story.append(PageBreak())
 
 # ------------------------------------------------------------------------------------------ 9 UI/UX
 section(9, "UI / UX Design", 1.5)
-say("""For the user experience I focused on clarity and consistency. The whole app uses a **black background**
-with **highlighted amber section headings** and blue accents, so the important information stands out. Every page
-starts with a gradient header and a row of metric tiles, and details are placed in tabs and expanders - so
+say("""For the user experience I focused on clarity and consistency. The whole app uses an **official white theme**
+with a single **navy accent**, a professional typeface and navy section headings, so it reads like a formal report.
+Every page starts with a navy header and a row of metric tiles, and details are placed in tabs and expanders - so
 the user sees the summary first and can dig deeper.
 
 Colours have fixed meanings everywhere: **grey is underutilised, green is balanced and red is overcrowded**. All
@@ -614,10 +614,12 @@ charts are interactive, and **time is always shown in IST** with the matching Ne
 the sidebar.""",
     show="Any page - point out headings, tiles, tabs and the IST clock.")
 bullets([
-    "**Black theme:** Streamlit dark base, background #000000, panels #111418; one shared black Plotly template "
-    "for every chart; dark CARTO basemap for maps.",
-    "**Highlighted headings:** amber text (#fbbf24) with a blue left bar and soft gradient band; metric labels in "
-    "amber; metric tiles with a blue top border.",
+    "**Official white theme:** white background (#ffffff), light-grey sidebar and panels (#f7f8fa), navy accent "
+    "(#0b3c5d) with a gold rule under page headers; IBM Plex Sans typography.",
+    "**Headings & tiles:** navy section headings with a thin left and bottom rule; metric tiles with a navy top "
+    "border, small upper-case labels and tabular numbers.",
+    "**Charts & maps:** one report-style Plotly template (white canvas, light gridlines, muted 8-colour palette, "
+    "blue sequential scales); light CARTO basemap for maps.",
     "**Progressive disclosure:** KPIs first → tabs → expanders → tables with progress-bar columns.",
     "**Consistent semantics:** class colours fixed app-wide; data-gap days detected and labelled, not hidden.",
     "**IST everywhere:** date/time pickers in IST, forecast timestamps in IST, hover labels with IST times.",
@@ -626,7 +628,7 @@ bullets([
 func_table([f for f in helpers if f[0].startswith(("setup_page", "chart", "fmt_ist", "ist_clock", "date_hour",
                                                    "weight_picker", "route_map", "_md_bold"))],
            "UI functions - frontend/main.py")
-img("reports/figures/screens/ridership_insights.png", "Figure 9.1 - Ridership Insights page (black theme)", 16, 10)
+img("reports/figures/screens/ridership_insights.png", "Figure 9.1 - Ridership Insights page (official white theme)", 16, 10)
 story.append(PageBreak())
 
 # ------------------------------------------------------------------------------------------ 10 DASHBOARD
@@ -648,7 +650,7 @@ waiting time falls - and I can see the cost in bus-hours.
 **Finally**, **Historical Replay** shows how the network moved hour by hour on any past day.""",
     show="Live app: Network Overview → Best Route → Ridership Insights → Scenario Simulator → Historical Replay.")
 table(["Visualisation", "Type", "Where"], [
-    ["Route network map", "Plotly MapLibre lines (dark basemap)", "Network Overview, Best Route, Comparison"],
+    ["Route network map", "Plotly MapLibre lines (light basemap)", "Network Overview, Best Route, Comparison"],
     ["Animated replay map", "scatter map with hourly animation frames", "Historical Replay"],
     ["Daily trend / YoY", "bars + 7-day line, holiday markers; dual line", "Ridership Insights"],
     ["Heatmaps", "route x hour, hour x weekday, calendar, correlation", "EDA / Ridership Insights"],
