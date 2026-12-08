@@ -1,0 +1,4637 @@
+{
+  "capability_level": "gtfs_plus_hourly",
+  "dataset_summary": {
+    "routes": 307,
+    "routes_with_trips": 41,
+    "stops": 1823,
+    "scheduled_trips_weekday": 8575,
+    "observed_rows": 21672,
+    "matched_routes": 43,
+    "avg_hourly_ridership": 248.86,
+    "observed_coverage_pct": 100.0,
+    "latest_observation": "2026-10-28T23:00:00-04:00",
+    "earliest_observation": "2026-10-08T00:00:00-04:00",
+    "total_observed_ridership": 5393356.0,
+    "total_observed_transfers": 1284021.0
+  },
+  "ridership_quality": {
+    "file_path": "./data/raw/mta_manhattan_hourly_ridership.csv",
+    "sha256": "141397b57cef536ccdb0843557eca1943b051248ed57f627f84d4b9a6d6def8e",
+    "timezone": "America/New_York",
+    "raw_row_count": 46368,
+    "raw_missing_values": {
+      "transit_timestamp": 0,
+      "bus_route": 0,
+      "payment_method": 0,
+      "ridership": 0,
+      "transfers": 0,
+      "fare_class_category": 0
+    },
+    "exact_duplicates_removed": 0,
+    "quarantined_row_count": 0,
+    "quarantine_breakdown": {
+      "invalid_timestamp": 0,
+      "missing_bus_route": 0,
+      "invalid_numeric_ridership": 0,
+      "negative_ridership": 0,
+      "negative_transfers": 0
+    },
+    "quarantine_samples": [],
+    "aggregated_route_hour_rows": 23184,
+    "matched_route_hour_rows": 21672,
+    "matched_route_count": 43,
+    "route_matching_summary": {
+      "exact_matched_routes": 43,
+      "normalized_matched_routes": [],
+      "ambiguous_routes": {},
+      "unmatched_route_count": 3
+    },
+    "unmatched_bus_routes": [
+      {
+        "bus_route": "M14A",
+        "route_hour_rows": 504,
+        "total_ridership": 0.0,
+        "total_transfers": 0.0,
+        "is_zero_only": true,
+        "status_code": "superseded_non_sbs_zero_only",
+        "candidate_gtfs_counterpart": "M14A+",
+        "diagnosis": "Legacy non-SBS designation with 0 observed boardings; active corridor is tracked separately under M14A+/M14A-SBS."
+      },
+      {
+        "bus_route": "M14D",
+        "route_hour_rows": 504,
+        "total_ridership": 0.0,
+        "total_transfers": 0.0,
+        "is_zero_only": true,
+        "status_code": "superseded_non_sbs_zero_only",
+        "candidate_gtfs_counterpart": "M14D+",
+        "diagnosis": "Legacy non-SBS designation with 0 observed boardings; active corridor is tracked separately under M14D+/M14D-SBS."
+      },
+      {
+        "bus_route": "M99",
+        "route_hour_rows": 504,
+        "total_ridership": 0.0,
+        "total_transfers": 0.0,
+        "is_zero_only": true,
+        "status_code": "unscheduled_zero_only_code",
+        "candidate_gtfs_counterpart": null,
+        "diagnosis": "Zero-only placeholder/non-revenue route identifier absent from active GTFS routes.txt."
+      }
+    ],
+    "genuine_zero_observations": 2963,
+    "total_missing_route_hour_gaps": 0,
+    "observed_coverage_pct": 100.0,
+    "observation_window": {
+      "start": "2026-10-08T00:00:00-04:00",
+      "end": "2026-10-28T23:00:00-04:00"
+    }
+  },
+  "hourly_pattern": [
+    {
+      "hour": 0,
+      "mean_ridership": 30.33,
+      "total_ridership": 27385.0,
+      "total_transfers": 5273.0,
+      "observations": 903
+    },
+    {
+      "hour": 1,
+      "mean_ridership": 10.33,
+      "total_ridership": 9326.0,
+      "total_transfers": 1906.0,
+      "observations": 903
+    },
+    {
+      "hour": 2,
+      "mean_ridership": 4.23,
+      "total_ridership": 3816.0,
+      "total_transfers": 828.0,
+      "observations": 903
+    },
+    {
+      "hour": 3,
+      "mean_ridership": 3.59,
+      "total_ridership": 3241.0,
+      "total_transfers": 886.0,
+      "observations": 903
+    },
+    {
+      "hour": 4,
+      "mean_ridership": 10.6,
+      "total_ridership": 9574.0,
+      "total_transfers": 2098.0,
+      "observations": 903
+    },
+    {
+      "hour": 5,
+      "mean_ridership": 45.05,
+      "total_ridership": 40684.0,
+      "total_transfers": 11770.0,
+      "observations": 903
+    },
+    {
+      "hour": 6,
+      "mean_ridership": 163.3,
+      "total_ridership": 147456.0,
+      "total_transfers": 42196.0,
+      "observations": 903
+    },
+    {
+      "hour": 7,
+      "mean_ridership": 415.39,
+      "total_ridership": 375095.0,
+      "total_transfers": 92072.0,
+      "observations": 903
+    },
+    {
+      "hour": 8,
+      "mean_ridership": 485.68,
+      "total_ridership": 438571.0,
+      "total_transfers": 117462.0,
+      "observations": 903
+    },
+    {
+      "hour": 9,
+      "mean_ridership": 351.73,
+      "total_ridership": 317608.0,
+      "total_transfers": 87992.0,
+      "observations": 903
+    },
+    {
+      "hour": 10,
+      "mean_ridership": 307.84,
+      "total_ridership": 277983.0,
+      "total_transfers": 70598.0,
+      "observations": 903
+    },
+    {
+      "hour": 11,
+      "mean_ridership": 316.11,
+      "total_ridership": 285445.0,
+      "total_transfers": 67421.0,
+      "observations": 903
+    },
+    {
+      "hour": 12,
+      "mean_ridership": 353.15,
+      "total_ridership": 318890.0,
+      "total_transfers": 74130.0,
+      "observations": 903
+    },
+    {
+      "hour": 13,
+      "mean_ridership": 376.19,
+      "total_ridership": 339701.0,
+      "total_transfers": 82767.0,
+      "observations": 903
+    },
+    {
+      "hour": 14,
+      "mean_ridership": 430.82,
+      "total_ridership": 389032.0,
+      "total_transfers": 93174.0,
+      "observations": 903
+    },
+    {
+      "hour": 15,
+      "mean_ridership": 488.47,
+      "total_ridership": 441084.0,
+      "total_transfers": 98098.0,
+      "observations": 903
+    },
+    {
+      "hour": 16,
+      "mean_ridership": 503.13,
+      "total_ridership": 454329.0,
+      "total_transfers": 96178.0,
+      "observations": 903
+    },
+    {
+      "hour": 17,
+      "mean_ridership": 523.58,
+      "total_ridership": 472792.0,
+      "total_transfers": 103936.0,
+      "observations": 903
+    },
+    {
+      "hour": 18,
+      "mean_ridership": 412.08,
+      "total_ridership": 372105.0,
+      "total_transfers": 90626.0,
+      "observations": 903
+    },
+    {
+      "hour": 19,
+      "mean_ridership": 270.21,
+      "total_ridership": 243997.0,
+      "total_transfers": 57756.0,
+      "observations": 903
+    },
+    {
+      "hour": 20,
+      "mean_ridership": 180.16,
+      "total_ridership": 162685.0,
+      "total_transfers": 34110.0,
+      "observations": 903
+    },
+    {
+      "hour": 21,
+      "mean_ridership": 134.45,
+      "total_ridership": 121410.0,
+      "total_transfers": 23952.0,
+      "observations": 903
+    },
+    {
+      "hour": 22,
+      "mean_ridership": 95.73,
+      "total_ridership": 86448.0,
+      "total_transfers": 18053.0,
+      "observations": 903
+    },
+    {
+      "hour": 23,
+      "mean_ridership": 60.57,
+      "total_ridership": 54699.0,
+      "total_transfers": 10739.0,
+      "observations": 903
+    }
+  ],
+  "peak_hours": [
+    {
+      "hour": 17,
+      "mean_ridership": 523.58,
+      "total_ridership": 472792.0,
+      "total_transfers": 103936.0,
+      "observations": 903
+    },
+    {
+      "hour": 16,
+      "mean_ridership": 503.13,
+      "total_ridership": 454329.0,
+      "total_transfers": 96178.0,
+      "observations": 903
+    },
+    {
+      "hour": 15,
+      "mean_ridership": 488.47,
+      "total_ridership": 441084.0,
+      "total_transfers": 98098.0,
+      "observations": 903
+    },
+    {
+      "hour": 8,
+      "mean_ridership": 485.68,
+      "total_ridership": 438571.0,
+      "total_transfers": 117462.0,
+      "observations": 903
+    },
+    {
+      "hour": 14,
+      "mean_ridership": 430.82,
+      "total_ridership": 389032.0,
+      "total_transfers": 93174.0,
+      "observations": 903
+    }
+  ],
+  "day_hour_heatmap": {
+    "days": [
+      "Mon",
+      "Tue",
+      "Wed",
+      "Thu",
+      "Fri",
+      "Sat",
+      "Sun"
+    ],
+    "hours": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23
+    ],
+    "z": [
+      [
+        17.08,
+        5.47,
+        2.57,
+        2.94,
+        11.25,
+        51.74,
+        184.8,
+        457.79,
+        539.41,
+        367.26,
+        298.29,
+        297.83,
+        323.6,
+        357.91,
+        416.96,
+        488.2,
+        523.66,
+        553.79,
+        424.2,
+        259.53,
+        167.19,
+        121.34,
+        80.4,
+        50.36
+      ],
+      [
+        24.05,
+        7.09,
+        3.07,
+        3.19,
+        13.67,
+        59.85,
+        221.19,
+        575.26,
+        671.57,
+        437.0,
+        333.88,
+        325.43,
+        347.94,
+        374.32,
+        455.67,
+        544.05,
+        570.73,
+        636.75,
+        480.81,
+        294.29,
+        188.65,
+        136.79,
+        98.08,
+        56.24
+      ],
+      [
+        25.41,
+        7.24,
+        3.13,
+        3.35,
+        13.12,
+        59.29,
+        226.37,
+        592.23,
+        687.63,
+        437.39,
+        338.03,
+        329.57,
+        366.26,
+        383.22,
+        455.86,
+        544.11,
+        563.43,
+        624.16,
+        471.43,
+        294.35,
+        194.4,
+        144.66,
+        97.01,
+        57.61
+      ],
+      [
+        26.62,
+        7.13,
+        3.16,
+        3.71,
+        12.47,
+        59.44,
+        220.77,
+        583.29,
+        660.55,
+        430.74,
+        340.83,
+        328.48,
+        358.71,
+        384.26,
+        464.83,
+        549.4,
+        580.22,
+        619.73,
+        473.8,
+        298.11,
+        201.62,
+        145.3,
+        102.91,
+        63.05
+      ],
+      [
+        30.43,
+        8.65,
+        3.48,
+        3.5,
+        11.84,
+        54.43,
+        198.59,
+        519.67,
+        555.59,
+        376.08,
+        323.26,
+        324.91,
+        368.93,
+        399.05,
+        477.69,
+        544.22,
+        543.67,
+        540.27,
+        440.47,
+        296.93,
+        198.33,
+        154.58,
+        116.77,
+        74.94
+      ],
+      [
+        46.11,
+        18.19,
+        7.16,
+        4.32,
+        6.37,
+        18.05,
+        53.12,
+        103.96,
+        164.91,
+        232.71,
+        278.05,
+        323.18,
+        376.5,
+        386.12,
+        400.49,
+        414.77,
+        410.22,
+        382.48,
+        339.19,
+        265.16,
+        185.88,
+        146.1,
+        110.26,
+        81.74
+      ],
+      [
+        42.59,
+        18.53,
+        7.02,
+        4.12,
+        5.5,
+        12.57,
+        38.23,
+        75.51,
+        120.11,
+        180.9,
+        242.57,
+        283.35,
+        330.08,
+        348.46,
+        344.25,
+        334.5,
+        329.99,
+        307.88,
+        254.64,
+        183.09,
+        125.05,
+        92.39,
+        64.72,
+        40.09
+      ]
+    ]
+  },
+  "daily_trend": [
+    {
+      "date": "2026-10-08",
+      "total_ridership": 298828.0,
+      "total_transfers": 76718.0,
+      "active_routes": 43,
+      "observations": 1032
+    },
+    {
+      "date": "2026-10-09",
+      "total_ridership": 286049.0,
+      "total_transfers": 73190.0,
+      "active_routes": 43,
+      "observations": 1032
+    },
+    {
+      "date": "2026-10-10",
+      "total_ridership": 203421.0,
+      "total_transfers": 45920.0,
+      "active_routes": 43,
+      "observations": 1032
+    },
+    {
+      "date": "2026-10-11",
+      "total_ridership": 148312.0,
+      "total_transfers": 33028.0,
+      "active_routes": 43,
+      "observations": 1032
+    },
+    {
+      "date": "2026-10-12",
+      "total_ridership": 209961.0,
+      "total_transfers": 52784.0,
+      "active_routes": 43,
+      "observations": 1032
+    },
+    {
+      "date": "2026-10-13",
+      "total_ridership": 293065.0,
+      "total_transfers": 74911.0,
+      "active_routes": 43,
+      "observations": 1032
+    },
+    {
+      "date": "2026-10-14",
+      "total_ridership": 294575.0,
+      "total_transfers": 75328.0,
+      "active_routes": 43,
+      "observations": 1032
+    },
+    {
+      "date": "2026-10-15",
+      "total_ridership": 296173.0,
+      "total_transfers": 76313.0,
+      "active_routes": 43,
+      "observations": 1032
+    },
+    {
+      "date": "2026-10-16",
+      "total_ridership": 279810.0,
+      "total_transfers": 71808.0,
+      "active_routes": 43,
+      "observations": 1032
+    },
+    {
+      "date": "2026-10-17",
+      "total_ridership": 200655.0,
+      "total_transfers": 46366.0,
+      "active_routes": 43,
+      "observations": 1032
+    },
+    {
+      "date": "2026-10-18",
+      "total_ridership": 166663.0,
+      "total_transfers": 36661.0,
+      "active_routes": 43,
+      "observations": 1032
+    },
+    {
+      "date": "2026-10-19",
+      "total_ridership": 280809.0,
+      "total_transfers": 72697.0,
+      "active_routes": 43,
+      "observations": 1032
+    },
+    {
+      "date": "2026-10-20",
+      "total_ridership": 295611.0,
+      "total_transfers": 65289.0,
+      "active_routes": 43,
+      "observations": 1032
+    },
+    {
+      "date": "2026-10-21",
+      "total_ridership": 296372.0,
+      "total_transfers": 57148.0,
+      "active_routes": 43,
+      "observations": 1032
+    },
+    {
+      "date": "2026-10-22",
+      "total_ridership": 297565.0,
+      "total_transfers": 76905.0,
+      "active_routes": 43,
+      "observations": 1032
+    },
+    {
+      "date": "2026-10-23",
+      "total_ridership": 281192.0,
+      "total_transfers": 63050.0,
+      "active_routes": 43,
+      "observations": 1032
+    },
+    {
+      "date": "2026-10-24",
+      "total_ridership": 209323.0,
+      "total_transfers": 18854.0,
+      "active_routes": 43,
+      "observations": 1032
+    },
+    {
+      "date": "2026-10-25",
+      "total_ridership": 173434.0,
+      "total_transfers": 38152.0,
+      "active_routes": 43,
+      "observations": 1032
+    },
+    {
+      "date": "2026-10-26",
+      "total_ridership": 283691.0,
+      "total_transfers": 73639.0,
+      "active_routes": 43,
+      "observations": 1032
+    },
+    {
+      "date": "2026-10-27",
+      "total_ridership": 296208.0,
+      "total_transfers": 76727.0,
+      "active_routes": 43,
+      "observations": 1032
+    },
+    {
+      "date": "2026-10-28",
+      "total_ridership": 301639.0,
+      "total_transfers": 78533.0,
+      "active_routes": 43,
+      "observations": 1032
+    }
+  ],
+  "route_demand_summary": [
+    {
+      "route_id": "MTA NYCT::M15+",
+      "route_short_name": "M15-SBS",
+      "total_ridership": 476137.0,
+      "mean_hourly_ridership": 944.72,
+      "std_hourly_ridership": 852.82,
+      "max_hourly_ridership": 3557.0,
+      "observations": 504,
+      "zero_hours": 83,
+      "scheduled_trips_weekday": 340
+    },
+    {
+      "route_id": "MTA NYCT::M15",
+      "route_short_name": "M15",
+      "total_ridership": 302645.0,
+      "mean_hourly_ridership": 600.49,
+      "std_hourly_ridership": 365.5,
+      "max_hourly_ridership": 1430.0,
+      "observations": 504,
+      "zero_hours": 0,
+      "scheduled_trips_weekday": 264
+    },
+    {
+      "route_id": "MTA NYCT::M86+",
+      "route_short_name": "M86-SBS",
+      "total_ridership": 274242.0,
+      "mean_hourly_ridership": 544.13,
+      "std_hourly_ridership": 473.37,
+      "max_hourly_ridership": 1617.0,
+      "observations": 504,
+      "zero_hours": 1,
+      "scheduled_trips_weekday": 404
+    },
+    {
+      "route_id": "MTA NYCT::M101",
+      "route_short_name": "M101",
+      "total_ridership": 260606.0,
+      "mean_hourly_ridership": 517.08,
+      "std_hourly_ridership": 374.61,
+      "max_hourly_ridership": 1487.0,
+      "observations": 504,
+      "zero_hours": 0,
+      "scheduled_trips_weekday": 336
+    },
+    {
+      "route_id": "MTA NYCT::M14D+",
+      "route_short_name": "M14D-SBS",
+      "total_ridership": 246623.0,
+      "mean_hourly_ridership": 489.33,
+      "std_hourly_ridership": 392.89,
+      "max_hourly_ridership": 1542.0,
+      "observations": 504,
+      "zero_hours": 3,
+      "scheduled_trips_weekday": 414
+    },
+    {
+      "route_id": "MTA NYCT::M4",
+      "route_short_name": "M4",
+      "total_ridership": 227401.0,
+      "mean_hourly_ridership": 451.19,
+      "std_hourly_ridership": 398.36,
+      "max_hourly_ridership": 1426.0,
+      "observations": 504,
+      "zero_hours": 74,
+      "scheduled_trips_weekday": 262
+    },
+    {
+      "route_id": "MTA NYCT::M60+",
+      "route_short_name": "M60-SBS",
+      "total_ridership": 189973.0,
+      "mean_hourly_ridership": 376.93,
+      "std_hourly_ridership": 253.11,
+      "max_hourly_ridership": 1005.0,
+      "observations": 504,
+      "zero_hours": 0,
+      "scheduled_trips_weekday": 272
+    },
+    {
+      "route_id": "MTA NYCT::M96",
+      "route_short_name": "M96",
+      "total_ridership": 188321.0,
+      "mean_hourly_ridership": 373.65,
+      "std_hourly_ridership": 348.55,
+      "max_hourly_ridership": 1207.0,
+      "observations": 504,
+      "zero_hours": 9,
+      "scheduled_trips_weekday": 414
+    },
+    {
+      "route_id": "MTA NYCT::M3",
+      "route_short_name": "M3",
+      "total_ridership": 180998.0,
+      "mean_hourly_ridership": 359.12,
+      "std_hourly_ridership": 298.11,
+      "max_hourly_ridership": 1026.0,
+      "observations": 504,
+      "zero_hours": 68,
+      "scheduled_trips_weekday": 193
+    },
+    {
+      "route_id": "MTA NYCT::M11",
+      "route_short_name": "M11",
+      "total_ridership": 173782.0,
+      "mean_hourly_ridership": 344.81,
+      "std_hourly_ridership": 284.02,
+      "max_hourly_ridership": 968.0,
+      "observations": 504,
+      "zero_hours": 59,
+      "scheduled_trips_weekday": 182
+    },
+    {
+      "route_id": "MTA NYCT::M79+",
+      "route_short_name": "M79-SBS",
+      "total_ridership": 172568.0,
+      "mean_hourly_ridership": 342.4,
+      "std_hourly_ridership": 304.66,
+      "max_hourly_ridership": 1114.0,
+      "observations": 504,
+      "zero_hours": 13,
+      "scheduled_trips_weekday": 334
+    },
+    {
+      "route_id": "MTA NYCT::M23+",
+      "route_short_name": "M23-SBS",
+      "total_ridership": 162946.0,
+      "mean_hourly_ridership": 323.31,
+      "std_hourly_ridership": 289.51,
+      "max_hourly_ridership": 985.0,
+      "observations": 504,
+      "zero_hours": 5,
+      "scheduled_trips_weekday": 278
+    },
+    {
+      "route_id": "MTA NYCT::M102",
+      "route_short_name": "M102",
+      "total_ridership": 160924.0,
+      "mean_hourly_ridership": 319.29,
+      "std_hourly_ridership": 245.15,
+      "max_hourly_ridership": 961.0,
+      "observations": 504,
+      "zero_hours": 0,
+      "scheduled_trips_weekday": 220
+    },
+    {
+      "route_id": "MTA NYCT::M1",
+      "route_short_name": "M1",
+      "total_ridership": 160487.0,
+      "mean_hourly_ridership": 318.43,
+      "std_hourly_ridership": 293.1,
+      "max_hourly_ridership": 1133.0,
+      "observations": 504,
+      "zero_hours": 34,
+      "scheduled_trips_weekday": 210
+    },
+    {
+      "route_id": "MTA NYCT::M7",
+      "route_short_name": "M7",
+      "total_ridership": 148672.0,
+      "mean_hourly_ridership": 294.98,
+      "std_hourly_ridership": 238.08,
+      "max_hourly_ridership": 788.0,
+      "observations": 504,
+      "zero_hours": 0,
+      "scheduled_trips_weekday": 190
+    },
+    {
+      "route_id": "MTA NYCT::M31",
+      "route_short_name": "M31",
+      "total_ridership": 146041.0,
+      "mean_hourly_ridership": 289.76,
+      "std_hourly_ridership": 250.68,
+      "max_hourly_ridership": 1047.0,
+      "observations": 504,
+      "zero_hours": 54,
+      "scheduled_trips_weekday": 206
+    },
+    {
+      "route_id": "MTA NYCT::M42",
+      "route_short_name": "M42",
+      "total_ridership": 143903.0,
+      "mean_hourly_ridership": 285.52,
+      "std_hourly_ridership": 253.62,
+      "max_hourly_ridership": 1150.0,
+      "observations": 504,
+      "zero_hours": 3,
+      "scheduled_trips_weekday": 289
+    },
+    {
+      "route_id": "MTA NYCT::M103",
+      "route_short_name": "M103",
+      "total_ridership": 143011.0,
+      "mean_hourly_ridership": 283.75,
+      "std_hourly_ridership": 222.3,
+      "max_hourly_ridership": 867.0,
+      "observations": 504,
+      "zero_hours": 0,
+      "scheduled_trips_weekday": 176
+    },
+    {
+      "route_id": "MTA NYCT::M14A+",
+      "route_short_name": "M14A-SBS",
+      "total_ridership": 129796.0,
+      "mean_hourly_ridership": 257.53,
+      "std_hourly_ridership": 203.74,
+      "max_hourly_ridership": 826.0,
+      "observations": 504,
+      "zero_hours": 8,
+      "scheduled_trips_weekday": 218
+    },
+    {
+      "route_id": "MTA NYCT::M104",
+      "route_short_name": "M104",
+      "total_ridership": 128614.0,
+      "mean_hourly_ridership": 255.19,
+      "std_hourly_ridership": 219.77,
+      "max_hourly_ridership": 1022.0,
+      "observations": 504,
+      "zero_hours": 6,
+      "scheduled_trips_weekday": 190
+    },
+    {
+      "route_id": "MTA NYCT::M2",
+      "route_short_name": "M2",
+      "total_ridership": 127073.0,
+      "mean_hourly_ridership": 252.13,
+      "std_hourly_ridership": 207.18,
+      "max_hourly_ridership": 855.0,
+      "observations": 504,
+      "zero_hours": 1,
+      "scheduled_trips_weekday": 196
+    },
+    {
+      "route_id": "MTA NYCT::M66",
+      "route_short_name": "M66",
+      "total_ridership": 116108.0,
+      "mean_hourly_ridership": 230.37,
+      "std_hourly_ridership": 217.34,
+      "max_hourly_ridership": 823.0,
+      "observations": 504,
+      "zero_hours": 52,
+      "scheduled_trips_weekday": 280
+    },
+    {
+      "route_id": "MTA NYCT::M5",
+      "route_short_name": "M5",
+      "total_ridership": 107860.0,
+      "mean_hourly_ridership": 214.01,
+      "std_hourly_ridership": 161.85,
+      "max_hourly_ridership": 604.0,
+      "observations": 504,
+      "zero_hours": 39,
+      "scheduled_trips_weekday": 182
+    },
+    {
+      "route_id": "MTA NYCT::M57",
+      "route_short_name": "M57",
+      "total_ridership": 105478.0,
+      "mean_hourly_ridership": 209.28,
+      "std_hourly_ridership": 190.47,
+      "max_hourly_ridership": 701.0,
+      "observations": 504,
+      "zero_hours": 73,
+      "scheduled_trips_weekday": 168
+    },
+    {
+      "route_id": "MTA NYCT::M100",
+      "route_short_name": "M100",
+      "total_ridership": 99406.0,
+      "mean_hourly_ridership": 197.23,
+      "std_hourly_ridership": 177.24,
+      "max_hourly_ridership": 649.0,
+      "observations": 504,
+      "zero_hours": 46,
+      "scheduled_trips_weekday": 0
+    },
+    {
+      "route_id": "MTA NYCT::M34A+",
+      "route_short_name": "M34A-SBS",
+      "total_ridership": 97516.0,
+      "mean_hourly_ridership": 193.48,
+      "std_hourly_ridership": 168.88,
+      "max_hourly_ridership": 738.0,
+      "observations": 504,
+      "zero_hours": 76,
+      "scheduled_trips_weekday": 166
+    },
+    {
+      "route_id": "MTA NYCT::M34+",
+      "route_short_name": "M34-SBS",
+      "total_ridership": 96776.0,
+      "mean_hourly_ridership": 192.02,
+      "std_hourly_ridership": 175.18,
+      "max_hourly_ridership": 840.0,
+      "observations": 504,
+      "zero_hours": 75,
+      "scheduled_trips_weekday": 173
+    },
+    {
+      "route_id": "MTA NYCT::M116",
+      "route_short_name": "M116",
+      "total_ridership": 88344.0,
+      "mean_hourly_ridership": 175.29,
+      "std_hourly_ridership": 159.51,
+      "max_hourly_ridership": 660.0,
+      "observations": 504,
+      "zero_hours": 51,
+      "scheduled_trips_weekday": 242
+    },
+    {
+      "route_id": "MTA NYCT::M125",
+      "route_short_name": "M125",
+      "total_ridership": 84098.0,
+      "mean_hourly_ridership": 166.86,
+      "std_hourly_ridership": 133.5,
+      "max_hourly_ridership": 537.0,
+      "observations": 504,
+      "zero_hours": 2,
+      "scheduled_trips_weekday": 287
+    },
+    {
+      "route_id": "MTA NYCT::M9",
+      "route_short_name": "M9",
+      "total_ridership": 80463.0,
+      "mean_hourly_ridership": 159.65,
+      "std_hourly_ridership": 151.54,
+      "max_hourly_ridership": 516.0,
+      "observations": 504,
+      "zero_hours": 140,
+      "scheduled_trips_weekday": 143
+    },
+    {
+      "route_id": "MTA NYCT::M10",
+      "route_short_name": "M10",
+      "total_ridership": 68188.0,
+      "mean_hourly_ridership": 135.29,
+      "std_hourly_ridership": 119.12,
+      "max_hourly_ridership": 456.0,
+      "observations": 504,
+      "zero_hours": 36,
+      "scheduled_trips_weekday": 157
+    },
+    {
+      "route_id": "MTA NYCT::M72",
+      "route_short_name": "M72",
+      "total_ridership": 67114.0,
+      "mean_hourly_ridership": 133.16,
+      "std_hourly_ridership": 123.47,
+      "max_hourly_ridership": 438.0,
+      "observations": 504,
+      "zero_hours": 86,
+      "scheduled_trips_weekday": 156
+    },
+    {
+      "route_id": "MTA NYCT::M50",
+      "route_short_name": "M50",
+      "total_ridership": 34952.0,
+      "mean_hourly_ridership": 69.35,
+      "std_hourly_ridership": 62.17,
+      "max_hourly_ridership": 267.0,
+      "observations": 504,
+      "zero_hours": 67,
+      "scheduled_trips_weekday": 123
+    },
+    {
+      "route_id": "MTA NYCT::M22",
+      "route_short_name": "M22",
+      "total_ridership": 29345.0,
+      "mean_hourly_ridership": 58.22,
+      "std_hourly_ridership": 61.62,
+      "max_hourly_ridership": 309.0,
+      "observations": 504,
+      "zero_hours": 96,
+      "scheduled_trips_weekday": 118
+    },
+    {
+      "route_id": "MTA NYCT::M55",
+      "route_short_name": "M55",
+      "total_ridership": 28241.0,
+      "mean_hourly_ridership": 56.03,
+      "std_hourly_ridership": 46.44,
+      "max_hourly_ridership": 194.0,
+      "observations": 504,
+      "zero_hours": 69,
+      "scheduled_trips_weekday": 118
+    },
+    {
+      "route_id": "MTA NYCT::M20",
+      "route_short_name": "M20",
+      "total_ridership": 27741.0,
+      "mean_hourly_ridership": 55.04,
+      "std_hourly_ridership": 46.3,
+      "max_hourly_ridership": 187.0,
+      "observations": 504,
+      "zero_hours": 101,
+      "scheduled_trips_weekday": 87
+    },
+    {
+      "route_id": "MTA NYCT::M106",
+      "route_short_name": "M106",
+      "total_ridership": 26984.0,
+      "mean_hourly_ridership": 53.54,
+      "std_hourly_ridership": 67.08,
+      "max_hourly_ridership": 306.0,
+      "observations": 504,
+      "zero_hours": 209,
+      "scheduled_trips_weekday": 86
+    },
+    {
+      "route_id": "MTA NYCT::M12",
+      "route_short_name": "M12",
+      "total_ridership": 24148.0,
+      "mean_hourly_ridership": 47.91,
+      "std_hourly_ridership": 42.22,
+      "max_hourly_ridership": 179.0,
+      "observations": 504,
+      "zero_hours": 149,
+      "scheduled_trips_weekday": 64
+    },
+    {
+      "route_id": "MTA NYCT::M21",
+      "route_short_name": "M21",
+      "total_ridership": 21293.0,
+      "mean_hourly_ridership": 42.25,
+      "std_hourly_ridership": 45.53,
+      "max_hourly_ridership": 255.0,
+      "observations": 504,
+      "zero_hours": 131,
+      "scheduled_trips_weekday": 91
+    },
+    {
+      "route_id": "MTA NYCT::M8",
+      "route_short_name": "M8",
+      "total_ridership": 20914.0,
+      "mean_hourly_ridership": 41.5,
+      "std_hourly_ridership": 40.94,
+      "max_hourly_ridership": 235.0,
+      "observations": 504,
+      "zero_hours": 82,
+      "scheduled_trips_weekday": 114
+    },
+    {
+      "route_id": "MTA NYCT::M98",
+      "route_short_name": "M98",
+      "total_ridership": 18693.0,
+      "mean_hourly_ridership": 37.09,
+      "std_hourly_ridership": 71.09,
+      "max_hourly_ridership": 353.0,
+      "observations": 504,
+      "zero_hours": 334,
+      "scheduled_trips_weekday": 48
+    },
+    {
+      "route_id": "MTA NYCT::M35",
+      "route_short_name": "M35",
+      "total_ridership": 4931.0,
+      "mean_hourly_ridership": 9.78,
+      "std_hourly_ridership": 12.08,
+      "max_hourly_ridership": 72.0,
+      "observations": 504,
+      "zero_hours": 124,
+      "scheduled_trips_weekday": 184
+    },
+    {
+      "route_id": "MTA NYCT::M90",
+      "route_short_name": "M90",
+      "total_ridership": 0.0,
+      "mean_hourly_ridership": 0.0,
+      "std_hourly_ridership": 0.0,
+      "max_hourly_ridership": 0.0,
+      "observations": 504,
+      "zero_hours": 504,
+      "scheduled_trips_weekday": 0
+    }
+  ],
+  "route_service_summary": [
+    {
+      "route_id": "MTA NYCT::M14D+",
+      "route_short_name": "M14D-SBS",
+      "scheduled_trips_weekday": 414,
+      "scheduled_service_hours_weekday": 214.35,
+      "stop_count": 45,
+      "route_length_km": 5.83,
+      "shared_stop_pct": 68.9,
+      "service_frequency_per_hour": 16.31
+    },
+    {
+      "route_id": "MTA NYCT::M96",
+      "route_short_name": "M96",
+      "scheduled_trips_weekday": 414,
+      "scheduled_service_hours_weekday": 144.53,
+      "stop_count": 24,
+      "route_length_km": 2.9,
+      "shared_stop_pct": 50.0,
+      "service_frequency_per_hour": 17.02
+    },
+    {
+      "route_id": "MTA NYCT::M86+",
+      "route_short_name": "M86-SBS",
+      "scheduled_trips_weekday": 404,
+      "scheduled_service_hours_weekday": 147.18,
+      "stop_count": 31,
+      "route_length_km": 3.793,
+      "shared_stop_pct": 19.4,
+      "service_frequency_per_hour": 16.21
+    },
+    {
+      "route_id": "MTA NYCT::M15+",
+      "route_short_name": "M15-SBS",
+      "scheduled_trips_weekday": 340,
+      "scheduled_service_hours_weekday": 361.22,
+      "stop_count": 42,
+      "route_length_km": 13.9,
+      "shared_stop_pct": 33.3,
+      "service_frequency_per_hour": 17.62
+    },
+    {
+      "route_id": "MTA NYCT::M101",
+      "route_short_name": "M101",
+      "scheduled_trips_weekday": 336,
+      "scheduled_service_hours_weekday": 510.55,
+      "stop_count": 151,
+      "route_length_km": 16.926,
+      "shared_stop_pct": 73.5,
+      "service_frequency_per_hour": 12.95
+    },
+    {
+      "route_id": "MTA NYCT::M79+",
+      "route_short_name": "M79-SBS",
+      "scheduled_trips_weekday": 334,
+      "scheduled_service_hours_weekday": 138.05,
+      "stop_count": 27,
+      "route_length_km": 3.649,
+      "shared_stop_pct": 11.1,
+      "service_frequency_per_hour": 13.74
+    },
+    {
+      "route_id": "MTA NYCT::M42",
+      "route_short_name": "M42",
+      "scheduled_trips_weekday": 289,
+      "scheduled_service_hours_weekday": 109.02,
+      "stop_count": 32,
+      "route_length_km": 3.336,
+      "shared_stop_pct": 6.2,
+      "service_frequency_per_hour": 11.93
+    },
+    {
+      "route_id": "MTA NYCT::M125",
+      "route_short_name": "M125",
+      "scheduled_trips_weekday": 287,
+      "scheduled_service_hours_weekday": 179.82,
+      "stop_count": 40,
+      "route_length_km": 5.699,
+      "shared_stop_pct": 52.5,
+      "service_frequency_per_hour": 11.69
+    },
+    {
+      "route_id": "MTA NYCT::M66",
+      "route_short_name": "M66",
+      "scheduled_trips_weekday": 280,
+      "scheduled_service_hours_weekday": 97.85,
+      "stop_count": 25,
+      "route_length_km": 3.299,
+      "shared_stop_pct": 16.0,
+      "service_frequency_per_hour": 13.66
+    },
+    {
+      "route_id": "MTA NYCT::M23+",
+      "route_short_name": "M23-SBS",
+      "scheduled_trips_weekday": 278,
+      "scheduled_service_hours_weekday": 109.77,
+      "stop_count": 31,
+      "route_length_km": 3.819,
+      "shared_stop_pct": 16.1,
+      "service_frequency_per_hour": 11.62
+    },
+    {
+      "route_id": "MTA NYCT::M60+",
+      "route_short_name": "M60-SBS",
+      "scheduled_trips_weekday": 272,
+      "scheduled_service_hours_weekday": 239.73,
+      "stop_count": 36,
+      "route_length_km": 15.044,
+      "shared_stop_pct": 13.9,
+      "service_frequency_per_hour": 10.95
+    },
+    {
+      "route_id": "MTA NYCT::M15",
+      "route_short_name": "M15",
+      "scheduled_trips_weekday": 264,
+      "scheduled_service_hours_weekday": 335.97,
+      "stop_count": 123,
+      "route_length_km": 13.792,
+      "shared_stop_pct": 17.1,
+      "service_frequency_per_hour": 10.1
+    },
+    {
+      "route_id": "MTA NYCT::M4",
+      "route_short_name": "M4",
+      "scheduled_trips_weekday": 262,
+      "scheduled_service_hours_weekday": 394.13,
+      "stop_count": 152,
+      "route_length_km": 14.706,
+      "shared_stop_pct": 79.6,
+      "service_frequency_per_hour": 13.22
+    },
+    {
+      "route_id": "MTA NYCT::M116",
+      "route_short_name": "M116",
+      "scheduled_trips_weekday": 242,
+      "scheduled_service_hours_weekday": 108.95,
+      "stop_count": 41,
+      "route_length_km": 4.019,
+      "shared_stop_pct": 68.3,
+      "service_frequency_per_hour": 11.43
+    },
+    {
+      "route_id": "MTA NYCT::M102",
+      "route_short_name": "M102",
+      "scheduled_trips_weekday": 220,
+      "scheduled_service_hours_weekday": 273.18,
+      "stop_count": 113,
+      "route_length_km": 11.953,
+      "shared_stop_pct": 98.2,
+      "service_frequency_per_hour": 8.92
+    },
+    {
+      "route_id": "MTA NYCT::M14A+",
+      "route_short_name": "M14A-SBS",
+      "scheduled_trips_weekday": 218,
+      "scheduled_service_hours_weekday": 121.98,
+      "stop_count": 42,
+      "route_length_km": 5.156,
+      "shared_stop_pct": 61.9,
+      "service_frequency_per_hour": 8.91
+    },
+    {
+      "route_id": "MTA NYCT::M1",
+      "route_short_name": "M1",
+      "scheduled_trips_weekday": 210,
+      "scheduled_service_hours_weekday": 293.48,
+      "stop_count": 134,
+      "route_length_km": 13.512,
+      "shared_stop_pct": 73.1,
+      "service_frequency_per_hour": 9.63
+    },
+    {
+      "route_id": "MTA NYCT::M31",
+      "route_short_name": "M31",
+      "scheduled_trips_weekday": 206,
+      "scheduled_service_hours_weekday": 159.8,
+      "stop_count": 57,
+      "route_length_km": 6.097,
+      "shared_stop_pct": 54.4,
+      "service_frequency_per_hour": 10.16
+    },
+    {
+      "route_id": "MTA NYCT::M2",
+      "route_short_name": "M2",
+      "scheduled_trips_weekday": 196,
+      "scheduled_service_hours_weekday": 276.33,
+      "stop_count": 144,
+      "route_length_km": 14.331,
+      "shared_stop_pct": 63.9,
+      "service_frequency_per_hour": 7.69
+    },
+    {
+      "route_id": "MTA NYCT::M3",
+      "route_short_name": "M3",
+      "scheduled_trips_weekday": 193,
+      "scheduled_service_hours_weekday": 330.87,
+      "stop_count": 162,
+      "route_length_km": 17.107,
+      "shared_stop_pct": 65.4,
+      "service_frequency_per_hour": 9.48
+    },
+    {
+      "route_id": "MTA NYCT::M7",
+      "route_short_name": "M7",
+      "scheduled_trips_weekday": 190,
+      "scheduled_service_hours_weekday": 258.15,
+      "stop_count": 117,
+      "route_length_km": 12.148,
+      "shared_stop_pct": 99.1,
+      "service_frequency_per_hour": 7.49
+    },
+    {
+      "route_id": "MTA NYCT::M104",
+      "route_short_name": "M104",
+      "scheduled_trips_weekday": 190,
+      "scheduled_service_hours_weekday": 174.78,
+      "stop_count": 77,
+      "route_length_km": 7.747,
+      "shared_stop_pct": 42.9,
+      "service_frequency_per_hour": 7.41
+    },
+    {
+      "route_id": "MTA NYCT::M35",
+      "route_short_name": "M35",
+      "scheduled_trips_weekday": 184,
+      "scheduled_service_hours_weekday": 41.93,
+      "stop_count": 23,
+      "route_length_km": 4.274,
+      "shared_stop_pct": 8.7,
+      "service_frequency_per_hour": 9.31
+    },
+    {
+      "route_id": "MTA NYCT::M5",
+      "route_short_name": "M5",
+      "scheduled_trips_weekday": 182,
+      "scheduled_service_hours_weekday": 212.62,
+      "stop_count": 124,
+      "route_length_km": 13.347,
+      "shared_stop_pct": 52.4,
+      "service_frequency_per_hour": 8.25
+    },
+    {
+      "route_id": "MTA NYCT::M11",
+      "route_short_name": "M11",
+      "scheduled_trips_weekday": 182,
+      "scheduled_service_hours_weekday": 228.97,
+      "stop_count": 121,
+      "route_length_km": 12.011,
+      "shared_stop_pct": 41.3,
+      "service_frequency_per_hour": 8.81
+    },
+    {
+      "route_id": "MTA NYCT::M103",
+      "route_short_name": "M103",
+      "scheduled_trips_weekday": 176,
+      "scheduled_service_hours_weekday": 242.45,
+      "stop_count": 105,
+      "route_length_km": 12.522,
+      "shared_stop_pct": 81.0,
+      "service_frequency_per_hour": 7.19
+    },
+    {
+      "route_id": "MTA NYCT::M34+",
+      "route_short_name": "M34-SBS",
+      "scheduled_trips_weekday": 173,
+      "scheduled_service_hours_weekday": 62.52,
+      "stop_count": 34,
+      "route_length_km": 3.547,
+      "shared_stop_pct": 67.6,
+      "service_frequency_per_hour": 8.62
+    },
+    {
+      "route_id": "MTA NYCT::M57",
+      "route_short_name": "M57",
+      "scheduled_trips_weekday": 168,
+      "scheduled_service_hours_weekday": 97.33,
+      "stop_count": 42,
+      "route_length_km": 4.367,
+      "shared_stop_pct": 69.0,
+      "service_frequency_per_hour": 8.33
+    },
+    {
+      "route_id": "MTA NYCT::M34A+",
+      "route_short_name": "M34A-SBS",
+      "scheduled_trips_weekday": 166,
+      "scheduled_service_hours_weekday": 67.98,
+      "stop_count": 29,
+      "route_length_km": 3.561,
+      "shared_stop_pct": 89.7,
+      "service_frequency_per_hour": 8.48
+    },
+    {
+      "route_id": "MTA NYCT::M10",
+      "route_short_name": "M10",
+      "scheduled_trips_weekday": 157,
+      "scheduled_service_hours_weekday": 135.35,
+      "stop_count": 88,
+      "route_length_km": 8.336,
+      "shared_stop_pct": 11.4,
+      "service_frequency_per_hour": 7.18
+    },
+    {
+      "route_id": "MTA NYCT::M72",
+      "route_short_name": "M72",
+      "scheduled_trips_weekday": 156,
+      "scheduled_service_hours_weekday": 80.37,
+      "stop_count": 38,
+      "route_length_km": 4.95,
+      "shared_stop_pct": 34.2,
+      "service_frequency_per_hour": 8.39
+    },
+    {
+      "route_id": "MTA NYCT::M9",
+      "route_short_name": "M9",
+      "scheduled_trips_weekday": 143,
+      "scheduled_service_hours_weekday": 113.73,
+      "stop_count": 56,
+      "route_length_km": 7.042,
+      "shared_stop_pct": 39.3,
+      "service_frequency_per_hour": 8.27
+    },
+    {
+      "route_id": "MTA NYCT::M50",
+      "route_short_name": "M50",
+      "scheduled_trips_weekday": 123,
+      "scheduled_service_hours_weekday": 51.58,
+      "stop_count": 32,
+      "route_length_km": 3.928,
+      "shared_stop_pct": 15.6,
+      "service_frequency_per_hour": 5.96
+    },
+    {
+      "route_id": "MTA NYCT::M22",
+      "route_short_name": "M22",
+      "scheduled_trips_weekday": 118,
+      "scheduled_service_hours_weekday": 54.55,
+      "stop_count": 43,
+      "route_length_km": 4.672,
+      "shared_stop_pct": 27.9,
+      "service_frequency_per_hour": 5.81
+    },
+    {
+      "route_id": "MTA NYCT::M55",
+      "route_short_name": "M55",
+      "scheduled_trips_weekday": 118,
+      "scheduled_service_hours_weekday": 82.9,
+      "stop_count": 67,
+      "route_length_km": 7.183,
+      "shared_stop_pct": 58.2,
+      "service_frequency_per_hour": 5.71
+    },
+    {
+      "route_id": "MTA NYCT::M8",
+      "route_short_name": "M8",
+      "scheduled_trips_weekday": 114,
+      "scheduled_service_hours_weekday": 41.57,
+      "stop_count": 42,
+      "route_length_km": 3.429,
+      "shared_stop_pct": 14.3,
+      "service_frequency_per_hour": 5.63
+    },
+    {
+      "route_id": "MTA NYCT::M21",
+      "route_short_name": "M21",
+      "scheduled_trips_weekday": 91,
+      "scheduled_service_hours_weekday": 37.1,
+      "stop_count": 41,
+      "route_length_km": 3.989,
+      "shared_stop_pct": 29.3,
+      "service_frequency_per_hour": 5.2
+    },
+    {
+      "route_id": "MTA NYCT::M20",
+      "route_short_name": "M20",
+      "scheduled_trips_weekday": 87,
+      "scheduled_service_hours_weekday": 89.05,
+      "stop_count": 78,
+      "route_length_km": 9.99,
+      "shared_stop_pct": 50.0,
+      "service_frequency_per_hour": 4.59
+    },
+    {
+      "route_id": "MTA NYCT::M106",
+      "route_short_name": "M106",
+      "scheduled_trips_weekday": 86,
+      "scheduled_service_hours_weekday": 36.15,
+      "stop_count": 33,
+      "route_length_km": 3.899,
+      "shared_stop_pct": 63.6,
+      "service_frequency_per_hour": 5.97
+    },
+    {
+      "route_id": "MTA NYCT::M12",
+      "route_short_name": "M12",
+      "scheduled_trips_weekday": 64,
+      "scheduled_service_hours_weekday": 33.15,
+      "stop_count": 40,
+      "route_length_km": 5.739,
+      "shared_stop_pct": 45.0,
+      "service_frequency_per_hour": 3.97
+    },
+    {
+      "route_id": "MTA NYCT::M98",
+      "route_short_name": "M98",
+      "scheduled_trips_weekday": 48,
+      "scheduled_service_hours_weekday": 38.22,
+      "stop_count": 35,
+      "route_length_km": 11.857,
+      "shared_stop_pct": 74.3,
+      "service_frequency_per_hour": 3.36
+    },
+    {
+      "route_id": "MTA NYCT::B1",
+      "route_short_name": "B1",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::B11",
+      "route_short_name": "B11",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::B12",
+      "route_short_name": "B12",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::B13",
+      "route_short_name": "B13",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::B14",
+      "route_short_name": "B14",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::B15",
+      "route_short_name": "B15",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::B16",
+      "route_short_name": "B16",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::B17",
+      "route_short_name": "B17",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::B2",
+      "route_short_name": "B2",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::B20",
+      "route_short_name": "B20",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::B24",
+      "route_short_name": "B24",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::B25",
+      "route_short_name": "B25",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::B26",
+      "route_short_name": "B26",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::B3",
+      "route_short_name": "B3",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::B31",
+      "route_short_name": "B31",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::B32",
+      "route_short_name": "B32",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::B35",
+      "route_short_name": "B35",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::B36",
+      "route_short_name": "B36",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::B37",
+      "route_short_name": "B37",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::B38",
+      "route_short_name": "B38",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::B39",
+      "route_short_name": "B39",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::B4",
+      "route_short_name": "B4",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::B41",
+      "route_short_name": "B41",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::B42",
+      "route_short_name": "B42",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::B43",
+      "route_short_name": "B43",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::B44",
+      "route_short_name": "B44",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::B44+",
+      "route_short_name": "B44-SBS",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::B45",
+      "route_short_name": "B45",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::B46",
+      "route_short_name": "B46",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::B46+",
+      "route_short_name": "B46-SBS",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::B47",
+      "route_short_name": "B47",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::B48",
+      "route_short_name": "B48",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::B49",
+      "route_short_name": "B49",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::B52",
+      "route_short_name": "B52",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::B54",
+      "route_short_name": "B54",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::B57",
+      "route_short_name": "B57",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::B6",
+      "route_short_name": "B6",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::B60",
+      "route_short_name": "B60",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::B61",
+      "route_short_name": "B61",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::B62",
+      "route_short_name": "B62",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::B63",
+      "route_short_name": "B63",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::B64",
+      "route_short_name": "B64",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::B65",
+      "route_short_name": "B65",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::B67",
+      "route_short_name": "B67",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::B68",
+      "route_short_name": "B68",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::B69",
+      "route_short_name": "B69",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::B7",
+      "route_short_name": "B7",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::B70",
+      "route_short_name": "B70",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::B74",
+      "route_short_name": "B74",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::B8",
+      "route_short_name": "B8",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::B82",
+      "route_short_name": "B82",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::B82+",
+      "route_short_name": "B82-SBS",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::B83",
+      "route_short_name": "B83",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::B84",
+      "route_short_name": "B84",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::B9",
+      "route_short_name": "B9",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::BX3",
+      "route_short_name": "Bx3",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::BX4",
+      "route_short_name": "Bx4",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::BX4A",
+      "route_short_name": "Bx4A",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::BX5",
+      "route_short_name": "Bx5",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::BX6",
+      "route_short_name": "Bx6",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::BX6+",
+      "route_short_name": "Bx6-SBS",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::BX7",
+      "route_short_name": "Bx7",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::BX8",
+      "route_short_name": "Bx8",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::BX9",
+      "route_short_name": "Bx9",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::BX1",
+      "route_short_name": "Bx1",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::BX10",
+      "route_short_name": "Bx10",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::BX11",
+      "route_short_name": "Bx11",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::BX12",
+      "route_short_name": "Bx12",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::BX12+",
+      "route_short_name": "Bx12-SBS",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::BX13",
+      "route_short_name": "Bx13",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::BX15",
+      "route_short_name": "Bx15",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::BX16",
+      "route_short_name": "Bx16",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::BX17",
+      "route_short_name": "Bx17",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::BX18B",
+      "route_short_name": "Bx18B",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::BX18A",
+      "route_short_name": "Bx18A",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::BX19",
+      "route_short_name": "Bx19",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::BX2",
+      "route_short_name": "Bx2",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::BX20",
+      "route_short_name": "Bx20",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::BX21",
+      "route_short_name": "Bx21",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::BX22",
+      "route_short_name": "Bx22",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::BX24",
+      "route_short_name": "Bx24",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::BX25",
+      "route_short_name": "Bx25",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::BX26",
+      "route_short_name": "Bx26",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::BX27",
+      "route_short_name": "Bx27",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::BX28",
+      "route_short_name": "Bx28",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::BX29",
+      "route_short_name": "Bx29",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::BX30",
+      "route_short_name": "Bx30",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::BX31",
+      "route_short_name": "Bx31",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::BX32",
+      "route_short_name": "Bx32",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::BX33",
+      "route_short_name": "Bx33",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::BX34",
+      "route_short_name": "Bx34",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::BX35",
+      "route_short_name": "Bx35",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::BX36",
+      "route_short_name": "Bx36",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::BX38",
+      "route_short_name": "Bx38",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::BX39",
+      "route_short_name": "Bx39",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::BX40",
+      "route_short_name": "Bx40",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::BX41",
+      "route_short_name": "Bx41",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::BX41+",
+      "route_short_name": "Bx41-SBS",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::BX42",
+      "route_short_name": "Bx42",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::BX46",
+      "route_short_name": "Bx46",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::M100",
+      "route_short_name": "M100",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::Q1",
+      "route_short_name": "Q1",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::Q2",
+      "route_short_name": "Q2",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::Q3",
+      "route_short_name": "Q3",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::Q4",
+      "route_short_name": "Q4",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::Q5",
+      "route_short_name": "Q5",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::Q12",
+      "route_short_name": "Q12",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::Q13",
+      "route_short_name": "Q13",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::Q15",
+      "route_short_name": "Q15",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::Q16",
+      "route_short_name": "Q16",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::Q17",
+      "route_short_name": "Q17",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::Q24",
+      "route_short_name": "Q24",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::Q27",
+      "route_short_name": "Q27",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::Q30",
+      "route_short_name": "Q30",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::Q31",
+      "route_short_name": "Q31",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::Q36",
+      "route_short_name": "Q36",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::Q42",
+      "route_short_name": "Q42",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::Q43",
+      "route_short_name": "Q43",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::Q44+",
+      "route_short_name": "Q44-SBS",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::Q46",
+      "route_short_name": "Q46",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::Q48",
+      "route_short_name": "Q48",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::Q54",
+      "route_short_name": "Q54",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::Q55",
+      "route_short_name": "Q55",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::Q56",
+      "route_short_name": "Q56",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::Q58",
+      "route_short_name": "Q58",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::Q59",
+      "route_short_name": "Q59",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::Q76",
+      "route_short_name": "Q76",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::Q77",
+      "route_short_name": "Q77",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::Q82",
+      "route_short_name": "Q82",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::Q83",
+      "route_short_name": "Q83",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::Q84",
+      "route_short_name": "Q84",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::Q85",
+      "route_short_name": "Q85",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::Q88",
+      "route_short_name": "Q88",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::SIM1",
+      "route_short_name": "SIM1",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::SIM1C",
+      "route_short_name": "SIM1C",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::SIM2",
+      "route_short_name": "SIM2",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::SIM3",
+      "route_short_name": "SIM3",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::SIM3C",
+      "route_short_name": "SIM3C",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::SIM4",
+      "route_short_name": "SIM4",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::SIM4X",
+      "route_short_name": "SIM4X",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::SIM4C",
+      "route_short_name": "SIM4C",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::SIM5",
+      "route_short_name": "SIM5",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::SIM6",
+      "route_short_name": "SIM6",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::SIM7",
+      "route_short_name": "SIM7",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::SIM8",
+      "route_short_name": "SIM8",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::SIM8X",
+      "route_short_name": "SIM8X",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::SIM9",
+      "route_short_name": "SIM9",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::SIM10",
+      "route_short_name": "SIM10",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::SIM11",
+      "route_short_name": "SIM11",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::SIM15",
+      "route_short_name": "SIM15",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::SIM22",
+      "route_short_name": "SIM22",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::SIM23",
+      "route_short_name": "SIM23",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::SIM24",
+      "route_short_name": "SIM24",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::SIM25",
+      "route_short_name": "SIM25",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::SIM26",
+      "route_short_name": "SIM26",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::SIM30",
+      "route_short_name": "SIM30",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::SIM31",
+      "route_short_name": "SIM31",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::SIM32",
+      "route_short_name": "SIM32",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::SIM33",
+      "route_short_name": "SIM33",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::SIM33C",
+      "route_short_name": "SIM33C",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::SIM34",
+      "route_short_name": "SIM34",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::SIM35",
+      "route_short_name": "SIM35",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::S40",
+      "route_short_name": "S40",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::S42",
+      "route_short_name": "S42",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::S44",
+      "route_short_name": "S44",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::S46",
+      "route_short_name": "S46",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::S48",
+      "route_short_name": "S48",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::S51",
+      "route_short_name": "S51",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::S52",
+      "route_short_name": "S52",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::S53",
+      "route_short_name": "S53",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::S54",
+      "route_short_name": "S54",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::S55",
+      "route_short_name": "S55",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::S56",
+      "route_short_name": "S56",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::S57",
+      "route_short_name": "S57",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::S59",
+      "route_short_name": "S59",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::S61",
+      "route_short_name": "S61",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::S62",
+      "route_short_name": "S62",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::S66",
+      "route_short_name": "S66",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::S74",
+      "route_short_name": "S74",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::S76",
+      "route_short_name": "S76",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::S78",
+      "route_short_name": "S78",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::S79+",
+      "route_short_name": "S79-SBS",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::S81",
+      "route_short_name": "S81",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::S84",
+      "route_short_name": "S84",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::S86",
+      "route_short_name": "S86",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::S89",
+      "route_short_name": "S89",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::S90",
+      "route_short_name": "S90",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::S91",
+      "route_short_name": "S91",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::S92",
+      "route_short_name": "S92",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::S93",
+      "route_short_name": "S93",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::S94",
+      "route_short_name": "S94",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::S96",
+      "route_short_name": "S96",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::S98",
+      "route_short_name": "S98",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::X27",
+      "route_short_name": "X27",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::X28",
+      "route_short_name": "X28",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::X37",
+      "route_short_name": "X37",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::X38",
+      "route_short_name": "X38",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::D99",
+      "route_short_name": "D99",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::J99",
+      "route_short_name": "J99",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::J90",
+      "route_short_name": "J90",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::B90",
+      "route_short_name": "B90",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::D90",
+      "route_short_name": "D90",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::L92",
+      "route_short_name": "L92",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::L90",
+      "route_short_name": "L90",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::M90",
+      "route_short_name": "M90",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::Q90",
+      "route_short_name": "Q90",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::Q92",
+      "route_short_name": "Q92",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::Q93",
+      "route_short_name": "Q93",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::Q107",
+      "route_short_name": "Q107",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::Q108",
+      "route_short_name": "Q108",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::B96",
+      "route_short_name": "B96",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::B98",
+      "route_short_name": "B98",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::Q96",
+      "route_short_name": "Q96",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::L1227",
+      "route_short_name": "BJ-MW",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::L0719",
+      "route_short_name": "BEDLOOP",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::L0202",
+      "route_short_name": "MW-ML",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::F1",
+      "route_short_name": "F1",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::M191",
+      "route_short_name": "M191",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::S96B1",
+      "route_short_name": "S96B1",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::S96B2",
+      "route_short_name": "S96B2",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::S96B3",
+      "route_short_name": "S96B3",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::L91",
+      "route_short_name": "L91",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::BX90",
+      "route_short_name": "Bx90",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::B93",
+      "route_short_name": "B93",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::B94",
+      "route_short_name": "B94",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::B99",
+      "route_short_name": "B99",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::B101",
+      "route_short_name": "B101",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::BX92",
+      "route_short_name": "BX92",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::Q98",
+      "route_short_name": "Q98",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::B106",
+      "route_short_name": "B106",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::BX95",
+      "route_short_name": "BX95",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::B111",
+      "route_short_name": "B111",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::Q38",
+      "route_short_name": "Q38",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::Q20",
+      "route_short_name": "Q20",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::Q61",
+      "route_short_name": "Q61",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::Q89",
+      "route_short_name": "Q89",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::Q87",
+      "route_short_name": "Q87",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::Q86",
+      "route_short_name": "Q86",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::QM63",
+      "route_short_name": "QM63",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::QM64",
+      "route_short_name": "QM64",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::QM68",
+      "route_short_name": "QM68",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::Q45",
+      "route_short_name": "Q45",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::Q75",
+      "route_short_name": "Q75",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::Q39",
+      "route_short_name": "Q39",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::Q29",
+      "route_short_name": "Q29",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::Q67",
+      "route_short_name": "Q67",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::Q14",
+      "route_short_name": "Q14",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::Q121",
+      "route_short_name": "Q121",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::Q97",
+      "route_short_name": "Q97",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::Q109",
+      "route_short_name": "Q109",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::T426",
+      "route_short_name": "T426",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::T113",
+      "route_short_name": "T113",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::B102",
+      "route_short_name": "B102",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::T430",
+      "route_short_name": "T430",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::T354",
+      "route_short_name": "T354",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::T433",
+      "route_short_name": "T433",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::T464",
+      "route_short_name": "T464",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::T117",
+      "route_short_name": "T117",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::T320",
+      "route_short_name": "T320",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::T403",
+      "route_short_name": "T403",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::T321",
+      "route_short_name": "T321",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::T323",
+      "route_short_name": "T323",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::B116",
+      "route_short_name": "B116",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::T127",
+      "route_short_name": "T127",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::T260",
+      "route_short_name": "T260",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    },
+    {
+      "route_id": "MTA NYCT::T232",
+      "route_short_name": "T232",
+      "scheduled_trips_weekday": 0,
+      "scheduled_service_hours_weekday": 0.0,
+      "stop_count": 0,
+      "route_length_km": 0.0,
+      "shared_stop_pct": 0.0,
+      "service_frequency_per_hour": 0.0
+    }
+  ],
+  "overlap_edges": [
+    {
+      "route_a": "MTA NYCT::M1",
+      "route_b": "MTA NYCT::M2",
+      "shared_stop_count": 83,
+      "jaccard_similarity": 0.4256,
+      "overlap_pct_a": 61.9,
+      "overlap_pct_b": 57.6
+    },
+    {
+      "route_a": "MTA NYCT::M101",
+      "route_b": "MTA NYCT::M103",
+      "shared_stop_count": 81,
+      "jaccard_similarity": 0.4629,
+      "overlap_pct_a": 53.6,
+      "overlap_pct_b": 77.1
+    },
+    {
+      "route_a": "MTA NYCT::M2",
+      "route_b": "MTA NYCT::M3",
+      "shared_stop_count": 79,
+      "jaccard_similarity": 0.348,
+      "overlap_pct_a": 54.9,
+      "overlap_pct_b": 48.8
+    },
+    {
+      "route_a": "MTA NYCT::M102",
+      "route_b": "MTA NYCT::M103",
+      "shared_stop_count": 76,
+      "jaccard_similarity": 0.5352,
+      "overlap_pct_a": 67.3,
+      "overlap_pct_b": 72.4
+    },
+    {
+      "route_a": "MTA NYCT::M101",
+      "route_b": "MTA NYCT::M102",
+      "shared_stop_count": 75,
+      "jaccard_similarity": 0.3968,
+      "overlap_pct_a": 49.7,
+      "overlap_pct_b": 66.4
+    },
+    {
+      "route_a": "MTA NYCT::M1",
+      "route_b": "MTA NYCT::M3",
+      "shared_stop_count": 70,
+      "jaccard_similarity": 0.3097,
+      "overlap_pct_a": 52.2,
+      "overlap_pct_b": 43.2
+    },
+    {
+      "route_a": "MTA NYCT::M3",
+      "route_b": "MTA NYCT::M4",
+      "shared_stop_count": 62,
+      "jaccard_similarity": 0.246,
+      "overlap_pct_a": 38.3,
+      "overlap_pct_b": 40.8
+    },
+    {
+      "route_a": "MTA NYCT::M2",
+      "route_b": "MTA NYCT::M4",
+      "shared_stop_count": 46,
+      "jaccard_similarity": 0.184,
+      "overlap_pct_a": 31.9,
+      "overlap_pct_b": 30.3
+    },
+    {
+      "route_a": "MTA NYCT::M1",
+      "route_b": "MTA NYCT::M4",
+      "shared_stop_count": 41,
+      "jaccard_similarity": 0.1673,
+      "overlap_pct_a": 30.6,
+      "overlap_pct_b": 27.0
+    },
+    {
+      "route_a": "MTA NYCT::M4",
+      "route_b": "MTA NYCT::M5",
+      "shared_stop_count": 32,
+      "jaccard_similarity": 0.1311,
+      "overlap_pct_a": 21.1,
+      "overlap_pct_b": 25.8
+    },
+    {
+      "route_a": "MTA NYCT::M7",
+      "route_b": "MTA NYCT::M11",
+      "shared_stop_count": 30,
+      "jaccard_similarity": 0.1442,
+      "overlap_pct_a": 25.6,
+      "overlap_pct_b": 24.8
+    },
+    {
+      "route_a": "MTA NYCT::M7",
+      "route_b": "MTA NYCT::M102",
+      "shared_stop_count": 25,
+      "jaccard_similarity": 0.122,
+      "overlap_pct_a": 21.4,
+      "overlap_pct_b": 22.1
+    },
+    {
+      "route_a": "MTA NYCT::M31",
+      "route_b": "MTA NYCT::M57",
+      "shared_stop_count": 23,
+      "jaccard_similarity": 0.3026,
+      "overlap_pct_a": 40.4,
+      "overlap_pct_b": 54.8
+    },
+    {
+      "route_a": "MTA NYCT::M1",
+      "route_b": "MTA NYCT::M55",
+      "shared_stop_count": 22,
+      "jaccard_similarity": 0.1229,
+      "overlap_pct_a": 16.4,
+      "overlap_pct_b": 32.8
+    },
+    {
+      "route_a": "MTA NYCT::M5",
+      "route_b": "MTA NYCT::M7",
+      "shared_stop_count": 22,
+      "jaccard_similarity": 0.1005,
+      "overlap_pct_a": 17.7,
+      "overlap_pct_b": 18.8
+    },
+    {
+      "route_a": "MTA NYCT::M34+",
+      "route_b": "MTA NYCT::M34A+",
+      "shared_stop_count": 22,
+      "jaccard_similarity": 0.5366,
+      "overlap_pct_a": 64.7,
+      "overlap_pct_b": 75.9
+    },
+    {
+      "route_a": "MTA NYCT::M14A+",
+      "route_b": "MTA NYCT::M14D+",
+      "shared_stop_count": 19,
+      "jaccard_similarity": 0.2794,
+      "overlap_pct_a": 45.2,
+      "overlap_pct_b": 42.2
+    },
+    {
+      "route_a": "MTA NYCT::M7",
+      "route_b": "MTA NYCT::M116",
+      "shared_stop_count": 18,
+      "jaccard_similarity": 0.1286,
+      "overlap_pct_a": 15.4,
+      "overlap_pct_b": 43.9
+    },
+    {
+      "route_a": "MTA NYCT::M101",
+      "route_b": "MTA NYCT::M125",
+      "shared_stop_count": 17,
+      "jaccard_similarity": 0.0977,
+      "overlap_pct_a": 11.3,
+      "overlap_pct_b": 42.5
+    },
+    {
+      "route_a": "MTA NYCT::M2",
+      "route_b": "MTA NYCT::M55",
+      "shared_stop_count": 16,
+      "jaccard_similarity": 0.0821,
+      "overlap_pct_a": 11.1,
+      "overlap_pct_b": 23.9
+    },
+    {
+      "route_a": "MTA NYCT::M3",
+      "route_b": "MTA NYCT::M55",
+      "shared_stop_count": 16,
+      "jaccard_similarity": 0.0751,
+      "overlap_pct_a": 9.9,
+      "overlap_pct_b": 23.9
+    },
+    {
+      "route_a": "MTA NYCT::M7",
+      "route_b": "MTA NYCT::M20",
+      "shared_stop_count": 16,
+      "jaccard_similarity": 0.0894,
+      "overlap_pct_a": 13.7,
+      "overlap_pct_b": 20.5
+    },
+    {
+      "route_a": "MTA NYCT::M15",
+      "route_b": "MTA NYCT::M15+",
+      "shared_stop_count": 14,
+      "jaccard_similarity": 0.0927,
+      "overlap_pct_a": 11.4,
+      "overlap_pct_b": 33.3
+    },
+    {
+      "route_a": "MTA NYCT::M4",
+      "route_b": "MTA NYCT::M104",
+      "shared_stop_count": 13,
+      "jaccard_similarity": 0.0602,
+      "overlap_pct_a": 8.6,
+      "overlap_pct_b": 16.9
+    },
+    {
+      "route_a": "MTA NYCT::M4",
+      "route_b": "MTA NYCT::M98",
+      "shared_stop_count": 12,
+      "jaccard_similarity": 0.0686,
+      "overlap_pct_a": 7.9,
+      "overlap_pct_b": 34.3
+    },
+    {
+      "route_a": "MTA NYCT::M101",
+      "route_b": "MTA NYCT::M98",
+      "shared_stop_count": 12,
+      "jaccard_similarity": 0.069,
+      "overlap_pct_a": 7.9,
+      "overlap_pct_b": 34.3
+    },
+    {
+      "route_a": "MTA NYCT::M106",
+      "route_b": "MTA NYCT::M96",
+      "shared_stop_count": 12,
+      "jaccard_similarity": 0.2667,
+      "overlap_pct_a": 36.4,
+      "overlap_pct_b": 50.0
+    },
+    {
+      "route_a": "MTA NYCT::M7",
+      "route_b": "MTA NYCT::M55",
+      "shared_stop_count": 11,
+      "jaccard_similarity": 0.0636,
+      "overlap_pct_a": 9.4,
+      "overlap_pct_b": 16.4
+    },
+    {
+      "route_a": "MTA NYCT::M102",
+      "route_b": "MTA NYCT::M98",
+      "shared_stop_count": 11,
+      "jaccard_similarity": 0.0803,
+      "overlap_pct_a": 9.7,
+      "overlap_pct_b": 31.4
+    },
+    {
+      "route_a": "MTA NYCT::M103",
+      "route_b": "MTA NYCT::M98",
+      "shared_stop_count": 11,
+      "jaccard_similarity": 0.0853,
+      "overlap_pct_a": 10.5,
+      "overlap_pct_b": 31.4
+    },
+    {
+      "route_a": "MTA NYCT::M1",
+      "route_b": "MTA NYCT::M106",
+      "shared_stop_count": 9,
+      "jaccard_similarity": 0.057,
+      "overlap_pct_a": 6.7,
+      "overlap_pct_b": 27.3
+    },
+    {
+      "route_a": "MTA NYCT::M2",
+      "route_b": "MTA NYCT::M106",
+      "shared_stop_count": 9,
+      "jaccard_similarity": 0.0536,
+      "overlap_pct_a": 6.2,
+      "overlap_pct_b": 27.3
+    },
+    {
+      "route_a": "MTA NYCT::M3",
+      "route_b": "MTA NYCT::M106",
+      "shared_stop_count": 9,
+      "jaccard_similarity": 0.0484,
+      "overlap_pct_a": 5.6,
+      "overlap_pct_b": 27.3
+    },
+    {
+      "route_a": "MTA NYCT::M4",
+      "route_b": "MTA NYCT::M106",
+      "shared_stop_count": 9,
+      "jaccard_similarity": 0.0511,
+      "overlap_pct_a": 5.9,
+      "overlap_pct_b": 27.3
+    },
+    {
+      "route_a": "MTA NYCT::M5",
+      "route_b": "MTA NYCT::M104",
+      "shared_stop_count": 9,
+      "jaccard_similarity": 0.0469,
+      "overlap_pct_a": 7.3,
+      "overlap_pct_b": 11.7
+    },
+    {
+      "route_a": "MTA NYCT::M104",
+      "route_b": "MTA NYCT::M20",
+      "shared_stop_count": 9,
+      "jaccard_similarity": 0.0616,
+      "overlap_pct_a": 11.7,
+      "overlap_pct_b": 11.5
+    },
+    {
+      "route_a": "MTA NYCT::M1",
+      "route_b": "MTA NYCT::M7",
+      "shared_stop_count": 8,
+      "jaccard_similarity": 0.0329,
+      "overlap_pct_a": 6.0,
+      "overlap_pct_b": 6.8
+    },
+    {
+      "route_a": "MTA NYCT::M7",
+      "route_b": "MTA NYCT::M104",
+      "shared_stop_count": 8,
+      "jaccard_similarity": 0.043,
+      "overlap_pct_a": 6.8,
+      "overlap_pct_b": 10.4
+    },
+    {
+      "route_a": "MTA NYCT::M102",
+      "route_b": "MTA NYCT::M116",
+      "shared_stop_count": 8,
+      "jaccard_similarity": 0.0548,
+      "overlap_pct_a": 7.1,
+      "overlap_pct_b": 19.5
+    },
+    {
+      "route_a": "MTA NYCT::M1",
+      "route_b": "MTA NYCT::M102",
+      "shared_stop_count": 7,
+      "jaccard_similarity": 0.0292,
+      "overlap_pct_a": 5.2,
+      "overlap_pct_b": 6.2
+    }
+  ],
+  "demand_distribution": [
+    {
+      "bin_start": 0.0,
+      "bin_end": 177.8,
+      "count": 12309
+    },
+    {
+      "bin_start": 177.8,
+      "bin_end": 355.7,
+      "count": 3483
+    },
+    {
+      "bin_start": 355.7,
+      "bin_end": 533.5,
+      "count": 2500
+    },
+    {
+      "bin_start": 533.5,
+      "bin_end": 711.4,
+      "count": 1512
+    },
+    {
+      "bin_start": 711.4,
+      "bin_end": 889.2,
+      "count": 892
+    },
+    {
+      "bin_start": 889.2,
+      "bin_end": 1067.1,
+      "count": 448
+    },
+    {
+      "bin_start": 1067.1,
+      "bin_end": 1245.0,
+      "count": 255
+    },
+    {
+      "bin_start": 1245.0,
+      "bin_end": 1422.8,
+      "count": 105
+    },
+    {
+      "bin_start": 1422.8,
+      "bin_end": 1600.6,
+      "count": 61
+    },
+    {
+      "bin_start": 1600.6,
+      "bin_end": 1778.5,
+      "count": 29
+    },
+    {
+      "bin_start": 1778.5,
+      "bin_end": 1956.3,
+      "count": 25
+    },
+    {
+      "bin_start": 1956.3,
+      "bin_end": 2134.2,
+      "count": 11
+    },
+    {
+      "bin_start": 2134.2,
+      "bin_end": 2312.0,
+      "count": 8
+    },
+    {
+      "bin_start": 2312.0,
+      "bin_end": 2489.9,
+      "count": 4
+    },
+    {
+      "bin_start": 2489.9,
+      "bin_end": 2667.8,
+      "count": 5
+    },
+    {
+      "bin_start": 2667.8,
+      "bin_end": 2845.6,
+      "count": 3
+    },
+    {
+      "bin_start": 2845.6,
+      "bin_end": 3023.4,
+      "count": 6
+    },
+    {
+      "bin_start": 3023.4,
+      "bin_end": 3201.3,
+      "count": 11
+    },
+    {
+      "bin_start": 3201.3,
+      "bin_end": 3379.2,
+      "count": 3
+    },
+    {
+      "bin_start": 3379.2,
+      "bin_end": 3557.0,
+      "count": 2
+    }
+  ]
+}

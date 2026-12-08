@@ -1,0 +1,16 @@
+services:
+  routeranker:
+    build: .
+    container_name: routeranker-app
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - PYTHON_BIN=/app/.venv/bin/python
+      - JWT_SECRET=${JWT_SECRET:-change-me-in-production-32chars-min}
+      - CORS_ORIGIN=${CORS_ORIGIN:-http://localhost:3000}
+    volumes:
+      - ./data:/app/data
+      - ./ml/artifacts:/app/ml/artifacts
+    restart: unless-stopped

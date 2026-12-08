@@ -1,0 +1,6 @@
+{
+  "name": "RouteRanker",
+  "description": "AI-powered public transit route analytics, demand forecasting, clustering, optimization scenario simulation, and historical replay platform.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

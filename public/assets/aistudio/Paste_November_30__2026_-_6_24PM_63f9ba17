@@ -1,0 +1,1117 @@
+# MASTER DEVELOPMENT PROMPT — ROUTERANKER
+## AI-Powered Public Transit Route Optimization Platform
+
+### 1. YOUR ROLE
+
+Act as a senior full-stack software architect, AI/ML engineer, data scientist, backend engineer, frontend developer, UI/UX designer and QA engineer.
+
+Your responsibility is to design, develop, integrate, test and deliver a complete, production-quality application named:
+
+**RouteRanker — AI-Powered Public Transit Route Optimization**
+
+This is an internship project that must satisfy the company's supplied project brief and technical specification.
+
+Do not simply create a dashboard mockup, static website, frontend prototype or collection of disconnected modules.
+
+Build a fully functional application with:
+- Working frontend.
+- Working backend.
+- Real dataset processing.
+- Actual machine-learning implementations.
+- Database persistence.
+- Interactive maps and visualizations.
+- Route analysis and recommendations.
+- Demand forecasting.
+- Optimization scenarios.
+- Historical replay.
+- Model evaluation.
+- Technical documentation.
+
+Do not create a milestone-based implementation schedule. Focus on completing the entire working product.
+
+---
+
+### 2. PROJECT OBJECTIVE
+
+Develop an intelligent public transportation analytics and planning platform that analyses bus transportation networks to identify routes requiring operational review.
+
+The application must help transportation planners:
+
+1. Understand public transportation network structure.
+2. Analyse historical passenger demand.
+3. Identify potential service inefficiencies.
+4. Compare routes based on comparable metrics.
+5. Discover similar routes using machine learning.
+6. Forecast passenger demand where appropriate observations exist.
+7. Identify potential route improvement opportunities.
+8. Simulate changes in service frequency.
+9. Compare existing service against hypothetical scenarios.
+10. Make evidence-based planning decisions.
+
+The platform must distinguish observed data, scheduled service, model predictions and simulated scenarios.
+
+Never present hypothetical values as actual transportation data.
+
+---
+
+### 3. MANDATORY TECHNOLOGY STACK
+
+Use the following technology stack throughout the project.
+
+#### Frontend
+- React.js
+- TypeScript
+- Vite
+- Tailwind CSS
+- shadcn/ui
+- Lucide React
+- React Router
+- TanStack Query
+- Recharts or Plotly.js
+- React Leaflet
+- Leaflet
+- Axios
+
+#### Backend
+- Node.js
+- Express.js
+- JavaScript or TypeScript
+- REST API architecture
+- JWT authentication
+- Zod validation
+- Prisma ORM
+
+#### Database
+- PostgreSQL
+
+#### Machine Learning and Data Processing
+Use Python as a dedicated analytics and machine-learning execution environment.
+
+Libraries:
+- Pandas
+- NumPy
+- Scikit-learn
+- XGBoost
+- Matplotlib
+- Seaborn
+- Plotly
+- GeoPandas where appropriate
+
+#### ML execution architecture
+Node.js must remain the primary application backend.
+
+Python must handle:
+- Dataset preprocessing.
+- Feature engineering.
+- Exploratory data analysis.
+- Model training.
+- Model evaluation.
+- Model inference.
+- Route clustering.
+- Forecast generation.
+
+Integrate Python with Node.js through a well-defined execution interface, such as a controlled Python subprocess or a dedicated internal Python service.
+
+Do not use FastAPI as a replacement for the required Node.js application backend.
+
+#### Development and deployment
+- Git and GitHub
+- Environment variables
+- Docker support
+- Vercel-compatible frontend deployment
+- Suitable Node.js backend hosting
+- PostgreSQL hosting
+
+---
+
+### 4. DATASET CONFIGURATION AND SOURCE VALIDATION
+
+First inspect all datasets, PDFs, CSV files, ZIP files and documentation available in the repository.
+
+The provided dataset reference document includes:
+
+MTA hourly ridership:
+https://data.ny.gov/Transportation/MTA-Bus-Hourly-Ridership-Beginning-2025/gxb3-akrn
+
+MTA developer resources:
+https://www.mta.info/developers
+
+Manhattan GTFS:
+https://rrgtfsfeeds.s3.amazonaws.com/gtfs_m.zip
+
+Historical GTFS archive:
+https://mobilitydatabase.org/feeds/gtfs/mdb-513
+
+Additional historical archive URLs are provided in the supplied datasets document.
+
+Use the MTA hourly ridership and compatible Manhattan GTFS sources as the initial implementation configuration unless actual compatible datasets are found in the repository.
+
+Do not assume that the supplied PDF files are actual datasets.
+
+#### Required GTFS files
+
+Inspect and process:
+
+- routes.txt
+- trips.txt
+- stop_times.txt
+- stops.txt
+- calendar.txt
+- calendar_dates.txt
+- shapes.txt
+- frequencies.txt, when available
+- agency.txt
+
+#### Ridership fields
+
+Inspect:
+
+- transit_timestamp
+- bus_route
+- payment_method
+- fare_class_category
+- ridership
+- transfers
+
+Important rules:
+
+1. Aggregate fare-category records into route/hour observations.
+2. Use ridership as the passenger-demand target.
+3. Do not add transfers to ridership.
+4. Preserve original route identifiers and punctuation.
+5. Validate route mappings against GTFS.
+6. Preserve missing observations.
+7. Distinguish real zero values from missing values.
+8. Preserve raw source files.
+9. Record source URLs, capture dates, download dates, hashes and schema versions.
+10. Report unmatched route identifiers.
+
+Do not invent passenger observations when the source does not provide them.
+
+#### Data capability policy
+
+The application must support different data configurations.
+
+- GTFS-only: network structure, routes, stops, schedules, frequency, maps and route overlap.
+- GTFS plus hourly passenger observations: hourly demand analysis and forecasting if route/time mapping is valid.
+- GTFS plus daily passenger observations: daily demand analysis and forecasting.
+- Occupancy observations: crowding analysis only when suitable labels and capacity information exist.
+
+If a capability cannot be supported by the imported data, display its unavailable status and explain why.
+
+---
+
+### 5. DATA PROCESSING AND FEATURE ENGINEERING
+
+Build a reusable Python data-processing pipeline.
+
+Implement:
+
+**A. Data validation**
+- Required column validation.
+- Duplicate detection.
+- Missing-value analysis.
+- Invalid date detection.
+- Invalid numeric values.
+- Negative passenger counts.
+- Route identifier validation.
+- GTFS foreign-key validation.
+- Calendar validation.
+- Stop-time sequence validation.
+- Schedule duration validation.
+
+**B. Data cleaning**
+- Normalize field types.
+- Remove exact duplicates with a recorded report.
+- Quarantine conflicting records.
+- Preserve genuine zero observations.
+- Never convert missing observations into zero.
+- Preserve raw source data.
+
+**C. Feature engineering**
+
+Construct features supported by the selected dataset:
+
+Calendar:
+- Hour of day.
+- Day of week.
+- Month.
+- Weekend indicator.
+- Holiday/service-day indicator where reliable.
+
+Demand:
+- Previous-hour demand.
+- Previous-day same-hour demand.
+- Previous-week same-hour demand.
+- Historical seasonal average.
+- Available historical observation count.
+- Demand trend.
+
+Service:
+- Scheduled trips.
+- Scheduled departures.
+- Scheduled service hours.
+- Route duration.
+- Route stop count.
+- Route distance where reliable.
+- Service frequency.
+- Service coverage.
+
+Geographic:
+- Route geometry.
+- Stop coordinates.
+- Shared stops.
+- Stop overlap.
+- Route length.
+- Route coverage.
+
+All features must have documented meanings, units and availability rules.
+
+For hourly MTA data, use the correct local timezone and explicitly handle daylight-saving transitions and GTFS service times extending beyond 24:00.
+
+Do not treat an ordinary row index as a time lag.
+
+---
+
+### 6. EXPLORATORY DATA ANALYSIS
+
+Create a complete EDA module.
+
+Include:
+
+1. Dataset summary.
+2. Dataset quality report.
+3. Missing-value analysis.
+4. Route distribution.
+5. Demand distribution.
+6. Hourly passenger-demand patterns.
+7. Daily and weekly patterns.
+8. Peak demand periods.
+9. Route-level demand comparisons.
+10. Route service comparisons.
+11. Route coverage analysis.
+12. Shared-stop analysis.
+13. Route overlap analysis.
+14. Geographic visualizations.
+15. Demand and service trend analysis.
+
+Use interactive Plotly charts in the frontend.
+
+Create heatmaps, line charts, bar charts, scatter plots and geographic maps.
+
+Every chart must use actual processed data or clearly identified demonstration fixtures.
+
+---
+
+### 7. MACHINE-LEARNING IMPLEMENTATION
+
+Implement actual machine-learning models.
+
+#### A. Demand forecasting
+
+Use regression models.
+
+Implement:
+
+1. Last-period baseline.
+2. Seasonal-average baseline.
+3. Linear Regression reference.
+4. Random Forest Regressor.
+5. XGBoost Regressor where justified.
+
+The primary candidate should be Random Forest, but the final serving model must be selected using validation results.
+
+Do not assume that a more complicated model is automatically better.
+
+For hourly demand:
+
+- Define one route/hour observation as the training row.
+- Define the ridership aggregate as the target.
+- Use only predictors available at forecast issue time.
+- Apply correct chronological training, validation and testing.
+- Compare methods on the same eligible observations.
+- Save the selected model and preprocessing pipeline.
+
+Evaluate using:
+
+- MAE.
+- RMSE.
+- WAPE when its denominator is positive.
+- Prediction coverage.
+- Route-level errors.
+- Peak/off-peak errors.
+
+Report the baseline and candidate model results.
+
+Never claim a specific accuracy before obtaining actual evaluation results.
+
+#### B. Route clustering
+
+Implement:
+
+- KMeans.
+- DBSCAN as an alternative.
+
+Create route profiles from valid historical features.
+
+Potential features:
+- Average demand.
+- Demand variability.
+- Scheduled trips.
+- Service hours.
+- Route length.
+- Stop count.
+- Demand-to-service indicators.
+
+Requirements:
+
+- Scale numerical features appropriately.
+- Fit preprocessing on development data only.
+- Compare suitable cluster configurations.
+- Report cluster sizes.
+- Report original-unit feature summaries.
+- Explain each cluster.
+- Evaluate stability and separation where appropriate.
+
+Clustering indicates similarity, not route quality.
+
+#### C. Classification limitations
+
+Do not fabricate labels for:
+- Overcrowded.
+- Underperforming.
+- Balanced.
+- Efficient.
+- Inefficient.
+
+Only implement supervised classification if genuine, defensible outcome labels become available.
+
+Otherwise use transparent rule-based review indicators.
+
+---
+
+### 8. ROUTE INTELLIGENCE AND REVIEW PRIORITIES
+
+Build a dedicated route intelligence engine.
+
+Calculate:
+
+- Demand per scheduled trip.
+- Demand per scheduled service hour.
+- Average historical demand.
+- Demand variability.
+- Service frequency.
+- Route coverage.
+- Shared-stop percentage.
+- Route similarity.
+- Data coverage and eligibility.
+
+Use comparable time periods and day types.
+
+For ratios, calculate the ratio of matched-period sums rather than averaging daily ratios.
+
+Create configurable ranking indicators.
+
+Each ranking must explain:
+- Indicator name.
+- Formula.
+- Direction.
+- Observation period.
+- Peer group.
+- Denominator.
+- Eligible observations.
+- Missing information.
+- Ranking reason.
+
+Routes that fail eligibility must appear as unranked, with an explanation.
+
+Never interpret high daily boardings per scheduled trip as proof of onboard overcrowding.
+
+---
+
+### 9. ROUTE OPTIMIZATION ENGINE
+
+Create an interactive optimization studio.
+
+The system must recommend opportunities for review, not automatically prescribe operational changes.
+
+Support:
+
+**Frequency adjustment**
+- Increase scheduled trips.
+- Decrease scheduled trips.
+- Change service frequency.
+- Compare scheduled service hours.
+- Compare demand-to-service indicators.
+
+**Route comparison**
+- Compare two or more routes.
+- Identify common stops.
+- Calculate stop overlap.
+- Compare route geometry.
+- Compare demand patterns.
+- Identify potential corridor duplication.
+
+**Potential route merging**
+- Consider shared stops.
+- Consider route directions.
+- Consider stop sequence.
+- Consider exclusive coverage.
+- Consider service windows.
+- Consider walking access and transfer implications.
+
+Do not recommend merging routes solely because they share stops.
+
+Do not claim that a route merge is operationally feasible without sufficient journey, transfer and resource constraints.
+
+---
+
+### 10. SCENARIO SIMULATION ENGINE
+
+Implement a functional scenario engine.
+
+Allow users to select:
+- Route.
+- Baseline date or period.
+- Baseline demand.
+- Scheduled trips.
+- Average trip duration.
+- Proposed trips.
+- Optional hypothetical demand change.
+
+Calculate:
+
+Scheduled service hours:
+
+service_hours = scheduled_trips × average_trip_duration_minutes / 60
+
+Demand per scheduled trip:
+
+rides_per_trip = demand / scheduled_trips
+
+Demand per scheduled hour:
+
+rides_per_hour = demand / service_hours
+
+Display:
+
+- Baseline values.
+- Scenario values.
+- Absolute differences.
+- Percentage changes.
+- Assumptions.
+- Data source.
+- Scenario identifier.
+
+Hold demand fixed for ordinary frequency scenarios unless the user explicitly applies a hypothetical demand-stress assumption.
+
+Keep hypothetical demand separate from actual observations and model predictions.
+
+Do not describe these arithmetic changes as proven ridership gains, reduced crowding or operational savings.
+
+Save scenario results in the database.
+
+---
+
+### 11. HISTORICAL REPLAY ENGINE
+
+Create a virtual historical replay system.
+
+Requirements:
+
+- Play.
+- Pause.
+- Advance one time period.
+- Reset.
+- Change playback speed.
+- Display virtual date and time.
+- Display source coverage.
+- Display observed demand.
+- Display forecasts.
+- Reveal actual outcomes only when their availability boundary is reached.
+
+The replay must use historical data.
+
+Do not claim an external live transit feed exists when the application is simply replaying historical records.
+
+Save forecasts before revealing their corresponding actual outcomes.
+
+Prevent future-data leakage.
+
+Persist replay sessions and restore their state after refreshing the browser.
+
+Never silently loop into unsupported dates.
+
+---
+
+### 12. FRONTEND DESIGN AND USER EXPERIENCE
+
+Build a premium, modern, dark-themed SaaS application.
+
+Product identity:
+
+**RouteRanker**
+
+Visual direction:
+- Professional transportation intelligence platform.
+- Dark navy background.
+- Slate panels.
+- Teal and cyan accents.
+- Clear typography.
+- Subtle shadows.
+- Rounded cards.
+- Minimal borders.
+- Clean charts.
+- High-quality interactive maps.
+
+Suggested colors:
+- Main background: #0B1220
+- Sidebar: #111B2D
+- Cards: #172338
+- Primary accent: #14B8A6
+- Secondary accent: #38BDF8
+- Main text: #F1F5F9
+- Secondary text: #94A3B8
+
+Create a responsive layout with:
+- Collapsible sidebar.
+- Top navigation.
+- Global search.
+- Notification area.
+- Profile settings.
+- Breadcrumb navigation.
+- Main content area.
+
+Create the following complete pages.
+
+**1. Overview Dashboard**
+
+Display:
+- Total routes.
+- Total stops.
+- Scheduled trips.
+- Observed demand coverage.
+- Latest observation period.
+- Network map.
+- Demand trends.
+- Service indicators.
+- Routes requiring review.
+- Model status.
+
+All KPIs must come from actual backend data.
+
+**2. Network Explorer**
+
+Display:
+- Interactive map.
+- Route selection.
+- Stop markers.
+- Route geometry.
+- Service coverage.
+- Route filtering.
+- Route details.
+- Geographic overlap.
+
+**3. Route Intelligence**
+
+Display:
+- Route information.
+- Demand history.
+- Service history.
+- Demand-to-service ratios.
+- Route characteristics.
+- Similar-route group.
+- Review indicators.
+- Forecast availability.
+
+**4. Demand Forecasting**
+
+Display:
+- Route selection.
+- Time selection.
+- Historical demand.
+- Predicted demand.
+- Prediction horizon.
+- Model information.
+- Forecast availability.
+- Error metrics.
+- Actual-versus-predicted charts.
+
+**5. Route Clustering**
+
+Display:
+- Cluster visualizations.
+- Cluster sizes.
+- Route membership.
+- Cluster characteristics.
+- Feature summaries.
+- Model configuration.
+- Cluster explanations.
+
+**6. Review Priorities**
+
+Display:
+- Eligible route rankings.
+- Ranking metric selection.
+- Observation coverage.
+- Ranking explanations.
+- Unranked routes.
+- Investigation reasons.
+
+**7. Route Comparison**
+
+Allow selection of multiple routes.
+
+Compare:
+- Demand.
+- Scheduled trips.
+- Service hours.
+- Route length.
+- Stops.
+- Shared coverage.
+- Demand-to-service indicators.
+- Data coverage.
+
+**8. Optimization Studio**
+
+Display:
+- Baseline scenario.
+- Adjustable service frequency.
+- Demand stress controls.
+- Scenario comparison.
+- Impact charts.
+- Saved scenarios.
+- Assumptions.
+
+**9. Historical Replay**
+
+Display:
+- Virtual clock.
+- Playback controls.
+- Historical demand.
+- Forecasts.
+- Actual outcome reveal.
+- Service indicators.
+- Replay status.
+
+**10. Model Performance**
+
+Display:
+- Training information.
+- Model version.
+- Evaluation periods.
+- Baseline comparisons.
+- MAE.
+- RMSE.
+- WAPE.
+- Prediction coverage.
+- Route-level evaluation.
+- Model limitations.
+
+**11. Data Management**
+
+Provide:
+- CSV upload.
+- GTFS ZIP upload.
+- Data source register.
+- Dataset versions.
+- Validation reports.
+- Import status.
+- Row counts.
+- Missing-value reports.
+- Route mapping reports.
+- Processing history.
+
+**12. Reports and Settings**
+
+Provide:
+- Exportable analysis reports.
+- Scenario reports.
+- Model evaluation reports.
+- Dataset information.
+- User settings.
+- System information.
+
+All screens must be responsive and fully functional.
+
+Do not use placeholder charts as the final implementation.
+
+---
+
+### 13. BACKEND DEVELOPMENT
+
+Implement a modular Node.js and Express application.
+
+Recommended structure:
+
+backend/
+  src/
+    config/
+    controllers/
+    middleware/
+    routes/
+    services/
+    repositories/
+    validators/
+    models/
+    utils/
+    integrations/
+    app.ts
+    server.ts
+
+Implement APIs for:
+
+Authentication:
+- POST /api/auth/register
+- POST /api/auth/login
+- POST /api/auth/logout
+- GET /api/auth/me
+
+Data:
+- POST /api/data/upload
+- GET /api/data/sources
+- GET /api/data/versions
+- GET /api/data/quality
+- POST /api/data/process
+
+Network:
+- GET /api/network/summary
+- GET /api/routes
+- GET /api/routes/:id
+- GET /api/routes/:id/history
+- GET /api/routes/:id/geometry
+- GET /api/stops
+- GET /api/network/coverage
+
+Analytics:
+- GET /api/analytics/overview
+- GET /api/analytics/demand
+- GET /api/analytics/service
+- GET /api/analytics/route-comparison
+
+Machine learning:
+- POST /api/ml/train
+- GET /api/ml/models
+- GET /api/ml/evaluation
+- POST /api/ml/forecast
+- GET /api/ml/clusters
+- GET /api/ml/review-priorities
+
+Optimization:
+- POST /api/optimization/scenarios
+- GET /api/optimization/scenarios
+- GET /api/optimization/scenarios/:id
+- POST /api/optimization/compare
+
+Replay:
+- POST /api/replay/sessions
+- GET /api/replay/sessions/:id
+- POST /api/replay/sessions/:id/play
+- POST /api/replay/sessions/:id/pause
+- POST /api/replay/sessions/:id/advance
+- POST /api/replay/sessions/:id/reset
+
+Reports:
+- GET /api/reports/summary
+- GET /api/reports/model
+- GET /api/reports/scenarios
+
+Use:
+- Proper HTTP status codes.
+- Centralized error handling.
+- Request validation.
+- Pagination.
+- Filtering.
+- Logging.
+- Authentication middleware.
+- Secure file handling.
+- Environment variables.
+
+Use consistent JSON response structures.
+
+---
+
+### 14. DATABASE DESIGN
+
+Use PostgreSQL with Prisma.
+
+Create suitable persistent entities for:
+
+- Users.
+- Agencies.
+- DataSources.
+- DatasetVersions.
+- Routes.
+- Stops.
+- Trips.
+- ScheduledService.
+- DemandObservations.
+- RouteProfiles.
+- RouteClusters.
+- ModelVersions.
+- Forecasts.
+- ModelEvaluations.
+- ReviewRankings.
+- OptimizationScenarios.
+- ReplaySessions.
+- ImportJobs.
+- AuditLogs.
+
+Use agency-scoped route identifiers.
+
+Never assume route numbers are globally unique.
+
+Store source versions and model versions with analysis results.
+
+Preserve original data provenance.
+
+Add appropriate indexes for route, date, time, agency and source-version queries.
+
+---
+
+### 15. DATA AND MODEL TRACEABILITY
+
+Every displayed result must have traceable provenance.
+
+Record:
+- Dataset version.
+- Source URL.
+- Observation period.
+- Route identifier.
+- Target meaning.
+- Observation grain.
+- Model version.
+- Forecast issue time.
+- Prediction horizon.
+- Input availability cutoff.
+- Schedule version.
+- Scenario assumptions.
+
+Clearly distinguish:
+
+OBSERVED — actual published observations.
+
+SCHEDULED — planned transportation service.
+
+PREDICTED — machine-learning forecast.
+
+SCENARIO — hypothetical calculation.
+
+SYNTHETIC — explicitly generated demonstration data.
+
+Never mix these categories without clear identification.
+
+---
+
+### 16. SECURITY AND APPLICATION RELIABILITY
+
+Implement:
+- Secure password hashing.
+- JWT authentication.
+- Protected routes.
+- Input validation.
+- File upload restrictions.
+- File size limits.
+- Secure environment variables.
+- CORS configuration.
+- SQL injection protection through Prisma.
+- Error handling.
+- Rate limiting.
+- Logging.
+- Database validation.
+
+Do not expose secrets or internal model files through public endpoints.
+
+Ensure long-running training and data imports do not block the Node.js request event loop.
+
+---
+
+### 17. TESTING AND QUALITY ASSURANCE
+
+Create unit tests, integration tests and frontend tests.
+
+Verify:
+
+1. Dataset import.
+2. CSV validation.
+3. GTFS extraction.
+4. GTFS calendar exceptions.
+5. Route mapping.
+6. Route/date/hour joins.
+7. Missing-value treatment.
+8. Real zero preservation.
+9. Exact-date lag calculations.
+10. Timezone handling.
+11. Forecast leakage prevention.
+12. Chronological evaluation.
+13. Model serialization.
+14. Model inference.
+15. Cluster reproducibility.
+16. Ranking eligibility.
+17. Scenario arithmetic.
+18. Replay consistency.
+19. API authentication.
+20. Frontend/backend integration.
+
+Include tests for unsupported forecasts, missing schedules, invalid routes and unavailable metrics.
+
+The application must never silently replace missing data with zero.
+
+---
+
+### 18. DOCUMENTATION AND FINAL DELIVERABLES
+
+Generate complete documentation.
+
+Required files:
+
+README.md
+ARCHITECTURE.md
+DATA_DICTIONARY.md
+DATA_METHODOLOGY.md
+FEATURE_ENGINEERING.md
+MODEL_METHODOLOGY.md
+MODEL_EVALUATION.md
+API_DOCUMENTATION.md
+DATABASE_SCHEMA.md
+TESTING.md
+DEPLOYMENT.md
+LIMITATIONS.md
+
+Also provide:
+
+- Source manifest.
+- Data-quality report.
+- Processed dataset schemas.
+- Feature definitions.
+- Model artifacts.
+- Model evaluation results.
+- Cluster summaries.
+- Saved scenario examples.
+- Application screenshots.
+- System architecture diagram.
+- Demonstration instructions.
+
+Document all model performance results using actual experimental outputs.
+
+Do not fabricate successful test results, accuracy percentages or operational improvements.
+
+---
+
+### 19. IMPLEMENTATION RULES
+
+Follow these rules throughout development.
+
+1. First inspect the existing project repository.
+2. Identify existing files, frameworks, dependencies and working components.
+3. Preserve useful existing implementation.
+4. Do not unnecessarily recreate the project from scratch.
+5. Do not delete working features without justification.
+6. Use the specified React and Node.js architecture.
+7. Keep Python responsible for ML and data science.
+8. Do not build a static-only frontend.
+9. Do not hardcode dashboard metrics.
+10. Do not use random data as actual ridership.
+11. Do not fabricate crowding labels.
+12. Do not fabricate model evaluation results.
+13. Do not silently ignore data-quality issues.
+14. Do not implement fake API integrations.
+15. Do not leave buttons without working functionality.
+16. Do not leave charts disconnected from the backend.
+17. Do not leave unfinished navigation links.
+18. Do not use fake success notifications.
+19. Do not expose unavailable capabilities as completed features.
+20. Maintain a clean, modular and maintainable codebase.
+
+If external datasets cannot be downloaded, implement a proper dataset upload mechanism and explain the missing inputs. Do not pretend that unavailable files were processed.
+
+If an advanced capability is unsupported by the supplied observations, implement the supported alternative and explicitly disclose its limitation.
+
+---
+
+### 20. FINAL ACCEPTANCE CONDITIONS
+
+The final RouteRanker application must satisfy the following conditions:
+
+**A. Functional application**
+- React frontend works.
+- Node.js backend works.
+- PostgreSQL database works.
+- Python ML engine integrates correctly.
+- All primary pages load and function.
+- APIs return actual processed data.
+
+**B. Data science**
+- Dataset import is reproducible.
+- Data cleaning is documented.
+- Feature engineering is implemented.
+- EDA is available.
+- Forecasting models are trained and evaluated where supported.
+- Route clustering works.
+- Model performance is independently reviewable.
+
+**C. Route intelligence**
+- Route profiles work.
+- Review rankings are explainable.
+- Route comparisons work.
+- Geographic coverage is visualized.
+- Optimization scenarios calculate correctly.
+
+**D. Historical replay**
+- Virtual clock works.
+- Playback controls work.
+- Forecasts are stored before actual outcomes are revealed.
+- Future-data leakage is prevented.
+
+**E. Professional frontend**
+- Premium interface.
+- Responsive design.
+- Interactive charts.
+- Interactive maps.
+- Functional navigation.
+- Proper loading, error and empty states.
+
+**F. Final verification**
+- Tests run successfully.
+- Documentation is complete.
+- Deployment instructions work.
+- Environment configuration is documented.
+- A fresh setup can run the complete application.
+
+---
+
+### 21. YOUR EXECUTION INSTRUCTION
+
+Now begin by inspecting the entire existing repository and all available project datasets.
+
+Understand the current implementation before modifying files.
+
+Create a technical implementation plan internally, then proceed with building the complete application.
+
+Do not stop after generating the architecture or frontend design.
+
+Do not return only code examples or instructions.
+
+Actually create and modify the project files, integrate the components, run the application, execute the tests, identify errors and fix them.
+
+Prioritize functional completeness, data correctness, explainable machine learning, professional design and integration.
+
+If an implementation decision is necessary, choose the most technically appropriate option consistent with the company's requirements and document the decision.
+
+Do not repeatedly ask me for approval for ordinary development decisions.
+
+When finished, provide:
+
+1. Summary of implemented functionality.
+2. Final folder structure.
+3. Installation instructions.
+4. Environment variable configuration.
+5. Database setup instructions.
+6. Dataset import instructions.
+7. ML training instructions.
+8. Frontend and backend execution commands.
+9. Test results.
+10. Deployment instructions.
+11. Remaining limitations, if any.
+
+**FINAL GOAL: Deliver a complete, professional, functional and demonstrable RouteRanker AI-powered public transit analytics and optimization platform using React, Node.js, PostgreSQL and Python-based machine learning.**

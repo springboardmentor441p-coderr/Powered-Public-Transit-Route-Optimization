@@ -1,0 +1,12 @@
+node_modules/
+build/
+dist/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
+
+# Runtime-generated rolling live telemetry and local live settings
+data/processed/live_*.csv
+data/db/live_settings.json
