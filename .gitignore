@@ -10,3 +10,5 @@ coverage/
 # Runtime-generated rolling live telemetry and local live settings
 data/processed/live_*.csv
 data/db/live_settings.json
+
+data/db/replay_snapshots.json
