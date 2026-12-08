@@ -1,0 +1,32 @@
+route_id,route_short_name,route_long_name,route_color,num_stops,route_length_km,avg_trip_duration_min,avg_speed_kmh,avg_stop_spacing_km,total_daily_trips,peak_morning_trips,peak_evening_trips,off_peak_trips,avg_headway_min,estimated_daily_passengers,avg_trip_passengers,peak_trip_passengers,avg_load_factor,peak_load_factor,inefficiency_score,performance_status,city
+RT_DEL_419,419,Badarpur to Kashmere Gate,0284C7,3,13.5,48.4,16.7,6.75,30,6,8,16,32.0,1865,48,54,79.7,90.2,2.4,Balanced,Delhi
+RT_DEL_427,427,Nehru Place to AIIMS Feeder,0284C7,3,5.55,21.1,15.8,2.77,30,6,8,16,32.0,722,19,39,30.9,65.5,48.2,Underutilized,Delhi
+RT_DEL_502,502,Mehrauli to Kashmere Gate,EF4444,4,16.16,57.7,16.8,5.39,24,5,6,13,40.0,1195,38,58,63.9,96.3,5.6,Balanced,Delhi
+RT_DEL_502-Dup,502-Dup,Mehrauli to Old Delhi (Parallel),EF4444,4,16.16,57.7,16.8,5.39,24,5,6,13,40.0,610,20,33,32.6,54.2,44.8,Underutilized,Delhi
+RT_DEL_534,534,Anand Vihar to Nehru Place,0284C7,3,12.93,46.0,16.9,6.47,30,6,8,16,32.0,1545,40,62,66.0,103.2,35.8,Overcrowded,Delhi
+RT_DEL_711,711,Janakpuri to Sarai Kale Khan,10B981,4,21.97,77.9,16.9,7.32,40,8,10,22,24.0,2622,50,55,84.1,91.7,4.5,Balanced,Delhi
+RT_DEL_729,729,Dwarka to Kashmere Gate,EF4444,4,21.81,74.5,19.2,7.27,24,5,6,13,40.0,1421,46,53,76.0,88.3,0.5,Balanced,Delhi
+RT_DEL_TMS-Ring,TMS-Ring,Mudrika Outer Ring Road,10B981,7,43.26,152.8,17.0,7.21,40,8,10,22,24.0,3128,60,93,100.3,154.7,100.0,Overcrowded,Delhi
+RT_BEN_201-G,201-G,Banashankari to Indiranagar,10B981,4,13.55,50.0,16.3,4.52,40,8,10,22,24.0,2178,42,57,69.8,94.5,2.6,Balanced,Bengaluru
+RT_BEN_215-H,215-H,Majestic to Banashankari,0284C7,3,7.38,27.0,16.4,3.69,30,6,8,16,32.0,941,24,31,40.2,51.0,29.6,Underutilized,Bengaluru
+RT_BEN_335-E,335-E,Majestic to ITPL Whitefield,0284C7,4,19.12,69.2,16.6,6.37,30,6,8,16,32.0,2302,59,105,98.4,174.9,100.0,Overcrowded,Bengaluru
+RT_BEN_356-C,356-C,Majestic to Electronic City,10B981,4,18.93,66.7,17.0,6.31,40,8,10,22,24.0,2416,46,55,77.4,92.5,1.2,Balanced,Bengaluru
+RT_BEN_500-D,500-D,Hebbal to Silk Board (ORR),EF4444,5,24.7,87.9,16.9,6.18,24,5,6,13,40.0,1839,59,103,98.3,171.2,100.0,Overcrowded,Bengaluru
+RT_BEN_500-D-Dup,500-D-Dup,Hebbal to Silk Board Redundant,EF4444,4,24.02,83.8,17.2,8.01,24,5,6,13,40.0,764,24,28,40.8,46.5,28.4,Underutilized,Bengaluru
+RT_MUM_332,332,Andheri West to Kurla Depot,0284C7,3,7.52,28.3,15.9,3.76,30,6,8,16,32.0,719,18,40,30.8,67.3,48.4,Underutilized,Mumbai
+RT_MUM_332-Dup,332-Dup,Andheri to Kurla Parallel,0284C7,3,7.52,28.1,16.1,3.76,30,6,8,16,32.0,872,22,26,37.3,43.8,35.4,Underutilized,Mumbai
+RT_MUM_707-LTD,707-LTD,Borivali to Dadar Highway,10B981,4,24.6,86.6,17.0,8.2,40,8,10,22,24.0,3033,58,99,97.2,165.2,100.0,Overcrowded,Mumbai
+RT_MUM_83,83,Colaba to Thane Central,EF4444,4,34.74,112.5,19.6,11.58,24,5,6,13,40.0,1508,48,54,80.6,90.0,2.8,Balanced,Mumbai
+RT_MUM_AS-4,AS-4,CSMT to BKC Express,EF4444,3,14.54,51.8,16.9,7.27,24,5,6,13,40.0,2339,75,84,125.0,139.6,100.0,Overcrowded,Mumbai
+RT_MUM_C-40,C-40,Colaba to Ghatkopar Express,10B981,4,21.61,77.2,16.8,7.2,40,8,10,22,24.0,2917,56,88,93.5,147.2,100.0,Overcrowded,Mumbai
+RT_PUN_100,100,Kothrud to Hadapsar,10B981,4,14.25,52.2,16.4,4.75,40,8,10,22,24.0,2488,48,52,79.8,87.2,2.4,Balanced,Pune
+RT_PUN_115,115,Swargate to Hinjawadi IT Park,EF4444,3,16.59,58.6,17.0,8.29,24,5,6,13,40.0,1423,46,55,76.1,92.2,0.5,Balanced,Pune
+RT_PUN_115-Dup,115-Dup,Swargate to Hinjawadi Parallel,10B981,3,16.59,58.7,17.0,8.29,40,8,10,22,24.0,1002,19,31,32.1,51.3,45.8,Underutilized,Pune
+RT_PUN_204,204,Katraj to Pune Station,0284C7,3,8.58,32.1,16.0,4.29,30,6,8,16,32.0,910,23,39,38.9,64.7,32.2,Underutilized,Pune
+RT_PUN_42,42,Katraj to Nigdi Corridor,EF4444,4,24.32,85.9,17.0,8.11,24,5,6,13,40.0,2224,71,92,118.8,152.8,100.0,Overcrowded,Pune
+RT_HYD_10H,10H,Secunderabad to Hitec City,EF4444,3,12.61,44.8,16.9,6.31,24,5,6,13,40.0,1390,45,53,74.3,88.4,0.4,Balanced,Hyderabad
+RT_HYD_10H-Dup,10H-Dup,Secunderabad to Hitec City Redundant,10B981,3,12.61,45.0,16.8,6.31,40,8,10,22,24.0,950,18,33,30.5,55.1,49.0,Underutilized,Hyderabad
+RT_HYD_127K,127K,Koti to Kukatpally,10B981,3,15.21,53.2,17.2,7.6,40,8,10,22,24.0,2115,41,59,67.8,98.8,3.6,Balanced,Hyderabad
+RT_HYD_216,216,Mehdipatnam to Gachibowli,0284C7,2,11.24,39.0,17.3,11.24,30,6,8,16,32.0,1690,43,57,72.2,94.7,1.4,Balanced,Hyderabad
+RT_HYD_222,222,Koti to Gachibowli Corridor,0284C7,3,16.04,56.7,17.0,8.02,30,6,8,16,32.0,2617,67,92,111.9,152.7,100.0,Overcrowded,Hyderabad
+RT_HYD_9X,9X,Charminar to Secunderabad,EF4444,3,9.08,32.8,16.6,4.54,24,5,6,13,40.0,636,20,35,34.0,58.7,42.0,Underutilized,Hyderabad

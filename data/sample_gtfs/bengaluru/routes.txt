@@ -1,0 +1,7 @@
+route_id,agency_id,route_short_name,route_long_name,route_type,route_color,route_text_color
+RT_BEN_500-D,Bangalore Metropolitan Transport Corp (BMTC),500-D,Hebbal to Silk Board (ORR),3,EF4444,FFFFFF
+RT_BEN_335-E,Bangalore Metropolitan Transport Corp (BMTC),335-E,Majestic to ITPL Whitefield,3,0284C7,FFFFFF
+RT_BEN_356-C,Bangalore Metropolitan Transport Corp (BMTC),356-C,Majestic to Electronic City,3,10B981,FFFFFF
+RT_BEN_201-G,Bangalore Metropolitan Transport Corp (BMTC),201-G,Banashankari to Indiranagar,3,10B981,FFFFFF
+RT_BEN_500-D-Dup,Bangalore Metropolitan Transport Corp (BMTC),500-D-Dup,Hebbal to Silk Board Redundant,3,EF4444,FFFFFF
+RT_BEN_215-H,Bangalore Metropolitan Transport Corp (BMTC),215-H,Majestic to Banashankari,3,0284C7,FFFFFF

@@ -1,0 +1,9 @@
+route_id,agency_id,route_short_name,route_long_name,route_type,route_color,route_text_color
+RT_DEL_502,Delhi Transport Corporation (DTC),502,Mehrauli to Kashmere Gate,3,EF4444,FFFFFF
+RT_DEL_534,Delhi Transport Corporation (DTC),534,Anand Vihar to Nehru Place,3,0284C7,FFFFFF
+RT_DEL_TMS-Ring,Delhi Transport Corporation (DTC),TMS-Ring,Mudrika Outer Ring Road,3,10B981,FFFFFF
+RT_DEL_711,Delhi Transport Corporation (DTC),711,Janakpuri to Sarai Kale Khan,3,10B981,FFFFFF
+RT_DEL_729,Delhi Transport Corporation (DTC),729,Dwarka to Kashmere Gate,3,EF4444,FFFFFF
+RT_DEL_419,Delhi Transport Corporation (DTC),419,Badarpur to Kashmere Gate,3,0284C7,FFFFFF
+RT_DEL_502-Dup,Delhi Transport Corporation (DTC),502-Dup,Mehrauli to Old Delhi (Parallel),3,EF4444,FFFFFF
+RT_DEL_427,Delhi Transport Corporation (DTC),427,Nehru Place to AIIMS Feeder,3,0284C7,FFFFFF

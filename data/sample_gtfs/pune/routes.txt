@@ -1,0 +1,6 @@
+route_id,agency_id,route_short_name,route_long_name,route_type,route_color,route_text_color
+RT_PUN_115,Pune Mahanagar Parivahan Mahamandal Ltd (PMPML),115,Swargate to Hinjawadi IT Park,3,EF4444,FFFFFF
+RT_PUN_204,Pune Mahanagar Parivahan Mahamandal Ltd (PMPML),204,Katraj to Pune Station,3,0284C7,FFFFFF
+RT_PUN_100,Pune Mahanagar Parivahan Mahamandal Ltd (PMPML),100,Kothrud to Hadapsar,3,10B981,FFFFFF
+RT_PUN_115-Dup,Pune Mahanagar Parivahan Mahamandal Ltd (PMPML),115-Dup,Swargate to Hinjawadi Parallel,3,10B981,FFFFFF
+RT_PUN_42,Pune Mahanagar Parivahan Mahamandal Ltd (PMPML),42,Katraj to Nigdi Corridor,3,EF4444,FFFFFF
