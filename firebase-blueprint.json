@@ -1,0 +1,137 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated transit planner profile stored in Firestore",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "email": { "type": "string", "format": "email", "maxLength": 254 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "role": { "type": "string", "enum": ["planner", "analyst"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "displayName", "role", "createdAt", "updatedAt"]
+    },
+    "OptimizationScenario": {
+      "title": "OptimizationScenario",
+      "description": "Hypothetical frequency and demand-stress scenario saved by a planner",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "agencyId": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "routeId": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "routeShortName": { "type": "string", "minLength": 1, "maxLength": 32 },
+        "baselineDate": { "type": "string", "minLength": 4, "maxLength": 32 },
+        "baselineDemand": { "type": "number" },
+        "scheduledTrips": { "type": "number" },
+        "avgTripDurationMinutes": { "type": "number" },
+        "proposedTrips": { "type": "number" },
+        "hypotheticalDemandChangePct": { "type": "number" },
+        "baselineServiceHours": { "type": "number" },
+        "scenarioServiceHours": { "type": "number" },
+        "dataSource": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "datasetVersion": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "assumptions": { "type": "string", "minLength": 1, "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "name",
+        "agencyId",
+        "routeId",
+        "routeShortName",
+        "baselineDate",
+        "baselineDemand",
+        "scheduledTrips",
+        "avgTripDurationMinutes",
+        "proposedTrips",
+        "hypotheticalDemandChangePct",
+        "baselineServiceHours",
+        "scenarioServiceHours",
+        "dataSource",
+        "datasetVersion",
+        "assumptions",
+        "createdAt"
+      ]
+    },
+    "ReplaySession": {
+      "title": "ReplaySession",
+      "description": "Persisted virtual historical replay session state",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "routeId": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "datasetVersion": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "startTime": { "type": "string", "minLength": 10, "maxLength": 40 },
+        "endTime": { "type": "string", "minLength": 10, "maxLength": 40 },
+        "currentTime": { "type": "string", "minLength": 10, "maxLength": 40 },
+        "speed": { "type": "number" },
+        "status": { "type": "string", "enum": ["paused", "playing", "completed"] },
+        "revealedCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "routeId",
+        "datasetVersion",
+        "startTime",
+        "endTime",
+        "currentTime",
+        "speed",
+        "status",
+        "revealedCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "DatasetManifest": {
+      "title": "DatasetManifest",
+      "description": "Registered transit data source provenance record",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "sourceType": { "type": "string", "enum": ["gtfs", "ridership_hourly", "ridership_daily"] },
+        "datasetVersion": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "sha256": { "type": "string", "minLength": 16, "maxLength": 64 },
+        "routeCount": { "type": "number" },
+        "observationCount": { "type": "number" },
+        "capabilityLevel": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "name",
+        "sourceType",
+        "datasetVersion",
+        "sha256",
+        "routeCount",
+        "observationCount",
+        "capabilityLevel",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profiles isolated by owner UID"
+    },
+    "/scenarios/{scenarioId}": {
+      "schema": { "$ref": "#/entities/OptimizationScenario" },
+      "description": "User-saved optimization scenarios"
+    },
+    "/replay_sessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/ReplaySession" },
+      "description": "User-owned historical replay sessions"
+    },
+    "/dataset_manifests/{manifestId}": {
+      "schema": { "$ref": "#/entities/DatasetManifest" },
+      "description": "User-registered dataset provenance manifests"
+    }
+  }
+}

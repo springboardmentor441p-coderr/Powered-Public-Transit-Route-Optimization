@@ -1,60 +1,53 @@
-## Contributing Guidelines (For Interns / Collaborators)
+# RouteRanker — AI-Powered Public Transit Route Optimization Platform
 
-All interns added as collaborators to this repository must follow the branch workflow below. **Direct commits or pushes to the `main` branch are not allowed.**
+RouteRanker is a full-stack public transit analytics, machine-learning demand forecasting, route clustering, scenario simulation, and virtual historical replay platform built with React, TypeScript, Node.js, Express, Python (Pandas, Scikit-Learn, XGBoost), and Firebase Firestore/Auth.
 
-> Note: `main` only contains the `LICENSE` and `README.md` — it is not used for active development. There is no need to pull the latest `main` into your branch at any point.
- 
+## Key Capabilities
+- **GTFS & MTA Hourly Ridership Ingestion**: Validates and processes Manhattan GTFS archives (`gtfs_m.zip`) and NY Open Data MTA Bus Hourly Ridership (`gxb3-akrn`), preserving raw source files, SHA256 hashes, agency-scoped route identifiers, genuine zero observations, and missing observation gaps.
+- **Exploratory Data Analysis (EDA)**: Interactive Plotly heatmaps, hourly/daily ridership vs. transfer traces, demand distributions, and GTFS shared-stop overlap matrices.
+- **Chronological Demand Forecasting**: Trains and compares Last-Period Baseline, Seasonal-Average Baseline, Linear Regression, Random Forest Regressor, and XGBoost Regressor strictly on causal, timestamp-aligned features.
+- **Route Clustering & Review Priorities**: KMeans (k=2..6 evaluated via silhouette score) and DBSCAN structural peer grouping, paired with explainable matched-period ratio rankings (`demand_per_trip`, `demand_per_service_hour`, `demand_variability_cv`, `corridor_overlap_pct`) and explicit unranked disclosures.
+- **Live Transit Intelligence (GTFS-Realtime)**: Integrates official MTA NYC Bus Protocol Buffer feeds (`VehiclePositions`, `TripUpdates`, and `ServiceAlerts`), matches live vehicles and stop-time delays against static Manhattan GTFS schedules, streams snapshots via Server-Sent Events (SSE) with automatic polling fallback, and surfaces optional Google Maps grounding corridor context.
+- **Live Operational Monitoring & Runtime Controls**: Rolling telemetry, vehicle-position history, derived segment-speed estimates, headway proxies, dynamic live/archive mode, configurable feed/ML refresh intervals, and a passenger-count ingestion boundary for rolling live MAE/RMSE/R²/WAPE when actual boarding labels are available.
+- **Unified Four-Layer Overview & Optimization Studio**: Strictly separates Historical Observations, Static GTFS Schedules, ML Demand Predictions, and Live Transit Telemetry, alongside interactive scenario simulation and leakage-free virtual replay.
 
+## CARTO basemap configuration
 
-
-### 1. Branch Naming
-
-- Every intern must create their own branch off `main`, named after themselves.
-- Suggested naming convention: `firstname-lastname` (all lowercase, hyphen-separated).
-  - Example: `john-doe`, `aisha-khan`
-
-### 2. How to Create Your Branch
-
-**Option A — Clone and push (recommended)**
+The live map uses CARTO Dark Matter tiles. CARTO now requires a Basemaps API key
+for external tile requests. Add the key to the project-root `.env` file:
 
 ```bash
-# Clone the repository
-git clone https://github.com/springboardmentor441p-coder/Powered-Public-Transit-Route-Optimization.git
-
-# Move into the project folder
-cd Powered-Public-Transit-Route-Optimization
-
-# Create and switch to your own branch (off main)
-git checkout -b your-name
-
-# ... make your changes ...
-
-# Stage, commit, and push your changes to YOUR branch only
-git add .
-git commit -m "Describe your change here"
-git push origin your-name
+VITE_CARTO_API_KEY=your_carto_basemaps_key
 ```
 
-**Option B — GitHub UI upload**
+Get a key from https://carto.com/basemaps/apikey/ and keep the OpenStreetMap/CARTO
+attribution visible. Because Vite variables prefixed with `VITE_` are delivered
+to the browser, this key is not a server secret; restrict its allowed website
+referrers in the CARTO dashboard. Restart `npm run dev` after changing `.env`.
+If the key is not configured, the map uses OpenStreetMap tiles instead of
+showing CARTO's API-key watermark.
 
-1. Go to the repository on GitHub.
-2. Switch the branch dropdown from `main` to your own branch (create it first via **Branch: main → View all branches → New branch**, named after yourself).
-3. Once on your branch, use **Add file → Upload files** to upload your code.
-4. Commit directly to your branch (not `main`).
-
-### 3. Rules
-
-- ❌ Do **not** push or upload code directly to `main`.
-- ❌ Do **not** push code to another intern's branch.
-- ✅ Only push/upload code to the branch that carries your own name.
-- Keep uploading/pushing your code to your branch regularly as you make progress. No pull requests are required — your branch itself is the deliverable.
-
-### 4. Summary
-
-| Action | Allowed? |
-|---|---|
-| Push to `main` directly | ❌ No |
-| Create your own branch from `main` | ✅ Yes |
-| Push/upload code to your own branch | ✅ Yes |
-| Push/upload code to someone else's branch | ❌ No |
-| Open a Pull Request | Not required |
+## Quick Start
+1. Install Node.js dependencies:
+   ```bash
+   npm install
+   ```
+2. Set up the Python analytics environment:
+   ```bash
+   python3 -m venv .venv
+   .venv/bin/pip install -r ml/requirements.txt
+   ```
+3. Fetch and process the Manhattan MTA GTFS + 21-day ridership datasets & train ML models:
+   ```bash
+   .venv/bin/python ml/pipeline.py fetch_mta --base-dir .
+   ```
+4. Start the full-stack development server (Express API + Vite frontend on port 3000):
+   ```bash
+   npm run dev
+   ```
+5. Configure live operations in Reports & Settings. For actual live demand accuracy, connect a trusted route-hour passenger-count source to `POST /api/ml/live-observations`; GTFS-Realtime does not provide boarding counts.
+6. Run automated tests:
+   ```bash
+   .venv/bin/pytest ml/tests/test_pipeline.py -v
+   npm test
+   ```

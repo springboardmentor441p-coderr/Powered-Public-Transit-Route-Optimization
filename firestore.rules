@@ -1,0 +1,176 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isAdmin() {
+      return isVerifiedUser() && (
+        request.auth.token.email == 'rkeerthivasan03@gmail.com' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isValidUserProfile(data, userId) {
+      return data.keys().hasAll(['uid', 'email', 'displayName', 'role', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'email', 'displayName', 'role', 'createdAt', 'updatedAt'])
+        && data.uid is string && data.uid == userId && data.uid.size() <= 128
+        && data.email is string && data.email.size() >= 3 && data.email.size() <= 254
+        && data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 120
+        && data.role is string && (data.role == 'planner' || data.role == 'analyst')
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidScenario(data) {
+      return data.keys().hasAll([
+          'ownerId', 'name', 'agencyId', 'routeId', 'routeShortName',
+          'baselineDate', 'baselineDemand', 'scheduledTrips',
+          'avgTripDurationMinutes', 'proposedTrips', 'hypotheticalDemandChangePct',
+          'baselineServiceHours', 'scenarioServiceHours', 'dataSource',
+          'datasetVersion', 'assumptions', 'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId', 'name', 'agencyId', 'routeId', 'routeShortName',
+          'baselineDate', 'baselineDemand', 'scheduledTrips',
+          'avgTripDurationMinutes', 'proposedTrips', 'hypotheticalDemandChangePct',
+          'baselineServiceHours', 'scenarioServiceHours', 'dataSource',
+          'datasetVersion', 'assumptions', 'createdAt'
+        ])
+        && data.ownerId is string && data.ownerId == request.auth.uid && data.ownerId.size() <= 128
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 160
+        && data.agencyId is string && data.agencyId.size() >= 1 && data.agencyId.size() <= 64
+        && data.routeId is string && data.routeId.size() >= 1 && data.routeId.size() <= 64
+        && data.routeShortName is string && data.routeShortName.size() >= 1 && data.routeShortName.size() <= 32
+        && data.baselineDate is string && data.baselineDate.size() >= 4 && data.baselineDate.size() <= 32
+        && data.baselineDemand is number && data.baselineDemand >= 0
+        && data.scheduledTrips is number && data.scheduledTrips > 0
+        && data.avgTripDurationMinutes is number && data.avgTripDurationMinutes > 0
+        && data.proposedTrips is number && data.proposedTrips > 0
+        && data.hypotheticalDemandChangePct is number
+        && data.baselineServiceHours is number && data.baselineServiceHours >= 0
+        && data.scenarioServiceHours is number && data.scenarioServiceHours >= 0
+        && data.dataSource is string && data.dataSource.size() >= 1 && data.dataSource.size() <= 120
+        && data.datasetVersion is string && data.datasetVersion.size() >= 1 && data.datasetVersion.size() <= 64
+        && data.assumptions is string && data.assumptions.size() >= 1 && data.assumptions.size() <= 1000
+        && data.createdAt is timestamp;
+    }
+
+    function isValidReplaySession(data) {
+      return data.keys().hasAll([
+          'ownerId', 'routeId', 'datasetVersion', 'startTime', 'endTime',
+          'currentTime', 'speed', 'status', 'revealedCount', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId', 'routeId', 'datasetVersion', 'startTime', 'endTime',
+          'currentTime', 'speed', 'status', 'revealedCount', 'createdAt', 'updatedAt'
+        ])
+        && data.ownerId is string && data.ownerId == request.auth.uid && data.ownerId.size() <= 128
+        && data.routeId is string && data.routeId.size() >= 1 && data.routeId.size() <= 64
+        && data.datasetVersion is string && data.datasetVersion.size() >= 1 && data.datasetVersion.size() <= 64
+        && data.startTime is string && data.startTime.size() >= 10 && data.startTime.size() <= 40
+        && data.endTime is string && data.endTime.size() >= 10 && data.endTime.size() <= 40
+        && data.currentTime is string && data.currentTime.size() >= 10 && data.currentTime.size() <= 40
+        && data.speed is number && data.speed > 0 && data.speed <= 16
+        && data.status is string && (data.status == 'paused' || data.status == 'playing' || data.status == 'completed')
+        && data.revealedCount is number && data.revealedCount >= 0
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidDatasetManifest(data) {
+      return data.keys().hasAll([
+          'ownerId', 'name', 'sourceType', 'datasetVersion',
+          'sha256', 'routeCount', 'observationCount', 'capabilityLevel', 'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId', 'name', 'sourceType', 'datasetVersion',
+          'sha256', 'routeCount', 'observationCount', 'capabilityLevel', 'createdAt'
+        ])
+        && data.ownerId is string && data.ownerId == request.auth.uid && data.ownerId.size() <= 128
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 160
+        && data.sourceType is string && (data.sourceType == 'gtfs' || data.sourceType == 'ridership_hourly' || data.sourceType == 'ridership_daily')
+        && data.datasetVersion is string && data.datasetVersion.size() >= 1 && data.datasetVersion.size() <= 64
+        && data.sha256 is string && data.sha256.size() >= 16 && data.sha256.size() <= 64
+        && data.routeCount is number && data.routeCount >= 0
+        && data.observationCount is number && data.observationCount >= 0
+        && data.capabilityLevel is string && data.capabilityLevel.size() >= 1 && data.capabilityLevel.size() <= 64
+        && data.createdAt is timestamp;
+    }
+
+    match /users/{userId} {
+      allow get: if isSignedIn() && isValidId(userId) && (request.auth.uid == userId || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isVerifiedUser() && isValidId(userId) && request.auth.uid == userId
+        && isValidUserProfile(incoming(), userId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isVerifiedUser() && isValidId(userId) && request.auth.uid == userId
+        && isValidUserProfile(incoming(), userId)
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'updatedAt']);
+      allow delete: if false;
+    }
+
+    match /scenarios/{scenarioId} {
+      allow get: if isSignedIn() && isValidId(scenarioId) && (resource.data.ownerId == request.auth.uid || isAdmin());
+      allow list: if isSignedIn() && (resource.data.ownerId == request.auth.uid || isAdmin());
+      allow create: if isVerifiedUser() && isValidId(scenarioId)
+        && isValidScenario(incoming())
+        && incoming().createdAt == request.time;
+      allow update: if false;
+      allow delete: if isVerifiedUser() && isValidId(scenarioId) && (existing().ownerId == request.auth.uid || isAdmin());
+    }
+
+    match /replay_sessions/{sessionId} {
+      allow get: if isSignedIn() && isValidId(sessionId) && (resource.data.ownerId == request.auth.uid || isAdmin());
+      allow list: if isSignedIn() && (resource.data.ownerId == request.auth.uid || isAdmin());
+      allow create: if isVerifiedUser() && isValidId(sessionId)
+        && isValidReplaySession(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isVerifiedUser() && isValidId(sessionId)
+        && isValidReplaySession(incoming())
+        && (existing().ownerId == request.auth.uid || isAdmin())
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['currentTime', 'speed', 'status', 'revealedCount', 'updatedAt']);
+      allow delete: if isVerifiedUser() && isValidId(sessionId) && (existing().ownerId == request.auth.uid || isAdmin());
+    }
+
+    match /dataset_manifests/{manifestId} {
+      allow get: if isSignedIn() && isValidId(manifestId) && (resource.data.ownerId == request.auth.uid || isAdmin());
+      allow list: if isSignedIn() && (resource.data.ownerId == request.auth.uid || isAdmin());
+      allow create: if isVerifiedUser() && isValidId(manifestId)
+        && isValidDatasetManifest(incoming())
+        && incoming().createdAt == request.time;
+      allow update: if false;
+      allow delete: if isVerifiedUser() && isValidId(manifestId) && (existing().ownerId == request.auth.uid || isAdmin());
+    }
+  }
+}
