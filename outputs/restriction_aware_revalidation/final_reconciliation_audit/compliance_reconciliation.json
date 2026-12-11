@@ -1,0 +1,24 @@
+{
+  "total_compliance_records": 7263,
+  "unique_pattern_ids": 7263,
+  "duplicate_pattern_ids_count": 0,
+  "missing_pattern_ids_count": 0,
+  "compliance_status_counts": {
+    "COMPLIANT_WITH_DOCUMENTED_LIMITATIONS": 624,
+    "NOT_EVALUATED": 1579,
+    "RESTRICTION_COMPLIANT": 4452,
+    "RESTRICTION_REVIEW_REQUIRED": 608
+  },
+  "compliance_sum_equals_expected": true,
+  "incomplete_routes_marked_not_evaluated": 1579,
+  "incomplete_routes_misclassified": 0,
+  "documented_limitations_count": 624,
+  "review_required_count": 608,
+  "routes_with_unsupported_restrictions": 1396,
+  "routes_with_malformed_relations": 608,
+  "prohibited_transitions_detected": 0,
+  "via_node_encounters_total": 2326,
+  "via_way_encounters_total": 8539,
+  "restrictions_enforced_total": 10865,
+  "matches_revalidation_summary": true
+}

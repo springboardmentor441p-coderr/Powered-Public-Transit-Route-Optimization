@@ -1,0 +1,13 @@
+{
+  "warnings": [
+    "All reconstructed routes carry operational_status=NOT_OPERATIONALLY_VALIDATED.",
+    "1579 incomplete routes and 95 invalid-source-geometry routes excluded from VKT/length metrics."
+  ],
+  "limitations": [
+    "Scheduled VKT is derived from GTFS trip_count and reconstructed road lengths, not actual operated AVL telemetry.",
+    "No passenger demand, travel-time, or congestion data is present; no demand or speed claims are made."
+  ],
+  "incomplete_patterns_count": 1579,
+  "restriction_limitations": "18 disconnected via-way relations (INSUFFICIENT_MEMBER_EVIDENCE) and 10 malformed relations remain unenforced.",
+  "operational_status": "NOT_OPERATIONALLY_VALIDATED"
+}

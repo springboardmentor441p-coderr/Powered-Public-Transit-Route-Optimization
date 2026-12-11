@@ -1,0 +1,14 @@
+{
+  "total_relations": 443,
+  "enforced_total": 415,
+  "enforced_via_node": 229,
+  "enforced_via_way": 186,
+  "insufficient_member_evidence": 18,
+  "malformed_relations": 10,
+  "non_applicable_to_bus": 0,
+  "conditionally_applicable": 0,
+  "unsupported_valid_relations": 0,
+  "rss_after_graph_mb": 3644.33,
+  "rss_after_via_way_index_mb": 3576.42,
+  "index_memory_overhead_mb": -67.91
+}

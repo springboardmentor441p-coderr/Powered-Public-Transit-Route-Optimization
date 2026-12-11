@@ -1,0 +1,90 @@
+{
+  "tolerance_m": 25.0,
+  "resample_step_m": 10.0,
+  "patterns": [
+    {
+      "pattern_id": "PAT_1030_1_d91c4e1fad",
+      "route_short_name": "143",
+      "shape_comparison": {
+        "shape_id": "143 DOWN",
+        "status": "COMPARED",
+        "gtfs_shape_length_m": 5801.3,
+        "reconstructed_road_length_m": 5827.0,
+        "length_diff_m": 25.7,
+        "length_ratio": 1.0044,
+        "relative_length_diff_pct": 0.44,
+        "shape_coverage_by_road_pct": 90.21,
+        "road_coverage_by_shape_pct": 90.75,
+        "coverage_tolerance_m": 25.0,
+        "mean_deviation_m": 10.13,
+        "median_deviation_m": 2.06,
+        "p95_deviation_m": 60.99,
+        "max_deviation_m": 152.28,
+        "shape_to_road_mean_m": 11.51,
+        "shape_to_road_median_m": 2.1,
+        "shape_to_road_p95_m": 62.14,
+        "shape_to_road_max_m": 169.85,
+        "repeated_physical_distance_m": 0.0,
+        "has_redundant_loop_or_backtrack": false,
+        "has_reversed_progression": false,
+        "has_large_gap": true
+      }
+    },
+    {
+      "pattern_id": "PAT_1007_0_81a726fc62",
+      "route_short_name": "G-3",
+      "shape_comparison": {
+        "shape_id": "G-3 UP",
+        "status": "COMPARED",
+        "gtfs_shape_length_m": 19220.1,
+        "reconstructed_road_length_m": 22589.18,
+        "length_diff_m": 3369.08,
+        "length_ratio": 1.1753,
+        "relative_length_diff_pct": 17.53,
+        "shape_coverage_by_road_pct": 99.95,
+        "road_coverage_by_shape_pct": 99.11,
+        "coverage_tolerance_m": 25.0,
+        "mean_deviation_m": 3.51,
+        "median_deviation_m": 1.81,
+        "p95_deviation_m": 11.42,
+        "max_deviation_m": 121.1,
+        "shape_to_road_mean_m": 2.32,
+        "shape_to_road_median_m": 1.73,
+        "shape_to_road_p95_m": 7.04,
+        "shape_to_road_max_m": 33.05,
+        "repeated_physical_distance_m": 1565.02,
+        "has_redundant_loop_or_backtrack": true,
+        "has_reversed_progression": false,
+        "has_large_gap": true
+      }
+    },
+    {
+      "pattern_id": "PAT_1007_1_2196f53d88",
+      "route_short_name": "G-3",
+      "shape_comparison": {
+        "shape_id": "G-3 DOWN",
+        "status": "COMPARED",
+        "gtfs_shape_length_m": 20246.38,
+        "reconstructed_road_length_m": 20304.64,
+        "length_diff_m": 58.26,
+        "length_ratio": 1.0029,
+        "relative_length_diff_pct": 0.29,
+        "shape_coverage_by_road_pct": 99.95,
+        "road_coverage_by_shape_pct": 100.0,
+        "coverage_tolerance_m": 25.0,
+        "mean_deviation_m": 5.12,
+        "median_deviation_m": 3.45,
+        "p95_deviation_m": 13.63,
+        "max_deviation_m": 21.78,
+        "shape_to_road_mean_m": 5.12,
+        "shape_to_road_median_m": 3.43,
+        "shape_to_road_p95_m": 13.64,
+        "shape_to_road_max_m": 33.25,
+        "repeated_physical_distance_m": 0.0,
+        "has_redundant_loop_or_backtrack": false,
+        "has_reversed_progression": false,
+        "has_large_gap": false
+      }
+    }
+  ]
+}

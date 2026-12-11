@@ -1,0 +1,1408 @@
+{
+  "pbf_source": "dataset/processed/bengaluru_roads.osm.pbf",
+  "total_conflicts_recorded": 0,
+  "sample_conflicts": [],
+  "total_turn_restrictions": 443,
+  "sample_turn_restrictions": [
+    {
+      "relation_id": 3394679,
+      "restriction_type": "no_right_turn",
+      "from_way_id": null,
+      "via_node_id": 1466495041,
+      "via_way_id": null,
+      "to_way_id": null,
+      "is_complete": false,
+      "is_supported": false,
+      "tags": {
+        "restriction": "no_right_turn",
+        "type": "restriction"
+      }
+    },
+    {
+      "relation_id": 3544420,
+      "restriction_type": "no_straight_on",
+      "from_way_id": null,
+      "via_node_id": 248455447,
+      "via_way_id": null,
+      "to_way_id": null,
+      "is_complete": false,
+      "is_supported": false,
+      "tags": {
+        "restriction": "no_straight_on",
+        "type": "restriction"
+      }
+    },
+    {
+      "relation_id": 7923640,
+      "restriction_type": "no_right_turn",
+      "from_way_id": 1453813592,
+      "via_node_id": 309594909,
+      "via_way_id": null,
+      "to_way_id": 1541213585,
+      "is_complete": true,
+      "is_supported": true,
+      "tags": {
+        "restriction": "no_right_turn",
+        "type": "restriction"
+      }
+    },
+    {
+      "relation_id": 15514703,
+      "restriction_type": "no_right_turn",
+      "from_way_id": null,
+      "via_node_id": 11930113697,
+      "via_way_id": null,
+      "to_way_id": null,
+      "is_complete": false,
+      "is_supported": false,
+      "tags": {
+        "restriction": "no_right_turn",
+        "type": "restriction"
+      }
+    },
+    {
+      "relation_id": 15515601,
+      "restriction_type": "no_u_turn",
+      "from_way_id": 1110178942,
+      "via_node_id": null,
+      "via_way_id": 1110178940,
+      "to_way_id": 1148194090,
+      "is_complete": true,
+      "is_supported": false,
+      "tags": {
+        "restriction": "no_u_turn",
+        "type": "restriction"
+      }
+    },
+    {
+      "relation_id": 15515602,
+      "restriction_type": "no_right_turn",
+      "from_way_id": 1110178942,
+      "via_node_id": 10121050217,
+      "via_way_id": null,
+      "to_way_id": 1110178940,
+      "is_complete": true,
+      "is_supported": true,
+      "tags": {
+        "restriction": "no_right_turn",
+        "type": "restriction"
+      }
+    },
+    {
+      "relation_id": 15519109,
+      "restriction_type": "no_u_turn",
+      "from_way_id": 1148395507,
+      "via_node_id": null,
+      "via_way_id": 1148395510,
+      "to_way_id": 1148395511,
+      "is_complete": true,
+      "is_supported": false,
+      "tags": {
+        "restriction": "no_u_turn",
+        "type": "restriction"
+      }
+    },
+    {
+      "relation_id": 15519215,
+      "restriction_type": "no_u_turn",
+      "from_way_id": 1539996892,
+      "via_node_id": null,
+      "via_way_id": 1148408385,
+      "to_way_id": 1539996891,
+      "is_complete": true,
+      "is_supported": false,
+      "tags": {
+        "restriction": "no_u_turn",
+        "type": "restriction"
+      }
+    },
+    {
+      "relation_id": 15519333,
+      "restriction_type": "no_u_turn",
+      "from_way_id": 1049581953,
+      "via_node_id": null,
+      "via_way_id": 392364007,
+      "to_way_id": 1049501590,
+      "is_complete": true,
+      "is_supported": false,
+      "tags": {
+        "restriction": "no_u_turn",
+        "type": "restriction"
+      }
+    },
+    {
+      "relation_id": 15519509,
+      "restriction_type": "no_u_turn",
+      "from_way_id": 554803421,
+      "via_node_id": null,
+      "via_way_id": 554803418,
+      "to_way_id": 1148442661,
+      "is_complete": true,
+      "is_supported": false,
+      "tags": {
+        "restriction": "no_u_turn",
+        "type": "restriction"
+      }
+    },
+    {
+      "relation_id": 15520009,
+      "restriction_type": "no_u_turn",
+      "from_way_id": 1113559566,
+      "via_node_id": null,
+      "via_way_id": 1113559570,
+      "to_way_id": 1113559569,
+      "is_complete": true,
+      "is_supported": false,
+      "tags": {
+        "restriction": "no_u_turn",
+        "type": "restriction"
+      }
+    },
+    {
+      "relation_id": 15523050,
+      "restriction_type": "no_right_turn",
+      "from_way_id": null,
+      "via_node_id": 10291078963,
+      "via_way_id": null,
+      "to_way_id": null,
+      "is_complete": false,
+      "is_supported": false,
+      "tags": {
+        "restriction": "no_right_turn",
+        "type": "restriction"
+      }
+    },
+    {
+      "relation_id": 15542007,
+      "restriction_type": "no_u_turn",
+      "from_way_id": 1374011189,
+      "via_node_id": null,
+      "via_way_id": 72099305,
+      "to_way_id": 1374011190,
+      "is_complete": true,
+      "is_supported": false,
+      "tags": {
+        "restriction": "no_u_turn",
+        "type": "restriction"
+      }
+    },
+    {
+      "relation_id": 15542008,
+      "restriction_type": "no_u_turn",
+      "from_way_id": 1246310096,
+      "via_node_id": null,
+      "via_way_id": 72099305,
+      "to_way_id": 1374011188,
+      "is_complete": true,
+      "is_supported": false,
+      "tags": {
+        "restriction": "no_u_turn",
+        "type": "restriction"
+      }
+    },
+    {
+      "relation_id": 15542488,
+      "restriction_type": "no_u_turn",
+      "from_way_id": 558769481,
+      "via_node_id": null,
+      "via_way_id": 558769495,
+      "to_way_id": 558769473,
+      "is_complete": true,
+      "is_supported": false,
+      "tags": {
+        "restriction": "no_u_turn",
+        "type": "restriction"
+      }
+    },
+    {
+      "relation_id": 15545356,
+      "restriction_type": "no_right_turn",
+      "from_way_id": 1452617368,
+      "via_node_id": 12119649210,
+      "via_way_id": null,
+      "to_way_id": 1308734871,
+      "is_complete": true,
+      "is_supported": true,
+      "tags": {
+        "restriction": "no_right_turn",
+        "type": "restriction"
+      }
+    },
+    {
+      "relation_id": 15570525,
+      "restriction_type": "no_right_turn",
+      "from_way_id": 1109964187,
+      "via_node_id": 458152119,
+      "via_way_id": null,
+      "to_way_id": 1092037387,
+      "is_complete": true,
+      "is_supported": true,
+      "tags": {
+        "restriction": "no_right_turn",
+        "type": "restriction"
+      }
+    },
+    {
+      "relation_id": 15611632,
+      "restriction_type": "no_u_turn",
+      "from_way_id": 1543213604,
+      "via_node_id": 6485070849,
+      "via_way_id": null,
+      "to_way_id": 1543213603,
+      "is_complete": true,
+      "is_supported": true,
+      "tags": {
+        "restriction": "no_u_turn",
+        "type": "restriction"
+      }
+    },
+    {
+      "relation_id": 15662622,
+      "restriction_type": "no_left_turn",
+      "from_way_id": 1148718165,
+      "via_node_id": 663596568,
+      "via_way_id": null,
+      "to_way_id": 506310567,
+      "is_complete": true,
+      "is_supported": true,
+      "tags": {
+        "restriction": "no_left_turn",
+        "type": "restriction"
+      }
+    },
+    {
+      "relation_id": 15796534,
+      "restriction_type": "no_u_turn",
+      "from_way_id": 1167883101,
+      "via_node_id": null,
+      "via_way_id": 1167883100,
+      "to_way_id": 1373937979,
+      "is_complete": true,
+      "is_supported": false,
+      "tags": {
+        "restriction": "no_u_turn",
+        "type": "restriction"
+      }
+    },
+    {
+      "relation_id": 15983087,
+      "restriction_type": "no_right_turn",
+      "from_way_id": null,
+      "via_node_id": 6410869389,
+      "via_way_id": null,
+      "to_way_id": null,
+      "is_complete": false,
+      "is_supported": false,
+      "tags": {
+        "restriction": "no_right_turn",
+        "type": "restriction"
+      }
+    },
+    {
+      "relation_id": 16226322,
+      "restriction_type": "no_left_turn",
+      "from_way_id": 1453821325,
+      "via_node_id": 4105324822,
+      "via_way_id": null,
+      "to_way_id": 610101763,
+      "is_complete": true,
+      "is_supported": true,
+      "tags": {
+        "restriction": "no_left_turn",
+        "type": "restriction"
+      }
+    },
+    {
+      "relation_id": 16347595,
+      "restriction_type": "no_right_turn",
+      "from_way_id": 1474594104,
+      "via_node_id": 4692270062,
+      "via_way_id": null,
+      "to_way_id": 1474594105,
+      "is_complete": true,
+      "is_supported": true,
+      "tags": {
+        "restriction": "no_right_turn",
+        "type": "restriction"
+      }
+    },
+    {
+      "relation_id": 16347679,
+      "restriction_type": "no_u_turn",
+      "from_way_id": 1208979697,
+      "via_node_id": null,
+      "via_way_id": 334633590,
+      "to_way_id": 1208979696,
+      "is_complete": true,
+      "is_supported": false,
+      "tags": {
+        "restriction": "no_u_turn",
+        "type": "restriction"
+      }
+    },
+    {
+      "relation_id": 16347680,
+      "restriction_type": "no_right_turn",
+      "from_way_id": 1208979697,
+      "via_node_id": 1331989770,
+      "via_way_id": null,
+      "to_way_id": 334633590,
+      "is_complete": true,
+      "is_supported": true,
+      "tags": {
+        "restriction": "no_right_turn",
+        "type": "restriction"
+      }
+    },
+    {
+      "relation_id": 16347681,
+      "restriction_type": "no_u_turn",
+      "from_way_id": 1208979694,
+      "via_node_id": null,
+      "via_way_id": 334633590,
+      "to_way_id": 1208979695,
+      "is_complete": true,
+      "is_supported": false,
+      "tags": {
+        "restriction": "no_u_turn",
+        "type": "restriction"
+      }
+    },
+    {
+      "relation_id": 16347682,
+      "restriction_type": "no_right_turn",
+      "from_way_id": 1208979694,
+      "via_node_id": 1732873702,
+      "via_way_id": null,
+      "to_way_id": 334633590,
+      "is_complete": true,
+      "is_supported": true,
+      "tags": {
+        "restriction": "no_right_turn",
+        "type": "restriction"
+      }
+    },
+    {
+      "relation_id": 16389885,
+      "restriction_type": "no_straight_on",
+      "from_way_id": null,
+      "via_node_id": 1124802840,
+      "via_way_id": null,
+      "to_way_id": null,
+      "is_complete": false,
+      "is_supported": false,
+      "tags": {
+        "restriction": "no_straight_on",
+        "type": "restriction"
+      }
+    },
+    {
+      "relation_id": 16766756,
+      "restriction_type": "no_u_turn",
+      "from_way_id": 1227518988,
+      "via_node_id": null,
+      "via_way_id": 1227518983,
+      "to_way_id": 1227518987,
+      "is_complete": true,
+      "is_supported": false,
+      "tags": {
+        "restriction": "no_u_turn",
+        "type": "restriction"
+      }
+    },
+    {
+      "relation_id": 16774252,
+      "restriction_type": "no_right_turn",
+      "from_way_id": null,
+      "via_node_id": 282774891,
+      "via_way_id": null,
+      "to_way_id": null,
+      "is_complete": false,
+      "is_supported": false,
+      "tags": {
+        "restriction": "no_right_turn",
+        "type": "restriction"
+      }
+    },
+    {
+      "relation_id": 16934970,
+      "restriction_type": "no_u_turn",
+      "from_way_id": null,
+      "via_node_id": 8989801916,
+      "via_way_id": null,
+      "to_way_id": null,
+      "is_complete": false,
+      "is_supported": false,
+      "tags": {
+        "restriction": "no_u_turn",
+        "type": "restriction"
+      }
+    },
+    {
+      "relation_id": 17362597,
+      "restriction_type": "no_right_turn",
+      "from_way_id": 1343978573,
+      "via_node_id": 9933396072,
+      "via_way_id": null,
+      "to_way_id": 1343978574,
+      "is_complete": true,
+      "is_supported": true,
+      "tags": {
+        "restriction": "no_right_turn",
+        "type": "restriction"
+      }
+    },
+    {
+      "relation_id": 17402533,
+      "restriction_type": "no_u_turn",
+      "from_way_id": 558769495,
+      "via_node_id": null,
+      "via_way_id": 558769473,
+      "to_way_id": 558769498,
+      "is_complete": true,
+      "is_supported": false,
+      "tags": {
+        "restriction": "no_u_turn",
+        "type": "restriction"
+      }
+    },
+    {
+      "relation_id": 17569995,
+      "restriction_type": "no_right_turn",
+      "from_way_id": 1259660749,
+      "via_node_id": 11306430808,
+      "via_way_id": null,
+      "to_way_id": 760115260,
+      "is_complete": true,
+      "is_supported": true,
+      "tags": {
+        "restriction": "no_right_turn",
+        "type": "restriction"
+      }
+    },
+    {
+      "relation_id": 17572047,
+      "restriction_type": "no_u_turn",
+      "from_way_id": 1280763064,
+      "via_node_id": null,
+      "via_way_id": 377248114,
+      "to_way_id": 1280763065,
+      "is_complete": true,
+      "is_supported": false,
+      "tags": {
+        "restriction": "no_u_turn",
+        "type": "restriction"
+      }
+    },
+    {
+      "relation_id": 17841839,
+      "restriction_type": "no_right_turn",
+      "from_way_id": null,
+      "via_node_id": 11039672068,
+      "via_way_id": null,
+      "to_way_id": null,
+      "is_complete": false,
+      "is_supported": false,
+      "tags": {
+        "restriction": "no_right_turn",
+        "type": "restriction"
+      }
+    },
+    {
+      "relation_id": 17854943,
+      "restriction_type": "no_u_turn",
+      "from_way_id": 1302458337,
+      "via_node_id": null,
+      "via_way_id": 1302458334,
+      "to_way_id": 1302458336,
+      "is_complete": true,
+      "is_supported": false,
+      "tags": {
+        "restriction": "no_u_turn",
+        "type": "restriction"
+      }
+    },
+    {
+      "relation_id": 17854992,
+      "restriction_type": "no_right_turn",
+      "from_way_id": 1302461388,
+      "via_node_id": 1678236164,
+      "via_way_id": null,
+      "to_way_id": 1302461389,
+      "is_complete": true,
+      "is_supported": true,
+      "tags": {
+        "restriction": "no_right_turn",
+        "type": "restriction"
+      }
+    },
+    {
+      "relation_id": 17855187,
+      "restriction_type": "no_right_turn",
+      "from_way_id": 1302477770,
+      "via_node_id": 1600131616,
+      "via_way_id": null,
+      "to_way_id": 1302477771,
+      "is_complete": true,
+      "is_supported": true,
+      "tags": {
+        "restriction": "no_right_turn",
+        "type": "restriction"
+      }
+    },
+    {
+      "relation_id": 17863160,
+      "restriction_type": "no_right_turn",
+      "from_way_id": 1302982572,
+      "via_node_id": 1960748964,
+      "via_way_id": null,
+      "to_way_id": 1302982573,
+      "is_complete": true,
+      "is_supported": true,
+      "tags": {
+        "restriction": "no_right_turn",
+        "type": "restriction"
+      }
+    },
+    {
+      "relation_id": 17863412,
+      "restriction_type": "no_right_turn",
+      "from_way_id": 1540930503,
+      "via_node_id": 7457330129,
+      "via_way_id": null,
+      "to_way_id": 1540930504,
+      "is_complete": true,
+      "is_supported": true,
+      "tags": {
+        "restriction": "no_right_turn",
+        "type": "restriction"
+      }
+    },
+    {
+      "relation_id": 17934034,
+      "restriction_type": "no_u_turn",
+      "from_way_id": 162583705,
+      "via_node_id": null,
+      "via_way_id": 1278402041,
+      "to_way_id": 1307247738,
+      "is_complete": true,
+      "is_supported": false,
+      "tags": {
+        "restriction": "no_u_turn",
+        "type": "restriction"
+      }
+    },
+    {
+      "relation_id": 18006023,
+      "restriction_type": "no_right_turn",
+      "from_way_id": 1313221976,
+      "via_node_id": 296031838,
+      "via_way_id": null,
+      "to_way_id": 1313221977,
+      "is_complete": true,
+      "is_supported": true,
+      "tags": {
+        "restriction": "no_right_turn",
+        "type": "restriction"
+      }
+    },
+    {
+      "relation_id": 18177188,
+      "restriction_type": "no_right_turn",
+      "from_way_id": 1539997760,
+      "via_node_id": 7100647716,
+      "via_way_id": null,
+      "to_way_id": 1539997761,
+      "is_complete": true,
+      "is_supported": true,
+      "tags": {
+        "restriction": "no_right_turn",
+        "type": "restriction"
+      }
+    },
+    {
+      "relation_id": 18300123,
+      "restriction_type": "no_u_turn",
+      "from_way_id": 1335005721,
+      "via_node_id": 308069085,
+      "via_way_id": null,
+      "to_way_id": 1335005722,
+      "is_complete": true,
+      "is_supported": true,
+      "tags": {
+        "restriction": "no_u_turn",
+        "type": "restriction"
+      }
+    },
+    {
+      "relation_id": 18303630,
+      "restriction_type": "no_u_turn",
+      "from_way_id": 1335283669,
+      "via_node_id": 11573080616,
+      "via_way_id": null,
+      "to_way_id": 1335283670,
+      "is_complete": true,
+      "is_supported": true,
+      "tags": {
+        "restriction": "no_u_turn",
+        "type": "restriction"
+      }
+    },
+    {
+      "relation_id": 18303631,
+      "restriction_type": "no_u_turn",
+      "from_way_id": 1335284020,
+      "via_node_id": 11030441041,
+      "via_way_id": null,
+      "to_way_id": 1290158380,
+      "is_complete": true,
+      "is_supported": true,
+      "tags": {
+        "restriction": "no_u_turn",
+        "type": "restriction"
+      }
+    },
+    {
+      "relation_id": 18304470,
+      "restriction_type": "no_right_turn",
+      "from_way_id": 1335370222,
+      "via_node_id": 12069582177,
+      "via_way_id": null,
+      "to_way_id": 1335370223,
+      "is_complete": true,
+      "is_supported": true,
+      "tags": {
+        "restriction": "no_right_turn",
+        "type": "restriction"
+      }
+    },
+    {
+      "relation_id": 18306646,
+      "restriction_type": "no_right_turn",
+      "from_way_id": 1374043316,
+      "via_node_id": 5016738833,
+      "via_way_id": null,
+      "to_way_id": 1374043317,
+      "is_complete": true,
+      "is_supported": true,
+      "tags": {
+        "restriction": "no_right_turn",
+        "type": "restriction"
+      }
+    },
+    {
+      "relation_id": 18306823,
+      "restriction_type": "no_right_turn",
+      "from_way_id": 1285966791,
+      "via_node_id": 11928446242,
+      "via_way_id": null,
+      "to_way_id": 1335886777,
+      "is_complete": true,
+      "is_supported": true,
+      "tags": {
+        "restriction": "no_right_turn",
+        "type": "restriction"
+      }
+    },
+    {
+      "relation_id": 18306853,
+      "restriction_type": "no_right_turn",
+      "from_way_id": 1335893435,
+      "via_node_id": 310397447,
+      "via_way_id": null,
+      "to_way_id": 1335893436,
+      "is_complete": true,
+      "is_supported": true,
+      "tags": {
+        "restriction": "no_right_turn",
+        "type": "restriction"
+      }
+    },
+    {
+      "relation_id": 18365940,
+      "restriction_type": "no_u_turn",
+      "from_way_id": 1339831161,
+      "via_node_id": 1883683035,
+      "via_way_id": null,
+      "to_way_id": 1339833556,
+      "is_complete": true,
+      "is_supported": true,
+      "tags": {
+        "restriction": "no_u_turn",
+        "type": "restriction"
+      }
+    },
+    {
+      "relation_id": 18374023,
+      "restriction_type": "no_right_turn",
+      "from_way_id": 1340257805,
+      "via_node_id": 306618704,
+      "via_way_id": null,
+      "to_way_id": 413271593,
+      "is_complete": true,
+      "is_supported": true,
+      "tags": {
+        "restriction": "no_right_turn",
+        "type": "restriction"
+      }
+    },
+    {
+      "relation_id": 18654736,
+      "restriction_type": "no_u_turn",
+      "from_way_id": 1474602676,
+      "via_node_id": null,
+      "via_way_id": 760115260,
+      "to_way_id": 1474602675,
+      "is_complete": true,
+      "is_supported": false,
+      "tags": {
+        "restriction": "no_u_turn",
+        "type": "restriction"
+      }
+    },
+    {
+      "relation_id": 18658837,
+      "restriction_type": "no_u_turn",
+      "from_way_id": 1479963422,
+      "via_node_id": null,
+      "via_way_id": 1133444480,
+      "to_way_id": 1150877185,
+      "is_complete": true,
+      "is_supported": false,
+      "tags": {
+        "restriction": "no_u_turn",
+        "type": "restriction"
+      }
+    },
+    {
+      "relation_id": 18751058,
+      "restriction_type": "no_right_turn",
+      "from_way_id": 1281153753,
+      "via_node_id": 12167700027,
+      "via_way_id": null,
+      "to_way_id": 135401453,
+      "is_complete": true,
+      "is_supported": true,
+      "tags": {
+        "restriction": "no_right_turn",
+        "type": "restriction"
+      }
+    },
+    {
+      "relation_id": 18751279,
+      "restriction_type": "no_right_turn",
+      "from_way_id": 1362788412,
+      "via_node_id": 529006140,
+      "via_way_id": null,
+      "to_way_id": 1362788413,
+      "is_complete": true,
+      "is_supported": true,
+      "tags": {
+        "restriction": "no_right_turn",
+        "type": "restriction"
+      }
+    },
+    {
+      "relation_id": 18859757,
+      "restriction_type": "no_right_turn",
+      "from_way_id": 1369015505,
+      "via_node_id": 7466389299,
+      "via_way_id": null,
+      "to_way_id": 1369015506,
+      "is_complete": true,
+      "is_supported": true,
+      "tags": {
+        "restriction": "no_right_turn",
+        "type": "restriction"
+      }
+    },
+    {
+      "relation_id": 18860524,
+      "restriction_type": "no_right_turn",
+      "from_way_id": 1369114853,
+      "via_node_id": 306617262,
+      "via_way_id": null,
+      "to_way_id": 1369114854,
+      "is_complete": true,
+      "is_supported": true,
+      "tags": {
+        "restriction": "no_right_turn",
+        "type": "restriction"
+      }
+    },
+    {
+      "relation_id": 18866909,
+      "restriction_type": "no_straight_on",
+      "from_way_id": 1369547325,
+      "via_node_id": 247991563,
+      "via_way_id": null,
+      "to_way_id": 1148478712,
+      "is_complete": true,
+      "is_supported": true,
+      "tags": {
+        "restriction": "no_straight_on",
+        "type": "restriction"
+      }
+    },
+    {
+      "relation_id": 18870500,
+      "restriction_type": "no_u_turn",
+      "from_way_id": 1369863036,
+      "via_node_id": null,
+      "via_way_id": 1369863031,
+      "to_way_id": 1369863037,
+      "is_complete": true,
+      "is_supported": false,
+      "tags": {
+        "restriction": "no_u_turn",
+        "type": "restriction"
+      }
+    },
+    {
+      "relation_id": 18891643,
+      "restriction_type": "no_u_turn",
+      "from_way_id": 1540920276,
+      "via_node_id": null,
+      "via_way_id": 1092055284,
+      "to_way_id": 1540920277,
+      "is_complete": true,
+      "is_supported": false,
+      "tags": {
+        "restriction": "no_u_turn",
+        "type": "restriction"
+      }
+    },
+    {
+      "relation_id": 18891666,
+      "restriction_type": "no_right_turn",
+      "from_way_id": 1371040054,
+      "via_node_id": 11017544422,
+      "via_way_id": null,
+      "to_way_id": 1371040055,
+      "is_complete": true,
+      "is_supported": true,
+      "tags": {
+        "restriction": "no_right_turn",
+        "type": "restriction"
+      }
+    },
+    {
+      "relation_id": 18892273,
+      "restriction_type": "no_right_turn",
+      "from_way_id": 1371069937,
+      "via_node_id": 11303773732,
+      "via_way_id": null,
+      "to_way_id": 1371069938,
+      "is_complete": true,
+      "is_supported": true,
+      "tags": {
+        "restriction": "no_right_turn",
+        "type": "restriction"
+      }
+    },
+    {
+      "relation_id": 18892287,
+      "restriction_type": "no_u_turn",
+      "from_way_id": 1371070563,
+      "via_node_id": null,
+      "via_way_id": 45921062,
+      "to_way_id": 1371070564,
+      "is_complete": true,
+      "is_supported": false,
+      "tags": {
+        "restriction": "no_u_turn",
+        "type": "restriction"
+      }
+    },
+    {
+      "relation_id": 18896999,
+      "restriction_type": "no_right_turn",
+      "from_way_id": 1286973770,
+      "via_node_id": null,
+      "via_way_id": 1286973769,
+      "to_way_id": 1283606859,
+      "is_complete": true,
+      "is_supported": false,
+      "tags": {
+        "restriction": "no_right_turn",
+        "type": "restriction"
+      }
+    },
+    {
+      "relation_id": 18900673,
+      "restriction_type": "no_u_turn",
+      "from_way_id": 1369015808,
+      "via_node_id": 1326430772,
+      "via_way_id": null,
+      "to_way_id": 1371963747,
+      "is_complete": true,
+      "is_supported": true,
+      "tags": {
+        "restriction": "no_u_turn",
+        "type": "restriction"
+      }
+    },
+    {
+      "relation_id": 18904507,
+      "restriction_type": "no_u_turn",
+      "from_way_id": 1372243990,
+      "via_node_id": 11868224434,
+      "via_way_id": null,
+      "to_way_id": 1372243991,
+      "is_complete": true,
+      "is_supported": true,
+      "tags": {
+        "restriction": "no_u_turn",
+        "type": "restriction"
+      }
+    },
+    {
+      "relation_id": 18909906,
+      "restriction_type": "no_u_turn",
+      "from_way_id": 1561673609,
+      "via_node_id": null,
+      "via_way_id": 793731191,
+      "to_way_id": 1372647661,
+      "is_complete": true,
+      "is_supported": false,
+      "tags": {
+        "restriction": "no_u_turn",
+        "type": "restriction"
+      }
+    },
+    {
+      "relation_id": 18922593,
+      "restriction_type": "no_right_turn",
+      "from_way_id": 824818261,
+      "via_node_id": null,
+      "via_way_id": 355938968,
+      "to_way_id": 1373661996,
+      "is_complete": true,
+      "is_supported": false,
+      "tags": {
+        "restriction": "no_right_turn",
+        "type": "restriction"
+      }
+    },
+    {
+      "relation_id": 18922612,
+      "restriction_type": "no_u_turn",
+      "from_way_id": 1285910122,
+      "via_node_id": null,
+      "via_way_id": 1285910121,
+      "to_way_id": 1247213421,
+      "is_complete": true,
+      "is_supported": false,
+      "tags": {
+        "restriction": "no_u_turn",
+        "type": "restriction"
+      }
+    },
+    {
+      "relation_id": 18922630,
+      "restriction_type": "no_u_turn",
+      "from_way_id": 1362809474,
+      "via_node_id": null,
+      "via_way_id": 1331247892,
+      "to_way_id": 476885790,
+      "is_complete": true,
+      "is_supported": false,
+      "tags": {
+        "restriction": "no_u_turn",
+        "type": "restriction"
+      }
+    },
+    {
+      "relation_id": 18922642,
+      "restriction_type": "no_u_turn",
+      "from_way_id": 399000523,
+      "via_node_id": null,
+      "via_way_id": 1288842277,
+      "to_way_id": 426988256,
+      "is_complete": true,
+      "is_supported": false,
+      "tags": {
+        "restriction": "no_u_turn",
+        "type": "restriction"
+      }
+    },
+    {
+      "relation_id": 18928458,
+      "restriction_type": "no_u_turn",
+      "from_way_id": 1368403127,
+      "via_node_id": null,
+      "via_way_id": 793731191,
+      "to_way_id": 1373999057,
+      "is_complete": true,
+      "is_supported": false,
+      "tags": {
+        "restriction": "no_u_turn",
+        "type": "restriction"
+      }
+    },
+    {
+      "relation_id": 18928686,
+      "restriction_type": "no_u_turn",
+      "from_way_id": 1364474110,
+      "via_node_id": null,
+      "via_way_id": 1274389146,
+      "to_way_id": 1364474111,
+      "is_complete": true,
+      "is_supported": false,
+      "tags": {
+        "restriction": "no_u_turn",
+        "type": "restriction"
+      }
+    },
+    {
+      "relation_id": 18928687,
+      "restriction_type": "no_u_turn",
+      "from_way_id": 1364474113,
+      "via_node_id": null,
+      "via_way_id": 1274389146,
+      "to_way_id": 1364474112,
+      "is_complete": true,
+      "is_supported": false,
+      "tags": {
+        "restriction": "no_u_turn",
+        "type": "restriction"
+      }
+    },
+    {
+      "relation_id": 18928744,
+      "restriction_type": "no_u_turn",
+      "from_way_id": 1148396687,
+      "via_node_id": null,
+      "via_way_id": 1148396689,
+      "to_way_id": 1148396688,
+      "is_complete": true,
+      "is_supported": false,
+      "tags": {
+        "restriction": "no_u_turn",
+        "type": "restriction"
+      }
+    },
+    {
+      "relation_id": 18928880,
+      "restriction_type": "no_right_turn",
+      "from_way_id": 1316084139,
+      "via_node_id": 11928408872,
+      "via_way_id": null,
+      "to_way_id": 1285961782,
+      "is_complete": true,
+      "is_supported": true,
+      "tags": {
+        "restriction": "no_right_turn",
+        "type": "restriction"
+      }
+    },
+    {
+      "relation_id": 18955584,
+      "restriction_type": "no_u_turn",
+      "from_way_id": 1375555716,
+      "via_node_id": 11182448718,
+      "via_way_id": null,
+      "to_way_id": 1375555717,
+      "is_complete": true,
+      "is_supported": true,
+      "tags": {
+        "restriction": "no_u_turn",
+        "type": "restriction"
+      }
+    },
+    {
+      "relation_id": 18964002,
+      "restriction_type": "no_right_turn",
+      "from_way_id": 1376039860,
+      "via_node_id": null,
+      "via_way_id": 545603939,
+      "to_way_id": 1376039861,
+      "is_complete": true,
+      "is_supported": false,
+      "tags": {
+        "restriction": "no_right_turn",
+        "type": "restriction"
+      }
+    },
+    {
+      "relation_id": 18964386,
+      "restriction_type": "no_right_turn",
+      "from_way_id": 1376049883,
+      "via_node_id": null,
+      "via_way_id": 1285910121,
+      "to_way_id": 1285910120,
+      "is_complete": true,
+      "is_supported": false,
+      "tags": {
+        "restriction": "no_right_turn",
+        "type": "restriction"
+      }
+    },
+    {
+      "relation_id": 19007081,
+      "restriction_type": "no_right_turn",
+      "from_way_id": 1378564857,
+      "via_node_id": 11812221689,
+      "via_way_id": null,
+      "to_way_id": 1378564858,
+      "is_complete": true,
+      "is_supported": true,
+      "tags": {
+        "restriction": "no_right_turn",
+        "type": "restriction"
+      }
+    },
+    {
+      "relation_id": 19008290,
+      "restriction_type": "no_straight_on",
+      "from_way_id": null,
+      "via_node_id": 3337869268,
+      "via_way_id": null,
+      "to_way_id": null,
+      "is_complete": false,
+      "is_supported": false,
+      "tags": {
+        "restriction": "no_straight_on",
+        "type": "restriction"
+      }
+    },
+    {
+      "relation_id": 19017716,
+      "restriction_type": "no_right_turn",
+      "from_way_id": 1379232590,
+      "via_node_id": 1067789502,
+      "via_way_id": null,
+      "to_way_id": 763175326,
+      "is_complete": true,
+      "is_supported": true,
+      "tags": {
+        "restriction": "no_right_turn",
+        "type": "restriction"
+      }
+    },
+    {
+      "relation_id": 19017717,
+      "restriction_type": "no_straight_on",
+      "from_way_id": 1540007013,
+      "via_node_id": 1067789502,
+      "via_way_id": null,
+      "to_way_id": 763175326,
+      "is_complete": true,
+      "is_supported": true,
+      "tags": {
+        "restriction": "no_straight_on",
+        "type": "restriction"
+      }
+    },
+    {
+      "relation_id": 19021383,
+      "restriction_type": "no_right_turn",
+      "from_way_id": 1379674871,
+      "via_node_id": 6504518148,
+      "via_way_id": null,
+      "to_way_id": 1379674872,
+      "is_complete": true,
+      "is_supported": true,
+      "tags": {
+        "restriction": "no_right_turn",
+        "type": "restriction"
+      }
+    },
+    {
+      "relation_id": 19107035,
+      "restriction_type": "no_right_turn",
+      "from_way_id": 1340257807,
+      "via_node_id": 313460477,
+      "via_way_id": null,
+      "to_way_id": 1384917247,
+      "is_complete": true,
+      "is_supported": true,
+      "tags": {
+        "restriction": "no_right_turn",
+        "type": "restriction"
+      }
+    },
+    {
+      "relation_id": 19107248,
+      "restriction_type": "no_right_turn",
+      "from_way_id": 1384934919,
+      "via_node_id": null,
+      "via_way_id": 1384934920,
+      "to_way_id": 1384934924,
+      "is_complete": true,
+      "is_supported": false,
+      "tags": {
+        "restriction": "no_right_turn",
+        "type": "restriction"
+      }
+    },
+    {
+      "relation_id": 19107541,
+      "restriction_type": "no_u_turn",
+      "from_way_id": 1379022543,
+      "via_node_id": null,
+      "via_way_id": 777690255,
+      "to_way_id": 1379022542,
+      "is_complete": true,
+      "is_supported": false,
+      "tags": {
+        "restriction": "no_u_turn",
+        "type": "restriction"
+      }
+    },
+    {
+      "relation_id": 19120237,
+      "restriction_type": "no_right_turn",
+      "from_way_id": 460225733,
+      "via_node_id": null,
+      "via_way_id": 460225731,
+      "to_way_id": 1194673415,
+      "is_complete": true,
+      "is_supported": false,
+      "tags": {
+        "restriction": "no_right_turn",
+        "type": "restriction"
+      }
+    },
+    {
+      "relation_id": 19120246,
+      "restriction_type": "no_straight_on",
+      "from_way_id": 1313161078,
+      "via_node_id": null,
+      "via_way_id": 460225731,
+      "to_way_id": 460225733,
+      "is_complete": true,
+      "is_supported": false,
+      "tags": {
+        "restriction": "no_straight_on",
+        "type": "restriction"
+      }
+    },
+    {
+      "relation_id": 19129365,
+      "restriction_type": "no_u_turn",
+      "from_way_id": 1386556899,
+      "via_node_id": null,
+      "via_way_id": 747173771,
+      "to_way_id": 1509732594,
+      "is_complete": true,
+      "is_supported": false,
+      "tags": {
+        "restriction": "no_u_turn",
+        "type": "restriction"
+      }
+    },
+    {
+      "relation_id": 19136223,
+      "restriction_type": "no_right_turn",
+      "from_way_id": 1387156133,
+      "via_node_id": null,
+      "via_way_id": 133631821,
+      "to_way_id": 1371154258,
+      "is_complete": true,
+      "is_supported": false,
+      "tags": {
+        "restriction": "no_right_turn",
+        "type": "restriction"
+      }
+    },
+    {
+      "relation_id": 19149074,
+      "restriction_type": "no_right_turn",
+      "from_way_id": 1387944291,
+      "via_node_id": null,
+      "via_way_id": 1110164313,
+      "to_way_id": 1335925202,
+      "is_complete": true,
+      "is_supported": false,
+      "tags": {
+        "restriction": "no_right_turn",
+        "type": "restriction"
+      }
+    },
+    {
+      "relation_id": 19151663,
+      "restriction_type": "no_right_turn",
+      "from_way_id": 1388159515,
+      "via_node_id": null,
+      "via_way_id": 554803418,
+      "to_way_id": 1388159514,
+      "is_complete": true,
+      "is_supported": false,
+      "tags": {
+        "restriction": "no_right_turn",
+        "type": "restriction"
+      }
+    },
+    {
+      "relation_id": 19206210,
+      "restriction_type": "no_right_turn",
+      "from_way_id": 1391749538,
+      "via_node_id": null,
+      "via_way_id": 1307247736,
+      "to_way_id": 1391749537,
+      "is_complete": true,
+      "is_supported": false,
+      "tags": {
+        "restriction": "no_right_turn",
+        "type": "restriction"
+      }
+    },
+    {
+      "relation_id": 19206211,
+      "restriction_type": "no_u_turn",
+      "from_way_id": 1307247738,
+      "via_node_id": null,
+      "via_way_id": 1307247736,
+      "to_way_id": 162583705,
+      "is_complete": true,
+      "is_supported": false,
+      "tags": {
+        "restriction": "no_u_turn",
+        "type": "restriction"
+      }
+    },
+    {
+      "relation_id": 19206716,
+      "restriction_type": "no_right_turn",
+      "from_way_id": 1391784290,
+      "via_node_id": null,
+      "via_way_id": 1148162348,
+      "to_way_id": 1371597873,
+      "is_complete": true,
+      "is_supported": false,
+      "tags": {
+        "restriction": "no_right_turn",
+        "type": "restriction"
+      }
+    },
+    {
+      "relation_id": 19216058,
+      "restriction_type": "no_left_turn",
+      "from_way_id": 1392508578,
+      "via_node_id": 12890250156,
+      "via_way_id": null,
+      "to_way_id": 1392508577,
+      "is_complete": true,
+      "is_supported": true,
+      "tags": {
+        "restriction": "no_left_turn",
+        "type": "restriction"
+      }
+    },
+    {
+      "relation_id": 19216919,
+      "restriction_type": "no_u_turn",
+      "from_way_id": 1392550267,
+      "via_node_id": null,
+      "via_way_id": 1219030816,
+      "to_way_id": 1392550270,
+      "is_complete": true,
+      "is_supported": false,
+      "tags": {
+        "restriction": "no_u_turn",
+        "type": "restriction"
+      }
+    }
+  ]
+}

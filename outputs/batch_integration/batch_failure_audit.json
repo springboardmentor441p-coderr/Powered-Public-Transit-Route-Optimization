@@ -1,0 +1,75 @@
+{
+  "total_incomplete_patterns": 1579,
+  "failure_category_counts": {
+    "POTENTIAL_TERMINAL_ACCESS": 948,
+    "UNKNOWN_TERMINAL_ACCESS": 480,
+    "LOW_CONFIDENCE_ENDPOINT": 125,
+    "UNREACHABLE_ROAD_SEGMENT": 100,
+    "NON_ROUTABLE_CONNECTOR": 35
+  },
+  "warning_category_counts": {
+    "UNSUPPORTED_RESTRICTION_WARNING": 4946
+  },
+  "sample_pattern_ids_by_category": {
+    "POTENTIAL_TERMINAL_ACCESS": [
+      "PAT_1014_0_c5aead77e7",
+      "PAT_1019_0_9431ffc4ac",
+      "PAT_1021_0_90004581f3",
+      "PAT_1024_0_6bb7750987",
+      "PAT_1044_0_8ca185371e",
+      "PAT_1044_1_22425a8d93",
+      "PAT_1077_0_6947a45194",
+      "PAT_1077_1_9aa96fda80",
+      "PAT_1080_0_8838a8f128",
+      "PAT_1086_0_24e6e4fd03"
+    ],
+    "UNKNOWN_TERMINAL_ACCESS": [
+      "PAT_1034_0_241c32ae1a",
+      "PAT_1068_0_0b870573a9",
+      "PAT_1068_1_c6b8f99b83",
+      "PAT_1070_0_440139af50",
+      "PAT_1070_1_ac6463b832",
+      "PAT_1075_0_fee97500cc",
+      "PAT_1075_1_535cd2bf1c",
+      "PAT_1096_0_56f0080a6d",
+      "PAT_1096_1_5c104626aa",
+      "PAT_1114_0_623d7e016e"
+    ],
+    "NON_ROUTABLE_CONNECTOR": [
+      "PAT_1079_0_2c0951fa76",
+      "PAT_1079_1_b72af63906",
+      "PAT_1081_0_17cfe35205",
+      "PAT_1081_1_45b4908091",
+      "PAT_2695_0_a7b66ec813",
+      "PAT_2695_1_4c18780b2a",
+      "PAT_3789_0_17aebc4940",
+      "PAT_3789_1_35abb9d481",
+      "PAT_4511_1_e64156ee90",
+      "PAT_4782_1_e900d6cde0"
+    ],
+    "LOW_CONFIDENCE_ENDPOINT": [
+      "PAT_1100_1_ccc43510f2",
+      "PAT_1117_0_8f877d6b0b",
+      "PAT_1149_0_5e6f34fc26",
+      "PAT_1149_1_7e8ce97742",
+      "PAT_1194_0_82cd681b8b",
+      "PAT_1473_0_45faee2f0d",
+      "PAT_1790_1_d073c09d47",
+      "PAT_1796_1_5aa880759b",
+      "PAT_1804_0_ca64fd189a",
+      "PAT_1835_0_92928908ea"
+    ],
+    "UNREACHABLE_ROAD_SEGMENT": [
+      "PAT_1216_1_ee38835e2e",
+      "PAT_1268_1_34af6b2100",
+      "PAT_1269_1_3db020d472",
+      "PAT_1274_1_c1a51b7b29",
+      "PAT_1333_1_4a62c950dd",
+      "PAT_1411_1_671e391895",
+      "PAT_1513_1_d85cfc5f95",
+      "PAT_1515_1_6cdb0f9e1a",
+      "PAT_1519_1_14f5af7929",
+      "PAT_1534_1_3f13a00a86"
+    ]
+  }
+}

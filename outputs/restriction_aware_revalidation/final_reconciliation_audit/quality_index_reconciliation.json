@@ -1,0 +1,19 @@
+{
+  "total_qc_records": 7263,
+  "unique_pattern_ids": 7263,
+  "duplicate_pattern_ids_count": 0,
+  "missing_pattern_ids_count": 0,
+  "updated_qc_decision_counts": {
+    "ACCEPT_FOR_NETWORK_EVALUATION": 6,
+    "ACCEPT_WITH_REVIEW_FLAG": 4657,
+    "HOLD_FOR_REMEDIATION": 2505,
+    "REJECT_INVALID_SOURCE_DATA": 95
+  },
+  "qc_sum_equals_expected": true,
+  "operational_status_counts": {
+    "NOT_OPERATIONALLY_VALIDATED": 7263
+  },
+  "consistency_errors_count": 0,
+  "consistency_errors_sample": [],
+  "matches_revalidation_summary": true
+}

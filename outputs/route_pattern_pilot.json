@@ -1,0 +1,82 @@
+{
+  "pilot_patterns": [
+    {
+      "pattern_id": "PAT_1030_1_d91c4e1fad",
+      "route_id": "1030",
+      "route_short_name": "143",
+      "direction_id": "1",
+      "stop_count": 10,
+      "trip_count": 73,
+      "shape_ids": [
+        "143 DOWN"
+      ],
+      "selection_rationale": "Small routable pattern (10 stops, 73 trips, dir=1, shape='143 DOWN')"
+    },
+    {
+      "pattern_id": "PAT_1007_0_81a726fc62",
+      "route_id": "1007",
+      "route_short_name": "G-3",
+      "direction_id": "0",
+      "stop_count": 31,
+      "trip_count": 85,
+      "shape_ids": [
+        "G-3 UP"
+      ],
+      "selection_rationale": "Large routable pattern (31 stops, 85 trips, dir=0, shape='G-3 UP')"
+    },
+    {
+      "pattern_id": "PAT_1007_1_2196f53d88",
+      "route_id": "1007",
+      "route_short_name": "G-3",
+      "direction_id": "1",
+      "stop_count": 33,
+      "trip_count": 72,
+      "shape_ids": [
+        "G-3 DOWN"
+      ],
+      "selection_rationale": "Distinct reverse direction on same route (33 stops, 72 trips, dir=1, shape='G-3 DOWN')"
+    },
+    {
+      "pattern_id": "PAT_1034_0_241c32ae1a",
+      "route_id": "1034",
+      "route_short_name": "96-B",
+      "direction_id": "0",
+      "stop_count": 13,
+      "trip_count": 13,
+      "shape_ids": [
+        "96-B UP"
+      ],
+      "selection_rationale": "Pattern with non-routable/unmatched stop ('35141', 13 stops, 13 trips)"
+    }
+  ],
+  "population_summary": {
+    "pattern_identity_definition": "(route_id, direction_id, tuple(ordered_stop_ids))",
+    "shape_id_role": "Retained as supporting metadata (excluded from primary pattern key to avoid fragmenting identical stop sequences)",
+    "total_trips_evaluated": 57256,
+    "trips_missing_stop_times": 0,
+    "total_unique_patterns": 7494,
+    "unique_routes_represented": 4364,
+    "validation_status_counts": {
+      "VALID": 7263,
+      "INVALID_INSUFFICIENT_STOPS": 121,
+      "VALID_WITH_REPEATED_STOPS": 110
+    },
+    "direction_id_counts": {
+      "0": 4050,
+      "1": 3444
+    },
+    "patterns_with_repeated_stops": 110,
+    "patterns_with_multiple_shapes": 0,
+    "patterns_without_shape": 0,
+    "stop_count_stats": {
+      "min": 1,
+      "max": 96,
+      "avg": 28.67
+    },
+    "trip_count_per_pattern_stats": {
+      "min": 1,
+      "max": 204,
+      "avg": 7.64
+    }
+  }
+}

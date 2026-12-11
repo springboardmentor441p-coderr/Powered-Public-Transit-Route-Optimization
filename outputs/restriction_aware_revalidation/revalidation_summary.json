@@ -1,0 +1,55 @@
+{
+  "total_selected_population": 7263,
+  "persisted_results_count": 7263,
+  "pending_count": 0,
+  "is_revalidation_complete": true,
+  "complete_routes_count": 5684,
+  "incomplete_routes_count": 1579,
+  "complete_rate_pct": 78.26,
+  "total_reconstructed_distance_km": 125060.13,
+  "total_reconstructed_edges": 3600161,
+  "outcome_classification_counts": {
+    "COMPLETE_RESTRICTION_COMPLIANT": 4452,
+    "COMPLETE_WITH_UNSUPPORTED_CONTEXT": 1232,
+    "INCOMPLETE_ENDPOINT": 1361,
+    "INVALID_ENDPOINT": 125,
+    "UNREACHABLE_UNDER_RESTRICTIONS": 93
+  },
+  "comparison_classification_counts": {
+    "ROUTE_CHANGED_DUE_TO_RESTRICTIONS": 336,
+    "ROUTE_CHANGED_OTHER_REASON": 7,
+    "UNCHANGED_ROUTE": 6920
+  },
+  "changed_routes_distance_diff_m_stats": {
+    "count": 381,
+    "mean": 225.11,
+    "median": 298.74,
+    "max": 798.15
+  },
+  "restriction_compliance_counts": {
+    "COMPLIANT_WITH_DOCUMENTED_LIMITATIONS": 624,
+    "NOT_EVALUATED": 1579,
+    "RESTRICTION_COMPLIANT": 4452,
+    "RESTRICTION_REVIEW_REQUIRED": 608
+  },
+  "via_node_encounters_total": 2326,
+  "via_way_encounters_total": 8539,
+  "updated_qc_decision_counts": {
+    "ACCEPT_FOR_NETWORK_EVALUATION": 6,
+    "ACCEPT_WITH_REVIEW_FLAG": 4657,
+    "HOLD_FOR_REMEDIATION": 2505,
+    "REJECT_INVALID_SOURCE_DATA": 95
+  },
+  "runtime_ms_stats": {
+    "median": 309.34,
+    "p95": 4303.5,
+    "mean": 3994.78
+  },
+  "last_run_stats": {
+    "batches_executed_this_run": 12,
+    "patterns_processed_this_run": 2888,
+    "active_cpu_sec": 3679.95,
+    "wall_elapsed_sec": 11343.13,
+    "peak_rss_mb": 4012.21
+  }
+}

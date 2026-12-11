@@ -1,0 +1,228 @@
+{
+  "total_patterns_audited": 7263,
+  "total_distinct_shapes_audited": 7147,
+  "corrupt_shapes_count": 128,
+  "corrupt_shapes_sample": [
+    {
+      "shape_id": "111-C CMS-KBR UP",
+      "is_corrupt": true,
+      "issues": [
+        "IMPLAUSIBLE_POINT_JUMP_3716.2M"
+      ],
+      "point_count": 259,
+      "max_point_jump_m": 3716.24,
+      "computed_length_m": 18315.42
+    },
+    {
+      "shape_id": "114-C UP",
+      "is_corrupt": true,
+      "issues": [
+        "IMPLAUSIBLE_POINT_JUMP_6481.8M"
+      ],
+      "point_count": 377,
+      "max_point_jump_m": 6481.8,
+      "computed_length_m": 27240.48
+    },
+    {
+      "shape_id": "13 PPLO-SBS DOWN",
+      "is_corrupt": true,
+      "issues": [
+        "IMPLAUSIBLE_POINT_JUMP_5638.0M"
+      ],
+      "point_count": 449,
+      "max_point_jump_m": 5637.96,
+      "computed_length_m": 29847.71
+    },
+    {
+      "shape_id": "13-K UP",
+      "is_corrupt": true,
+      "issues": [
+        "IMPLAUSIBLE_POINT_JUMP_5837.5M"
+      ],
+      "point_count": 408,
+      "max_point_jump_m": 5837.51,
+      "computed_length_m": 28227.59
+    },
+    {
+      "shape_id": "210-D UP",
+      "is_corrupt": true,
+      "issues": [
+        "IMPLAUSIBLE_POINT_JUMP_5156.5M"
+      ],
+      "point_count": 342,
+      "max_point_jump_m": 5156.5,
+      "computed_length_m": 24196.16
+    },
+    {
+      "shape_id": "210-NA UP",
+      "is_corrupt": true,
+      "issues": [
+        "IMPLAUSIBLE_POINT_JUMP_5631.6M"
+      ],
+      "point_count": 460,
+      "max_point_jump_m": 5631.56,
+      "computed_length_m": 33341.39
+    },
+    {
+      "shape_id": "210-NH UP",
+      "is_corrupt": true,
+      "issues": [
+        "IMPLAUSIBLE_POINT_JUMP_2335.0M"
+      ],
+      "point_count": 325,
+      "max_point_jump_m": 2335.01,
+      "computed_length_m": 21769.0
+    },
+    {
+      "shape_id": "210-NP DOWN",
+      "is_corrupt": true,
+      "issues": [
+        "IMPLAUSIBLE_POINT_JUMP_3259.3M"
+      ],
+      "point_count": 372,
+      "max_point_jump_m": 3259.32,
+      "computed_length_m": 22275.37
+    },
+    {
+      "shape_id": "210-NP UP",
+      "is_corrupt": true,
+      "issues": [
+        "IMPLAUSIBLE_POINT_JUMP_3234.9M"
+      ],
+      "point_count": 418,
+      "max_point_jump_m": 3234.9,
+      "computed_length_m": 27631.44
+    },
+    {
+      "shape_id": "210-P DOWN",
+      "is_corrupt": true,
+      "issues": [
+        "IMPLAUSIBLE_POINT_JUMP_7150.6M"
+      ],
+      "point_count": 474,
+      "max_point_jump_m": 7150.58,
+      "computed_length_m": 32538.15
+    },
+    {
+      "shape_id": "210-P UP",
+      "is_corrupt": true,
+      "issues": [
+        "IMPLAUSIBLE_POINT_JUMP_2769.1M"
+      ],
+      "point_count": 358,
+      "max_point_jump_m": 2769.14,
+      "computed_length_m": 24485.39
+    },
+    {
+      "shape_id": "210-Q UP",
+      "is_corrupt": true,
+      "issues": [
+        "IMPLAUSIBLE_POINT_JUMP_3683.2M"
+      ],
+      "point_count": 411,
+      "max_point_jump_m": 3683.24,
+      "computed_length_m": 25135.65
+    },
+    {
+      "shape_id": "213 DOWN",
+      "is_corrupt": true,
+      "issues": [
+        "IMPLAUSIBLE_POINT_JUMP_4145.1M"
+      ],
+      "point_count": 512,
+      "max_point_jump_m": 4145.07,
+      "computed_length_m": 41715.88
+    },
+    {
+      "shape_id": "213 UP",
+      "is_corrupt": true,
+      "issues": [
+        "IMPLAUSIBLE_POINT_JUMP_5493.1M"
+      ],
+      "point_count": 503,
+      "max_point_jump_m": 5493.1,
+      "computed_length_m": 42918.42
+    },
+    {
+      "shape_id": "213-VD VSD-HRHD UP",
+      "is_corrupt": true,
+      "issues": [
+        "IMPLAUSIBLE_POINT_JUMP_38295.5M",
+        "EXTREME_SHAPE_LENGTH_131223.7M"
+      ],
+      "point_count": 1309,
+      "max_point_jump_m": 38295.54,
+      "computed_length_m": 131223.69
+    },
+    {
+      "shape_id": "215-H KBS-D34G UP",
+      "is_corrupt": true,
+      "issues": [
+        "IMPLAUSIBLE_POINT_JUMP_2231.6M"
+      ],
+      "point_count": 312,
+      "max_point_jump_m": 2231.63,
+      "computed_length_m": 22447.31
+    },
+    {
+      "shape_id": "215-HA UP",
+      "is_corrupt": true,
+      "issues": [
+        "IMPLAUSIBLE_POINT_JUMP_13314.7M"
+      ],
+      "point_count": 602,
+      "max_point_jump_m": 13314.67,
+      "computed_length_m": 51406.96
+    },
+    {
+      "shape_id": "215-NE ANP11-MNRV-VSD DOWN",
+      "is_corrupt": true,
+      "issues": [
+        "IMPLAUSIBLE_POINT_JUMP_4650.7M"
+      ],
+      "point_count": 401,
+      "max_point_jump_m": 4650.74,
+      "computed_length_m": 28229.58
+    },
+    {
+      "shape_id": "215-R UP",
+      "is_corrupt": true,
+      "issues": [
+        "IMPLAUSIBLE_POINT_JUMP_3349.2M"
+      ],
+      "point_count": 441,
+      "max_point_jump_m": 3349.2,
+      "computed_length_m": 30069.19
+    },
+    {
+      "shape_id": "215-U UP",
+      "is_corrupt": true,
+      "issues": [
+        "IMPLAUSIBLE_POINT_JUMP_10616.6M"
+      ],
+      "point_count": 534,
+      "max_point_jump_m": 10616.6,
+      "computed_length_m": 41188.58
+    }
+  ],
+  "geometry_classification_counts": {
+    "INSUFFICIENT_GEOMETRY_EVIDENCE": 1607,
+    "INVALID_SOURCE_GEOMETRY": 95,
+    "PASS": 646,
+    "PASS_WITH_REVIEW": 3991,
+    "SUSPECTED_RECONSTRUCTION_ERROR": 924
+  },
+  "loop_backtrack_classification_counts": {
+    "DETOUR_LENGTH_INFLATION": 170,
+    "EXCESSIVE_BACKTRACK_OR_LOOP": 449,
+    "MINOR_DIVIDED_CARRIAGEWAY_OR_TERMINAL_TURN": 1610,
+    "NONE": 3427,
+    "NOT_EVALUATED": 1607
+  },
+  "reversed_progression_classification_counts": {
+    "NONE": 3446,
+    "NOT_EVALUATED": 1607,
+    "PROJECTION_JUMP_ON_ALIGNED_LOOP_OR_DIVIDED_ROAD": 1253,
+    "REVERSED_SHAPE_OR_ORIENTATION_MISMATCH": 957
+  }
+}

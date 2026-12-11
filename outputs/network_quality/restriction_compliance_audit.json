@@ -1,0 +1,89 @@
+{
+  "total_restriction_relations": 443,
+  "support_status_counts": {
+    "MALFORMED_RELATION": 10,
+    "SUPPORTED_VIA_NODE": 229,
+    "UNSUPPORTED_VIA_WAY": 204
+  },
+  "supported_via_node_count": 229,
+  "unsupported_via_way_count": 204,
+  "malformed_relation_count": 10,
+  "only_restriction_count": 0,
+  "via_way_restriction_types": {
+    "no_right_turn": 66,
+    "no_straight_on": 13,
+    "no_u_turn": 125
+  },
+  "via_way_segment_count_distribution": {
+    "1": 175,
+    "2": 29
+  },
+  "malformed_reasons": {
+    "Expected 1 from-way, 1 via-node, 1 to-way; got from=0, via_node=1, to=0": 10
+  },
+  "task_3_6_3_routes_touching_unsupported_via_way": 4946,
+  "top_hit_unsupported_relations": [
+    {
+      "relation_id": 20121928,
+      "routes_affected": 559
+    },
+    {
+      "relation_id": 19229116,
+      "routes_affected": 362
+    },
+    {
+      "relation_id": 21426732,
+      "routes_affected": 288
+    },
+    {
+      "relation_id": 19229226,
+      "routes_affected": 270
+    },
+    {
+      "relation_id": 21238521,
+      "routes_affected": 255
+    },
+    {
+      "relation_id": 19354128,
+      "routes_affected": 251
+    },
+    {
+      "relation_id": 21320440,
+      "routes_affected": 243
+    },
+    {
+      "relation_id": 21372121,
+      "routes_affected": 241
+    },
+    {
+      "relation_id": 21452155,
+      "routes_affected": 226
+    },
+    {
+      "relation_id": 15519109,
+      "routes_affected": 224
+    },
+    {
+      "relation_id": 17854943,
+      "routes_affected": 215
+    },
+    {
+      "relation_id": 21364120,
+      "routes_affected": 212
+    },
+    {
+      "relation_id": 15523050,
+      "routes_affected": 208
+    },
+    {
+      "relation_id": 19149074,
+      "routes_affected": 197
+    },
+    {
+      "relation_id": 19008290,
+      "routes_affected": 197
+    }
+  ],
+  "via_way_implementation_decision": "DOCUMENTED_WITH_TECHNICAL_DESIGN",
+  "rationale": "Task 3.6.3 persisted outputs are immutable under Task 3.6.4; changing router state mid-QA would invalidate Task 3.6.3 route consistency. An implementation-ready multi-way prefix state design is documented in docs/task_3_6_4_restriction_assessment.md."
+}

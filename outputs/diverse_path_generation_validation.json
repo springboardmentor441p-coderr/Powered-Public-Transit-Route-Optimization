@@ -1,0 +1,343 @@
+{
+  "algorithm": "diversity_aware_penalized_dijkstra",
+  "config": {
+    "target_candidate_count": 3,
+    "max_detour_ratio": 1.5,
+    "max_symmetric_overlap_ratio": 0.7,
+    "min_unique_corridor_distance_m": 200.0,
+    "strategy": "CORRIDOR_PENALTY",
+    "corridor_penalty_multiplier": 3.0,
+    "penalty_escalation_factor": 1.5,
+    "exclusion_interior_fraction": 0.5,
+    "max_search_attempts": 8,
+    "prioritize_diversity": true,
+    "segment_penalty_scope": "DIRECTED_EDGE",
+    "use_geodesic_astar": true
+  },
+  "filter_config": {
+    "max_symmetric_overlap_ratio": 0.7,
+    "min_unique_corridor_distance_m": 200.0,
+    "physical_segment_identity_policy": "UNDIRECTED_NODE_PAIR",
+    "max_retained_candidates": 3
+  },
+  "peak_memory_mb": 3288.51,
+  "cases": [
+    {
+      "case_label": "bsk_to_btm",
+      "origin_id": "20623",
+      "destination_id": "20686",
+      "status": "SUCCESS",
+      "baseline_distance_m": 5869.0,
+      "search_attempts_executed": 2,
+      "candidates_generated_count": 3,
+      "candidates_retained_count": 3,
+      "candidates_rejected_count": 0,
+      "total_runtime_ms": 2926.685,
+      "warnings": [
+        "Path traverses 6 unsupported via-way/conditional restriction(s): [20947714, 21124824, 21124825, 21124826, 21124827, 21133245]",
+        "Path traverses 4 unsupported via-way/conditional restriction(s): [15514703, 19885714, 20180236, 21133237]",
+        "Path traverses 1 unsupported via-way/conditional restriction(s): [20180261]"
+      ],
+      "retained_candidates": [
+        {
+          "candidate_id": "20623_to_20686_d1",
+          "rank": 1,
+          "total_distance_m": 5869.0,
+          "detour_ratio": 1.0,
+          "edge_count": 186,
+          "distinct_osm_ways_count": 40,
+          "restriction_completeness_status": "VIA_NODE_ENFORCED_UNSUPPORTED_VIA_WAY_ENCOUNTERED",
+          "unsupported_restrictions_encountered": [
+            20947714,
+            21124824,
+            21124825,
+            21124826,
+            21124827,
+            21133245
+          ]
+        },
+        {
+          "candidate_id": "20623_to_20686_d3",
+          "rank": 3,
+          "total_distance_m": 7318.14,
+          "detour_ratio": 1.2469,
+          "edge_count": 213,
+          "distinct_osm_ways_count": 62,
+          "restriction_completeness_status": "VIA_NODE_ENFORCED_UNSUPPORTED_VIA_WAY_ENCOUNTERED",
+          "unsupported_restrictions_encountered": [
+            15514703,
+            19885714,
+            20180236,
+            21133237
+          ]
+        },
+        {
+          "candidate_id": "20623_to_20686_d2",
+          "rank": 2,
+          "total_distance_m": 7552.09,
+          "detour_ratio": 1.2868,
+          "edge_count": 213,
+          "distinct_osm_ways_count": 60,
+          "restriction_completeness_status": "VIA_NODE_ENFORCED_UNSUPPORTED_VIA_WAY_ENCOUNTERED",
+          "unsupported_restrictions_encountered": [
+            20180261
+          ]
+        }
+      ],
+      "rejected_by_filter": [],
+      "duplicate_rejections": [],
+      "search_failures": [],
+      "pairwise_metrics": [
+        {
+          "candidate_a_id": "20623_to_20686_d1",
+          "candidate_b_id": "20623_to_20686_d3",
+          "shared_distance_m": 987.87,
+          "shared_pct_a": 0.1683,
+          "shared_pct_b": 0.135,
+          "symmetric_overlap_ratio": 0.081,
+          "unique_distance_b_m": 6330.27,
+          "osm_way_overlap_ratio": 0.1591,
+          "edge_overlap_ratio": 0.1053,
+          "distance_diff_m": 1449.14,
+          "detour_ratio_b_vs_a": 1.2469
+        },
+        {
+          "candidate_a_id": "20623_to_20686_d1",
+          "candidate_b_id": "20623_to_20686_d2",
+          "shared_distance_m": 392.82,
+          "shared_pct_a": 0.0669,
+          "shared_pct_b": 0.052,
+          "symmetric_overlap_ratio": 0.0302,
+          "unique_distance_b_m": 7159.27,
+          "osm_way_overlap_ratio": 0.0417,
+          "edge_overlap_ratio": 0.0205,
+          "distance_diff_m": 1683.09,
+          "detour_ratio_b_vs_a": 1.2868
+        },
+        {
+          "candidate_a_id": "20623_to_20686_d3",
+          "candidate_b_id": "20623_to_20686_d2",
+          "shared_distance_m": 392.82,
+          "shared_pct_a": 0.0537,
+          "shared_pct_b": 0.052,
+          "symmetric_overlap_ratio": 0.0271,
+          "unique_distance_b_m": 7159.27,
+          "osm_way_overlap_ratio": 0.0339,
+          "edge_overlap_ratio": 0.0191,
+          "distance_diff_m": 233.95,
+          "detour_ratio_b_vs_a": 1.032
+        }
+      ]
+    },
+    {
+      "case_label": "btm_to_bsk",
+      "origin_id": "20686",
+      "destination_id": "20623",
+      "status": "SUCCESS",
+      "baseline_distance_m": 4840.45,
+      "search_attempts_executed": 2,
+      "candidates_generated_count": 3,
+      "candidates_retained_count": 3,
+      "candidates_rejected_count": 0,
+      "total_runtime_ms": 3223.281,
+      "warnings": [
+        "Path traverses 4 unsupported via-way/conditional restriction(s): [19506343, 21124828, 21124829, 21133244]",
+        "Path traverses 4 unsupported via-way/conditional restriction(s): [19506343, 19885714, 21133237, 21133244]",
+        "Path traverses 2 unsupported via-way/conditional restriction(s): [19506343, 21133244]"
+      ],
+      "retained_candidates": [
+        {
+          "candidate_id": "20686_to_20623_d1",
+          "rank": 1,
+          "total_distance_m": 4840.45,
+          "detour_ratio": 1.0,
+          "edge_count": 125,
+          "distinct_osm_ways_count": 19,
+          "restriction_completeness_status": "VIA_NODE_ENFORCED_UNSUPPORTED_VIA_WAY_ENCOUNTERED",
+          "unsupported_restrictions_encountered": [
+            19506343,
+            21124828,
+            21124829,
+            21133244
+          ]
+        },
+        {
+          "candidate_id": "20686_to_20623_d3",
+          "rank": 3,
+          "total_distance_m": 6099.22,
+          "detour_ratio": 1.2601,
+          "edge_count": 174,
+          "distinct_osm_ways_count": 55,
+          "restriction_completeness_status": "VIA_NODE_ENFORCED_UNSUPPORTED_VIA_WAY_ENCOUNTERED",
+          "unsupported_restrictions_encountered": [
+            19506343,
+            19885714,
+            21133237,
+            21133244
+          ]
+        },
+        {
+          "candidate_id": "20686_to_20623_d2",
+          "rank": 2,
+          "total_distance_m": 6152.49,
+          "detour_ratio": 1.2711,
+          "edge_count": 169,
+          "distinct_osm_ways_count": 46,
+          "restriction_completeness_status": "VIA_NODE_ENFORCED_UNSUPPORTED_VIA_WAY_ENCOUNTERED",
+          "unsupported_restrictions_encountered": [
+            19506343,
+            21133244
+          ]
+        }
+      ],
+      "rejected_by_filter": [],
+      "duplicate_rejections": [],
+      "search_failures": [],
+      "pairwise_metrics": [
+        {
+          "candidate_a_id": "20686_to_20623_d1",
+          "candidate_b_id": "20686_to_20623_d3",
+          "shared_distance_m": 374.24,
+          "shared_pct_a": 0.0773,
+          "shared_pct_b": 0.0614,
+          "symmetric_overlap_ratio": 0.0354,
+          "unique_distance_b_m": 5724.98,
+          "osm_way_overlap_ratio": 0.1385,
+          "edge_overlap_ratio": 0.0641,
+          "distance_diff_m": 1258.77,
+          "detour_ratio_b_vs_a": 1.2601
+        },
+        {
+          "candidate_a_id": "20686_to_20623_d1",
+          "candidate_b_id": "20686_to_20623_d2",
+          "shared_distance_m": 324.47,
+          "shared_pct_a": 0.067,
+          "shared_pct_b": 0.0527,
+          "symmetric_overlap_ratio": 0.0304,
+          "unique_distance_b_m": 5828.02,
+          "osm_way_overlap_ratio": 0.1404,
+          "edge_overlap_ratio": 0.0463,
+          "distance_diff_m": 1312.04,
+          "detour_ratio_b_vs_a": 1.2711
+        },
+        {
+          "candidate_a_id": "20686_to_20623_d3",
+          "candidate_b_id": "20686_to_20623_d2",
+          "shared_distance_m": 282.2,
+          "shared_pct_a": 0.0463,
+          "shared_pct_b": 0.0459,
+          "symmetric_overlap_ratio": 0.0236,
+          "unique_distance_b_m": 5870.29,
+          "osm_way_overlap_ratio": 0.0745,
+          "edge_overlap_ratio": 0.0331,
+          "distance_diff_m": 53.27,
+          "detour_ratio_b_vs_a": 1.0087
+        }
+      ]
+    },
+    {
+      "case_label": "bsk_to_depot6_indiranagara",
+      "origin_id": "20623",
+      "destination_id": "20741",
+      "status": "SUCCESS",
+      "baseline_distance_m": 11992.8,
+      "search_attempts_executed": 2,
+      "candidates_generated_count": 3,
+      "candidates_retained_count": 3,
+      "candidates_rejected_count": 0,
+      "total_runtime_ms": 5779.873,
+      "warnings": [
+        "Path traverses 7 unsupported via-way/conditional restriction(s): [18896999, 18922593, 18922612, 18964386, 19608064, 20121928, 21305571]",
+        "Path traverses 3 unsupported via-way/conditional restriction(s): [19354128, 19885714, 21133237]"
+      ],
+      "retained_candidates": [
+        {
+          "candidate_id": "20623_to_20741_d1",
+          "rank": 1,
+          "total_distance_m": 11992.8,
+          "detour_ratio": 1.0,
+          "edge_count": 452,
+          "distinct_osm_ways_count": 73,
+          "restriction_completeness_status": "VIA_NODE_ENFORCED_GLOBAL_UNSUPPORTED_EXIST",
+          "unsupported_restrictions_encountered": []
+        },
+        {
+          "candidate_id": "20623_to_20741_d2",
+          "rank": 2,
+          "total_distance_m": 13354.65,
+          "detour_ratio": 1.1136,
+          "edge_count": 395,
+          "distinct_osm_ways_count": 89,
+          "restriction_completeness_status": "VIA_NODE_ENFORCED_UNSUPPORTED_VIA_WAY_ENCOUNTERED",
+          "unsupported_restrictions_encountered": [
+            18896999,
+            18922593,
+            18922612,
+            18964386,
+            19608064,
+            20121928,
+            21305571
+          ]
+        },
+        {
+          "candidate_id": "20623_to_20741_d3",
+          "rank": 3,
+          "total_distance_m": 13954.92,
+          "detour_ratio": 1.1636,
+          "edge_count": 421,
+          "distinct_osm_ways_count": 101,
+          "restriction_completeness_status": "VIA_NODE_ENFORCED_UNSUPPORTED_VIA_WAY_ENCOUNTERED",
+          "unsupported_restrictions_encountered": [
+            19354128,
+            19885714,
+            21133237
+          ]
+        }
+      ],
+      "rejected_by_filter": [],
+      "duplicate_rejections": [],
+      "search_failures": [],
+      "pairwise_metrics": [
+        {
+          "candidate_a_id": "20623_to_20741_d1",
+          "candidate_b_id": "20623_to_20741_d2",
+          "shared_distance_m": 341.01,
+          "shared_pct_a": 0.0284,
+          "shared_pct_b": 0.0255,
+          "symmetric_overlap_ratio": 0.0136,
+          "unique_distance_b_m": 13013.64,
+          "osm_way_overlap_ratio": 0.0125,
+          "edge_overlap_ratio": 0.0059,
+          "distance_diff_m": 1361.85,
+          "detour_ratio_b_vs_a": 1.1136
+        },
+        {
+          "candidate_a_id": "20623_to_20741_d1",
+          "candidate_b_id": "20623_to_20741_d3",
+          "shared_distance_m": 357.29,
+          "shared_pct_a": 0.0298,
+          "shared_pct_b": 0.0256,
+          "symmetric_overlap_ratio": 0.014,
+          "unique_distance_b_m": 13597.63,
+          "osm_way_overlap_ratio": 0.0235,
+          "edge_overlap_ratio": 0.0069,
+          "distance_diff_m": 1962.12,
+          "detour_ratio_b_vs_a": 1.1636
+        },
+        {
+          "candidate_a_id": "20623_to_20741_d2",
+          "candidate_b_id": "20623_to_20741_d3",
+          "shared_distance_m": 341.01,
+          "shared_pct_a": 0.0255,
+          "shared_pct_b": 0.0244,
+          "symmetric_overlap_ratio": 0.0126,
+          "unique_distance_b_m": 13613.91,
+          "osm_way_overlap_ratio": 0.016,
+          "edge_overlap_ratio": 0.0062,
+          "distance_diff_m": 600.27,
+          "detour_ratio_b_vs_a": 1.0449
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,193 @@
+{
+  "retained_routes_count": 4382,
+  "routes_in_extracted_patterns": 4364,
+  "missing_routes_count": 18,
+  "missing_routes_reconciliation": [
+    {
+      "route_id": "1700",
+      "route_short_name": "KIA-6W",
+      "total_trips_in_gtfs": 0,
+      "retained_trips": 0,
+      "urban_filter_reason": "No scheduled stops or inactive route",
+      "explanation": "Inactive route with 0 scheduled trips in trips.txt; correctly retained by UrbanFilter as URBAN but produces 0 trip patterns."
+    },
+    {
+      "route_id": "2102",
+      "route_short_name": "V-500K",
+      "total_trips_in_gtfs": 0,
+      "retained_trips": 0,
+      "urban_filter_reason": "No scheduled stops or inactive route",
+      "explanation": "Inactive route with 0 scheduled trips in trips.txt; correctly retained by UrbanFilter as URBAN but produces 0 trip patterns."
+    },
+    {
+      "route_id": "2185",
+      "route_short_name": "V-13 SBS-D13G",
+      "total_trips_in_gtfs": 0,
+      "retained_trips": 0,
+      "urban_filter_reason": "No scheduled stops or inactive route",
+      "explanation": "Inactive route with 0 scheduled trips in trips.txt; correctly retained by UrbanFilter as URBAN but produces 0 trip patterns."
+    },
+    {
+      "route_id": "2205",
+      "route_short_name": "V-500KS",
+      "total_trips_in_gtfs": 0,
+      "retained_trips": 0,
+      "urban_filter_reason": "No scheduled stops or inactive route",
+      "explanation": "Inactive route with 0 scheduled trips in trips.txt; correctly retained by UrbanFilter as URBAN but produces 0 trip patterns."
+    },
+    {
+      "route_id": "2216",
+      "route_short_name": "V-500DH",
+      "total_trips_in_gtfs": 0,
+      "retained_trips": 0,
+      "urban_filter_reason": "No scheduled stops or inactive route",
+      "explanation": "Inactive route with 0 scheduled trips in trips.txt; correctly retained by UrbanFilter as URBAN but produces 0 trip patterns."
+    },
+    {
+      "route_id": "2226",
+      "route_short_name": "V-600K",
+      "total_trips_in_gtfs": 0,
+      "retained_trips": 0,
+      "urban_filter_reason": "No scheduled stops or inactive route",
+      "explanation": "Inactive route with 0 scheduled trips in trips.txt; correctly retained by UrbanFilter as URBAN but produces 0 trip patterns."
+    },
+    {
+      "route_id": "2248",
+      "route_short_name": "V-333E",
+      "total_trips_in_gtfs": 0,
+      "retained_trips": 0,
+      "urban_filter_reason": "No scheduled stops or inactive route",
+      "explanation": "Inactive route with 0 scheduled trips in trips.txt; correctly retained by UrbanFilter as URBAN but produces 0 trip patterns."
+    },
+    {
+      "route_id": "6013",
+      "route_short_name": "V-501A",
+      "total_trips_in_gtfs": 0,
+      "retained_trips": 0,
+      "urban_filter_reason": "No scheduled stops or inactive route",
+      "explanation": "Inactive route with 0 scheduled trips in trips.txt; correctly retained by UrbanFilter as URBAN but produces 0 trip patterns."
+    },
+    {
+      "route_id": "6091",
+      "route_short_name": "V-500CA\t   KDG-D13G",
+      "total_trips_in_gtfs": 0,
+      "retained_trips": 0,
+      "urban_filter_reason": "No scheduled stops or inactive route",
+      "explanation": "Inactive route with 0 scheduled trips in trips.txt; correctly retained by UrbanFilter as URBAN but produces 0 trip patterns."
+    },
+    {
+      "route_id": "6471",
+      "route_short_name": "V-G-3",
+      "total_trips_in_gtfs": 0,
+      "retained_trips": 0,
+      "urban_filter_reason": "No scheduled stops or inactive route",
+      "explanation": "Inactive route with 0 scheduled trips in trips.txt; correctly retained by UrbanFilter as URBAN but produces 0 trip patterns."
+    },
+    {
+      "route_id": "6514",
+      "route_short_name": "V-45G",
+      "total_trips_in_gtfs": 0,
+      "retained_trips": 0,
+      "urban_filter_reason": "No scheduled stops or inactive route",
+      "explanation": "Inactive route with 0 scheduled trips in trips.txt; correctly retained by UrbanFilter as URBAN but produces 0 trip patterns."
+    },
+    {
+      "route_id": "7129",
+      "route_short_name": "V-500CK BSK-HSK",
+      "total_trips_in_gtfs": 0,
+      "retained_trips": 0,
+      "urban_filter_reason": "No scheduled stops or inactive route",
+      "explanation": "Inactive route with 0 scheduled trips in trips.txt; correctly retained by UrbanFilter as URBAN but produces 0 trip patterns."
+    },
+    {
+      "route_id": "8110",
+      "route_short_name": "EXP NICE-6E",
+      "total_trips_in_gtfs": 0,
+      "retained_trips": 0,
+      "urban_filter_reason": "No scheduled stops or inactive route",
+      "explanation": "Inactive route with 0 scheduled trips in trips.txt; correctly retained by UrbanFilter as URBAN but produces 0 trip patterns."
+    },
+    {
+      "route_id": "8431",
+      "route_short_name": "V-DIVYA DARSHANA-2",
+      "total_trips_in_gtfs": 0,
+      "retained_trips": 0,
+      "urban_filter_reason": "No scheduled stops or inactive route",
+      "explanation": "Inactive route with 0 scheduled trips in trips.txt; correctly retained by UrbanFilter as URBAN but produces 0 trip patterns."
+    },
+    {
+      "route_id": "8522",
+      "route_short_name": "V-DIVYA DHARSHANA-1D",
+      "total_trips_in_gtfs": 0,
+      "retained_trips": 0,
+      "urban_filter_reason": "No scheduled stops or inactive route",
+      "explanation": "Inactive route with 0 scheduled trips in trips.txt; correctly retained by UrbanFilter as URBAN but produces 0 trip patterns."
+    },
+    {
+      "route_id": "8525",
+      "route_short_name": "V-DIVYA DHARSHANA-5",
+      "total_trips_in_gtfs": 0,
+      "retained_trips": 0,
+      "urban_filter_reason": "No scheduled stops or inactive route",
+      "explanation": "Inactive route with 0 scheduled trips in trips.txt; correctly retained by UrbanFilter as URBAN but produces 0 trip patterns."
+    },
+    {
+      "route_id": "8798",
+      "route_short_name": "V-DIVYA DHARSHANA-5A",
+      "total_trips_in_gtfs": 0,
+      "retained_trips": 0,
+      "urban_filter_reason": "No scheduled stops or inactive route",
+      "explanation": "Inactive route with 0 scheduled trips in trips.txt; correctly retained by UrbanFilter as URBAN but produces 0 trip patterns."
+    },
+    {
+      "route_id": "9551",
+      "route_short_name": "V-360B KBS-ELCW",
+      "total_trips_in_gtfs": 0,
+      "retained_trips": 0,
+      "urban_filter_reason": "No scheduled stops or inactive route",
+      "explanation": "Inactive route with 0 scheduled trips in trips.txt; correctly retained by UrbanFilter as URBAN but produces 0 trip patterns."
+    }
+  ],
+  "retained_trips_count": 57256,
+  "sum_of_trips_in_patterns": 57256,
+  "trip_reconciliation_ok": true,
+  "insufficient_stop_patterns": {
+    "count": 121,
+    "total_trips": 121,
+    "stop_count_distribution": {
+      "1": 121
+    },
+    "sample_pattern_ids": [
+      "PAT_1000_1_432e012a84_1179",
+      "PAT_1013_1_b8f8979649_1978",
+      "PAT_1023_0_389cab38ef_3070",
+      "PAT_1023_1_ca0d17d9d9_3141",
+      "PAT_1026_0_22ad755dcd_2706",
+      "PAT_1026_0_22ad755dcd_2707",
+      "PAT_1051_1_aa30beae9e_3493",
+      "PAT_1066_0_5c373d34d8_3965",
+      "PAT_1070_1_1cb3f7c007_4296",
+      "PAT_1101_0_1bf9080cc1_5599"
+    ]
+  },
+  "repeated_stop_patterns": {
+    "count": 110,
+    "total_trips": 2051,
+    "circular_loops_first_eq_last": 7,
+    "consecutive_duplicate_stop_in_gtfs": 102,
+    "non_consecutive_branch_revisit": 1,
+    "preserved_without_silent_removal": true,
+    "sample_pattern_ids": [
+      "PAT_1172_1_4bebfdd0bb",
+      "PAT_1176_0_5d2c6b6bbf",
+      "PAT_1176_1_01d030e265",
+      "PAT_1182_1_38813f4930",
+      "PAT_1313_0_7e2bca3686",
+      "PAT_1324_0_c34f372da5",
+      "PAT_1367_0_e954c89cfc",
+      "PAT_1367_1_9eb0dc19dc",
+      "PAT_1418_1_0188c1c099",
+      "PAT_1419_0_f27c940373"
+    ]
+  }
+}

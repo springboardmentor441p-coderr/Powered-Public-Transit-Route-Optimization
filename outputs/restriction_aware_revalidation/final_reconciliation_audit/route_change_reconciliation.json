@@ -1,0 +1,56 @@
+{
+  "total_comparison_records": 7263,
+  "unique_pattern_ids": 7263,
+  "duplicate_pattern_ids_count": 0,
+  "duplicate_pattern_ids": [],
+  "missing_pattern_ids_count": 0,
+  "extra_pattern_ids_count": 0,
+  "classification_counts_mutually_exclusive": {
+    "ROUTE_CHANGED_DUE_TO_RESTRICTIONS": 336,
+    "ROUTE_CHANGED_OTHER_REASON": 7,
+    "UNCHANGED_ROUTE": 6920
+  },
+  "classification_sum_equals_expected": true,
+  "edge_level_metrics": {
+    "exact_unchanged_edge_sequences": 6882,
+    "changed_edge_sequences_total": 381,
+    "changed_edge_sequences_complete_routes": 343,
+    "changed_edge_sequences_incomplete_routes_partial_segments": 38,
+    "changed_osm_way_sequences_total": 381
+  },
+  "route_level_metrics": {
+    "unchanged_route": 6920,
+    "route_changed_due_to_restrictions": 336,
+    "route_changed_other_reason": 7,
+    "route_changed_total": 343,
+    "route_became_incomplete": 0,
+    "route_became_complete": 0
+  },
+  "discrepancy_381_vs_343_resolution": {
+    "reported_changed_edge_sequences": 381,
+    "reported_route_level_changed": 343,
+    "difference": 38,
+    "resolved": true,
+    "root_cause": "38 routes are INCOMPLETE_TOPOLOGY in both Task 3.6.3 and Task 3.6.6, so compare_old_vs_new() classified them as UNCHANGED_ROUTE at the route-completeness level; however, their partial successful segments prior to the unresolved stop/gap changed directed edges under via-way restrictions, setting edge_sequence_changed=True.",
+    "sample_incomplete_changed_pattern_ids": [
+      "PAT_1602_0_d317494286",
+      "PAT_1624_0_906055cee1",
+      "PAT_1790_1_d073c09d47",
+      "PAT_2209_0_e19f68422b",
+      "PAT_2695_1_4c18780b2a",
+      "PAT_2698_0_acc91da638",
+      "PAT_3211_0_22d756997c",
+      "PAT_3584_1_fddc685f8a",
+      "PAT_3849_1_d92c5023b2",
+      "PAT_3861_0_c33ced52f4"
+    ]
+  },
+  "crosstab_breakdown": {
+    "ROUTE_CHANGED_DUE_TO_RESTRICTIONS|edge_changed=True|prev=COMPLETE_TOPOLOGY|new=COMPLETE_TOPOLOGY": 336,
+    "ROUTE_CHANGED_OTHER_REASON|edge_changed=True|prev=COMPLETE_TOPOLOGY|new=COMPLETE_TOPOLOGY": 7,
+    "UNCHANGED_ROUTE|edge_changed=False|prev=COMPLETE_TOPOLOGY|new=COMPLETE_TOPOLOGY": 5341,
+    "UNCHANGED_ROUTE|edge_changed=False|prev=INCOMPLETE_TOPOLOGY|new=INCOMPLETE_TOPOLOGY": 1541,
+    "UNCHANGED_ROUTE|edge_changed=True|prev=INCOMPLETE_TOPOLOGY|new=INCOMPLETE_TOPOLOGY": 38
+  },
+  "matches_revalidation_summary": true
+}

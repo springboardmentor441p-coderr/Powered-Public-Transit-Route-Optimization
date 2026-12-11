@@ -1,0 +1,57 @@
+{
+  "expected_valid_population": 7263,
+  "task_3_6_3_population_fingerprint": "d02109f675cb95871b37a60b21699625ac9c5f1a202c2c7ee24171b6aaafe79f",
+  "task_3_6_6_population_fingerprint": "d02109f675cb95871b37a60b21699625ac9c5f1a202c2c7ee24171b6aaafe79f",
+  "population_fingerprint_matches": true,
+  "excluded_population_counts": {
+    "VALID_WITH_REPEATED_STOPS": 110,
+    "INVALID": 121
+  },
+  "checkpoint_completed_count": 5684,
+  "checkpoint_failed_count": 1579,
+  "checkpoint_overlap_count": 0,
+  "checkpoint_pending_count": 0,
+  "file_integrity": {
+    "pattern_revalidation_results.jsonl": {
+      "row_count": 7263,
+      "unique_ids": 7263,
+      "duplicates_count": 0,
+      "missing_count": 0,
+      "extra_count": 0,
+      "exact_match": true
+    },
+    "pattern_geometry.geojsonl": {
+      "row_count": 7263,
+      "unique_ids": 7263,
+      "duplicates_count": 0,
+      "missing_count": 0,
+      "extra_count": 0,
+      "exact_match": true
+    },
+    "route_comparison.jsonl": {
+      "row_count": 7263,
+      "unique_ids": 7263,
+      "duplicates_count": 0,
+      "missing_count": 0,
+      "extra_count": 0,
+      "exact_match": true
+    },
+    "restriction_compliance_audit.jsonl": {
+      "row_count": 7263,
+      "unique_ids": 7263,
+      "duplicates_count": 0,
+      "missing_count": 0,
+      "extra_count": 0,
+      "exact_match": true
+    },
+    "updated_pattern_quality_index.jsonl": {
+      "row_count": 7263,
+      "unique_ids": 7263,
+      "duplicates_count": 0,
+      "missing_count": 0,
+      "extra_count": 0,
+      "exact_match": true
+    }
+  },
+  "all_checks_passed": true
+}

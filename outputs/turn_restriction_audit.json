@@ -1,0 +1,1161 @@
+{
+  "summary": {
+    "total_restriction_relations": 443,
+    "supported_count": 229,
+    "unsupported_count": 214,
+    "via_node_count": 239,
+    "via_way_count": 204,
+    "conditional_or_mode_specific_count": 0,
+    "counts_by_support_status": {
+      "MALFORMED_RELATION": 10,
+      "SUPPORTED_VIA_NODE": 229,
+      "UNSUPPORTED_VIA_WAY": 204
+    },
+    "counts_by_restriction_type": {
+      "no_right_turn": 274,
+      "no_straight_on": 20,
+      "no_u_turn": 140,
+      "no_left_turn": 9
+    },
+    "counts_by_applicable_mode": {
+      "all": 443
+    },
+    "reconciled_ok": true
+  },
+  "sample_supported_via_node": [
+    {
+      "relation_id": 7923640,
+      "from_way_id": 1453813592,
+      "to_way_id": 1541213585,
+      "via_node_id": 309594909,
+      "via_way_ids": [],
+      "restriction_type": "no_right_turn",
+      "applicable_mode": "all",
+      "exempt_modes": [],
+      "is_conditional": false,
+      "is_supported": true,
+      "support_status": "SUPPORTED_VIA_NODE",
+      "unsupported_reason": null,
+      "raw_tags": {
+        "restriction": "no_right_turn",
+        "type": "restriction"
+      }
+    },
+    {
+      "relation_id": 15515602,
+      "from_way_id": 1110178942,
+      "to_way_id": 1110178940,
+      "via_node_id": 10121050217,
+      "via_way_ids": [],
+      "restriction_type": "no_right_turn",
+      "applicable_mode": "all",
+      "exempt_modes": [],
+      "is_conditional": false,
+      "is_supported": true,
+      "support_status": "SUPPORTED_VIA_NODE",
+      "unsupported_reason": null,
+      "raw_tags": {
+        "restriction": "no_right_turn",
+        "type": "restriction"
+      }
+    },
+    {
+      "relation_id": 15545356,
+      "from_way_id": 1452617368,
+      "to_way_id": 1308734871,
+      "via_node_id": 12119649210,
+      "via_way_ids": [],
+      "restriction_type": "no_right_turn",
+      "applicable_mode": "all",
+      "exempt_modes": [],
+      "is_conditional": false,
+      "is_supported": true,
+      "support_status": "SUPPORTED_VIA_NODE",
+      "unsupported_reason": null,
+      "raw_tags": {
+        "restriction": "no_right_turn",
+        "type": "restriction"
+      }
+    },
+    {
+      "relation_id": 15570525,
+      "from_way_id": 1109964187,
+      "to_way_id": 1092037387,
+      "via_node_id": 458152119,
+      "via_way_ids": [],
+      "restriction_type": "no_right_turn",
+      "applicable_mode": "all",
+      "exempt_modes": [],
+      "is_conditional": false,
+      "is_supported": true,
+      "support_status": "SUPPORTED_VIA_NODE",
+      "unsupported_reason": null,
+      "raw_tags": {
+        "restriction": "no_right_turn",
+        "type": "restriction"
+      }
+    },
+    {
+      "relation_id": 15611632,
+      "from_way_id": 1543213604,
+      "to_way_id": 1543213603,
+      "via_node_id": 6485070849,
+      "via_way_ids": [],
+      "restriction_type": "no_u_turn",
+      "applicable_mode": "all",
+      "exempt_modes": [],
+      "is_conditional": false,
+      "is_supported": true,
+      "support_status": "SUPPORTED_VIA_NODE",
+      "unsupported_reason": null,
+      "raw_tags": {
+        "restriction": "no_u_turn",
+        "type": "restriction"
+      }
+    },
+    {
+      "relation_id": 15662622,
+      "from_way_id": 1148718165,
+      "to_way_id": 506310567,
+      "via_node_id": 663596568,
+      "via_way_ids": [],
+      "restriction_type": "no_left_turn",
+      "applicable_mode": "all",
+      "exempt_modes": [],
+      "is_conditional": false,
+      "is_supported": true,
+      "support_status": "SUPPORTED_VIA_NODE",
+      "unsupported_reason": null,
+      "raw_tags": {
+        "restriction": "no_left_turn",
+        "type": "restriction"
+      }
+    },
+    {
+      "relation_id": 16226322,
+      "from_way_id": 1453821325,
+      "to_way_id": 610101763,
+      "via_node_id": 4105324822,
+      "via_way_ids": [],
+      "restriction_type": "no_left_turn",
+      "applicable_mode": "all",
+      "exempt_modes": [],
+      "is_conditional": false,
+      "is_supported": true,
+      "support_status": "SUPPORTED_VIA_NODE",
+      "unsupported_reason": null,
+      "raw_tags": {
+        "restriction": "no_left_turn",
+        "type": "restriction"
+      }
+    },
+    {
+      "relation_id": 16347595,
+      "from_way_id": 1474594104,
+      "to_way_id": 1474594105,
+      "via_node_id": 4692270062,
+      "via_way_ids": [],
+      "restriction_type": "no_right_turn",
+      "applicable_mode": "all",
+      "exempt_modes": [],
+      "is_conditional": false,
+      "is_supported": true,
+      "support_status": "SUPPORTED_VIA_NODE",
+      "unsupported_reason": null,
+      "raw_tags": {
+        "restriction": "no_right_turn",
+        "type": "restriction"
+      }
+    },
+    {
+      "relation_id": 16347680,
+      "from_way_id": 1208979697,
+      "to_way_id": 334633590,
+      "via_node_id": 1331989770,
+      "via_way_ids": [],
+      "restriction_type": "no_right_turn",
+      "applicable_mode": "all",
+      "exempt_modes": [],
+      "is_conditional": false,
+      "is_supported": true,
+      "support_status": "SUPPORTED_VIA_NODE",
+      "unsupported_reason": null,
+      "raw_tags": {
+        "restriction": "no_right_turn",
+        "type": "restriction"
+      }
+    },
+    {
+      "relation_id": 16347682,
+      "from_way_id": 1208979694,
+      "to_way_id": 334633590,
+      "via_node_id": 1732873702,
+      "via_way_ids": [],
+      "restriction_type": "no_right_turn",
+      "applicable_mode": "all",
+      "exempt_modes": [],
+      "is_conditional": false,
+      "is_supported": true,
+      "support_status": "SUPPORTED_VIA_NODE",
+      "unsupported_reason": null,
+      "raw_tags": {
+        "restriction": "no_right_turn",
+        "type": "restriction"
+      }
+    },
+    {
+      "relation_id": 17362597,
+      "from_way_id": 1343978573,
+      "to_way_id": 1343978574,
+      "via_node_id": 9933396072,
+      "via_way_ids": [],
+      "restriction_type": "no_right_turn",
+      "applicable_mode": "all",
+      "exempt_modes": [],
+      "is_conditional": false,
+      "is_supported": true,
+      "support_status": "SUPPORTED_VIA_NODE",
+      "unsupported_reason": null,
+      "raw_tags": {
+        "restriction": "no_right_turn",
+        "type": "restriction"
+      }
+    },
+    {
+      "relation_id": 17569995,
+      "from_way_id": 1259660749,
+      "to_way_id": 760115260,
+      "via_node_id": 11306430808,
+      "via_way_ids": [],
+      "restriction_type": "no_right_turn",
+      "applicable_mode": "all",
+      "exempt_modes": [],
+      "is_conditional": false,
+      "is_supported": true,
+      "support_status": "SUPPORTED_VIA_NODE",
+      "unsupported_reason": null,
+      "raw_tags": {
+        "restriction": "no_right_turn",
+        "type": "restriction"
+      }
+    },
+    {
+      "relation_id": 17854992,
+      "from_way_id": 1302461388,
+      "to_way_id": 1302461389,
+      "via_node_id": 1678236164,
+      "via_way_ids": [],
+      "restriction_type": "no_right_turn",
+      "applicable_mode": "all",
+      "exempt_modes": [],
+      "is_conditional": false,
+      "is_supported": true,
+      "support_status": "SUPPORTED_VIA_NODE",
+      "unsupported_reason": null,
+      "raw_tags": {
+        "restriction": "no_right_turn",
+        "type": "restriction"
+      }
+    },
+    {
+      "relation_id": 17855187,
+      "from_way_id": 1302477770,
+      "to_way_id": 1302477771,
+      "via_node_id": 1600131616,
+      "via_way_ids": [],
+      "restriction_type": "no_right_turn",
+      "applicable_mode": "all",
+      "exempt_modes": [],
+      "is_conditional": false,
+      "is_supported": true,
+      "support_status": "SUPPORTED_VIA_NODE",
+      "unsupported_reason": null,
+      "raw_tags": {
+        "restriction": "no_right_turn",
+        "type": "restriction"
+      }
+    },
+    {
+      "relation_id": 17863160,
+      "from_way_id": 1302982572,
+      "to_way_id": 1302982573,
+      "via_node_id": 1960748964,
+      "via_way_ids": [],
+      "restriction_type": "no_right_turn",
+      "applicable_mode": "all",
+      "exempt_modes": [],
+      "is_conditional": false,
+      "is_supported": true,
+      "support_status": "SUPPORTED_VIA_NODE",
+      "unsupported_reason": null,
+      "raw_tags": {
+        "restriction": "no_right_turn",
+        "type": "restriction"
+      }
+    },
+    {
+      "relation_id": 17863412,
+      "from_way_id": 1540930503,
+      "to_way_id": 1540930504,
+      "via_node_id": 7457330129,
+      "via_way_ids": [],
+      "restriction_type": "no_right_turn",
+      "applicable_mode": "all",
+      "exempt_modes": [],
+      "is_conditional": false,
+      "is_supported": true,
+      "support_status": "SUPPORTED_VIA_NODE",
+      "unsupported_reason": null,
+      "raw_tags": {
+        "restriction": "no_right_turn",
+        "type": "restriction"
+      }
+    },
+    {
+      "relation_id": 18006023,
+      "from_way_id": 1313221976,
+      "to_way_id": 1313221977,
+      "via_node_id": 296031838,
+      "via_way_ids": [],
+      "restriction_type": "no_right_turn",
+      "applicable_mode": "all",
+      "exempt_modes": [],
+      "is_conditional": false,
+      "is_supported": true,
+      "support_status": "SUPPORTED_VIA_NODE",
+      "unsupported_reason": null,
+      "raw_tags": {
+        "restriction": "no_right_turn",
+        "type": "restriction"
+      }
+    },
+    {
+      "relation_id": 18177188,
+      "from_way_id": 1539997760,
+      "to_way_id": 1539997761,
+      "via_node_id": 7100647716,
+      "via_way_ids": [],
+      "restriction_type": "no_right_turn",
+      "applicable_mode": "all",
+      "exempt_modes": [],
+      "is_conditional": false,
+      "is_supported": true,
+      "support_status": "SUPPORTED_VIA_NODE",
+      "unsupported_reason": null,
+      "raw_tags": {
+        "restriction": "no_right_turn",
+        "type": "restriction"
+      }
+    },
+    {
+      "relation_id": 18300123,
+      "from_way_id": 1335005721,
+      "to_way_id": 1335005722,
+      "via_node_id": 308069085,
+      "via_way_ids": [],
+      "restriction_type": "no_u_turn",
+      "applicable_mode": "all",
+      "exempt_modes": [],
+      "is_conditional": false,
+      "is_supported": true,
+      "support_status": "SUPPORTED_VIA_NODE",
+      "unsupported_reason": null,
+      "raw_tags": {
+        "restriction": "no_u_turn",
+        "type": "restriction"
+      }
+    },
+    {
+      "relation_id": 18303630,
+      "from_way_id": 1335283669,
+      "to_way_id": 1335283670,
+      "via_node_id": 11573080616,
+      "via_way_ids": [],
+      "restriction_type": "no_u_turn",
+      "applicable_mode": "all",
+      "exempt_modes": [],
+      "is_conditional": false,
+      "is_supported": true,
+      "support_status": "SUPPORTED_VIA_NODE",
+      "unsupported_reason": null,
+      "raw_tags": {
+        "restriction": "no_u_turn",
+        "type": "restriction"
+      }
+    },
+    {
+      "relation_id": 18303631,
+      "from_way_id": 1335284020,
+      "to_way_id": 1290158380,
+      "via_node_id": 11030441041,
+      "via_way_ids": [],
+      "restriction_type": "no_u_turn",
+      "applicable_mode": "all",
+      "exempt_modes": [],
+      "is_conditional": false,
+      "is_supported": true,
+      "support_status": "SUPPORTED_VIA_NODE",
+      "unsupported_reason": null,
+      "raw_tags": {
+        "restriction": "no_u_turn",
+        "type": "restriction"
+      }
+    },
+    {
+      "relation_id": 18304470,
+      "from_way_id": 1335370222,
+      "to_way_id": 1335370223,
+      "via_node_id": 12069582177,
+      "via_way_ids": [],
+      "restriction_type": "no_right_turn",
+      "applicable_mode": "all",
+      "exempt_modes": [],
+      "is_conditional": false,
+      "is_supported": true,
+      "support_status": "SUPPORTED_VIA_NODE",
+      "unsupported_reason": null,
+      "raw_tags": {
+        "restriction": "no_right_turn",
+        "type": "restriction"
+      }
+    },
+    {
+      "relation_id": 18306646,
+      "from_way_id": 1374043316,
+      "to_way_id": 1374043317,
+      "via_node_id": 5016738833,
+      "via_way_ids": [],
+      "restriction_type": "no_right_turn",
+      "applicable_mode": "all",
+      "exempt_modes": [],
+      "is_conditional": false,
+      "is_supported": true,
+      "support_status": "SUPPORTED_VIA_NODE",
+      "unsupported_reason": null,
+      "raw_tags": {
+        "restriction": "no_right_turn",
+        "type": "restriction"
+      }
+    },
+    {
+      "relation_id": 18306823,
+      "from_way_id": 1285966791,
+      "to_way_id": 1335886777,
+      "via_node_id": 11928446242,
+      "via_way_ids": [],
+      "restriction_type": "no_right_turn",
+      "applicable_mode": "all",
+      "exempt_modes": [],
+      "is_conditional": false,
+      "is_supported": true,
+      "support_status": "SUPPORTED_VIA_NODE",
+      "unsupported_reason": null,
+      "raw_tags": {
+        "restriction": "no_right_turn",
+        "type": "restriction"
+      }
+    },
+    {
+      "relation_id": 18306853,
+      "from_way_id": 1335893435,
+      "to_way_id": 1335893436,
+      "via_node_id": 310397447,
+      "via_way_ids": [],
+      "restriction_type": "no_right_turn",
+      "applicable_mode": "all",
+      "exempt_modes": [],
+      "is_conditional": false,
+      "is_supported": true,
+      "support_status": "SUPPORTED_VIA_NODE",
+      "unsupported_reason": null,
+      "raw_tags": {
+        "restriction": "no_right_turn",
+        "type": "restriction"
+      }
+    }
+  ],
+  "sample_unsupported_via_way": [
+    {
+      "relation_id": 15515601,
+      "from_way_id": 1110178942,
+      "to_way_id": 1148194090,
+      "via_node_id": null,
+      "via_way_ids": [
+        1110178940
+      ],
+      "restriction_type": "no_u_turn",
+      "applicable_mode": "all",
+      "exempt_modes": [],
+      "is_conditional": false,
+      "is_supported": false,
+      "support_status": "UNSUPPORTED_VIA_WAY",
+      "unsupported_reason": "Multi-segment via-way restriction not supported in via-node state expansion",
+      "raw_tags": {
+        "restriction": "no_u_turn",
+        "type": "restriction"
+      }
+    },
+    {
+      "relation_id": 15519109,
+      "from_way_id": 1148395507,
+      "to_way_id": 1148395511,
+      "via_node_id": null,
+      "via_way_ids": [
+        1148395510
+      ],
+      "restriction_type": "no_u_turn",
+      "applicable_mode": "all",
+      "exempt_modes": [],
+      "is_conditional": false,
+      "is_supported": false,
+      "support_status": "UNSUPPORTED_VIA_WAY",
+      "unsupported_reason": "Multi-segment via-way restriction not supported in via-node state expansion",
+      "raw_tags": {
+        "restriction": "no_u_turn",
+        "type": "restriction"
+      }
+    },
+    {
+      "relation_id": 15519215,
+      "from_way_id": 1539996892,
+      "to_way_id": 1539996891,
+      "via_node_id": null,
+      "via_way_ids": [
+        1148408385
+      ],
+      "restriction_type": "no_u_turn",
+      "applicable_mode": "all",
+      "exempt_modes": [],
+      "is_conditional": false,
+      "is_supported": false,
+      "support_status": "UNSUPPORTED_VIA_WAY",
+      "unsupported_reason": "Multi-segment via-way restriction not supported in via-node state expansion",
+      "raw_tags": {
+        "restriction": "no_u_turn",
+        "type": "restriction"
+      }
+    },
+    {
+      "relation_id": 15519333,
+      "from_way_id": 1049581953,
+      "to_way_id": 1049501590,
+      "via_node_id": null,
+      "via_way_ids": [
+        392364007
+      ],
+      "restriction_type": "no_u_turn",
+      "applicable_mode": "all",
+      "exempt_modes": [],
+      "is_conditional": false,
+      "is_supported": false,
+      "support_status": "UNSUPPORTED_VIA_WAY",
+      "unsupported_reason": "Multi-segment via-way restriction not supported in via-node state expansion",
+      "raw_tags": {
+        "restriction": "no_u_turn",
+        "type": "restriction"
+      }
+    },
+    {
+      "relation_id": 15519509,
+      "from_way_id": 554803421,
+      "to_way_id": 1148442661,
+      "via_node_id": null,
+      "via_way_ids": [
+        554803418
+      ],
+      "restriction_type": "no_u_turn",
+      "applicable_mode": "all",
+      "exempt_modes": [],
+      "is_conditional": false,
+      "is_supported": false,
+      "support_status": "UNSUPPORTED_VIA_WAY",
+      "unsupported_reason": "Multi-segment via-way restriction not supported in via-node state expansion",
+      "raw_tags": {
+        "restriction": "no_u_turn",
+        "type": "restriction"
+      }
+    },
+    {
+      "relation_id": 15520009,
+      "from_way_id": 1113559566,
+      "to_way_id": 1113559569,
+      "via_node_id": null,
+      "via_way_ids": [
+        1113559570
+      ],
+      "restriction_type": "no_u_turn",
+      "applicable_mode": "all",
+      "exempt_modes": [],
+      "is_conditional": false,
+      "is_supported": false,
+      "support_status": "UNSUPPORTED_VIA_WAY",
+      "unsupported_reason": "Multi-segment via-way restriction not supported in via-node state expansion",
+      "raw_tags": {
+        "restriction": "no_u_turn",
+        "type": "restriction"
+      }
+    },
+    {
+      "relation_id": 15542007,
+      "from_way_id": 1374011189,
+      "to_way_id": 1374011190,
+      "via_node_id": null,
+      "via_way_ids": [
+        72099305
+      ],
+      "restriction_type": "no_u_turn",
+      "applicable_mode": "all",
+      "exempt_modes": [],
+      "is_conditional": false,
+      "is_supported": false,
+      "support_status": "UNSUPPORTED_VIA_WAY",
+      "unsupported_reason": "Multi-segment via-way restriction not supported in via-node state expansion",
+      "raw_tags": {
+        "restriction": "no_u_turn",
+        "type": "restriction"
+      }
+    },
+    {
+      "relation_id": 15542008,
+      "from_way_id": 1246310096,
+      "to_way_id": 1374011188,
+      "via_node_id": null,
+      "via_way_ids": [
+        72099305
+      ],
+      "restriction_type": "no_u_turn",
+      "applicable_mode": "all",
+      "exempt_modes": [],
+      "is_conditional": false,
+      "is_supported": false,
+      "support_status": "UNSUPPORTED_VIA_WAY",
+      "unsupported_reason": "Multi-segment via-way restriction not supported in via-node state expansion",
+      "raw_tags": {
+        "restriction": "no_u_turn",
+        "type": "restriction"
+      }
+    },
+    {
+      "relation_id": 15542488,
+      "from_way_id": 558769481,
+      "to_way_id": 558769473,
+      "via_node_id": null,
+      "via_way_ids": [
+        558769495
+      ],
+      "restriction_type": "no_u_turn",
+      "applicable_mode": "all",
+      "exempt_modes": [],
+      "is_conditional": false,
+      "is_supported": false,
+      "support_status": "UNSUPPORTED_VIA_WAY",
+      "unsupported_reason": "Multi-segment via-way restriction not supported in via-node state expansion",
+      "raw_tags": {
+        "restriction": "no_u_turn",
+        "type": "restriction"
+      }
+    },
+    {
+      "relation_id": 15796534,
+      "from_way_id": 1167883101,
+      "to_way_id": 1373937979,
+      "via_node_id": null,
+      "via_way_ids": [
+        1167883100
+      ],
+      "restriction_type": "no_u_turn",
+      "applicable_mode": "all",
+      "exempt_modes": [],
+      "is_conditional": false,
+      "is_supported": false,
+      "support_status": "UNSUPPORTED_VIA_WAY",
+      "unsupported_reason": "Multi-segment via-way restriction not supported in via-node state expansion",
+      "raw_tags": {
+        "restriction": "no_u_turn",
+        "type": "restriction"
+      }
+    },
+    {
+      "relation_id": 16347679,
+      "from_way_id": 1208979697,
+      "to_way_id": 1208979696,
+      "via_node_id": null,
+      "via_way_ids": [
+        334633590
+      ],
+      "restriction_type": "no_u_turn",
+      "applicable_mode": "all",
+      "exempt_modes": [],
+      "is_conditional": false,
+      "is_supported": false,
+      "support_status": "UNSUPPORTED_VIA_WAY",
+      "unsupported_reason": "Multi-segment via-way restriction not supported in via-node state expansion",
+      "raw_tags": {
+        "restriction": "no_u_turn",
+        "type": "restriction"
+      }
+    },
+    {
+      "relation_id": 16347681,
+      "from_way_id": 1208979694,
+      "to_way_id": 1208979695,
+      "via_node_id": null,
+      "via_way_ids": [
+        334633590
+      ],
+      "restriction_type": "no_u_turn",
+      "applicable_mode": "all",
+      "exempt_modes": [],
+      "is_conditional": false,
+      "is_supported": false,
+      "support_status": "UNSUPPORTED_VIA_WAY",
+      "unsupported_reason": "Multi-segment via-way restriction not supported in via-node state expansion",
+      "raw_tags": {
+        "restriction": "no_u_turn",
+        "type": "restriction"
+      }
+    },
+    {
+      "relation_id": 16766756,
+      "from_way_id": 1227518988,
+      "to_way_id": 1227518987,
+      "via_node_id": null,
+      "via_way_ids": [
+        1227518983
+      ],
+      "restriction_type": "no_u_turn",
+      "applicable_mode": "all",
+      "exempt_modes": [],
+      "is_conditional": false,
+      "is_supported": false,
+      "support_status": "UNSUPPORTED_VIA_WAY",
+      "unsupported_reason": "Multi-segment via-way restriction not supported in via-node state expansion",
+      "raw_tags": {
+        "restriction": "no_u_turn",
+        "type": "restriction"
+      }
+    },
+    {
+      "relation_id": 17402533,
+      "from_way_id": 558769495,
+      "to_way_id": 558769498,
+      "via_node_id": null,
+      "via_way_ids": [
+        558769473
+      ],
+      "restriction_type": "no_u_turn",
+      "applicable_mode": "all",
+      "exempt_modes": [],
+      "is_conditional": false,
+      "is_supported": false,
+      "support_status": "UNSUPPORTED_VIA_WAY",
+      "unsupported_reason": "Multi-segment via-way restriction not supported in via-node state expansion",
+      "raw_tags": {
+        "restriction": "no_u_turn",
+        "type": "restriction"
+      }
+    },
+    {
+      "relation_id": 17572047,
+      "from_way_id": 1280763064,
+      "to_way_id": 1280763065,
+      "via_node_id": null,
+      "via_way_ids": [
+        377248114
+      ],
+      "restriction_type": "no_u_turn",
+      "applicable_mode": "all",
+      "exempt_modes": [],
+      "is_conditional": false,
+      "is_supported": false,
+      "support_status": "UNSUPPORTED_VIA_WAY",
+      "unsupported_reason": "Multi-segment via-way restriction not supported in via-node state expansion",
+      "raw_tags": {
+        "restriction": "no_u_turn",
+        "type": "restriction"
+      }
+    },
+    {
+      "relation_id": 17854943,
+      "from_way_id": 1302458337,
+      "to_way_id": 1302458336,
+      "via_node_id": null,
+      "via_way_ids": [
+        1302458334
+      ],
+      "restriction_type": "no_u_turn",
+      "applicable_mode": "all",
+      "exempt_modes": [],
+      "is_conditional": false,
+      "is_supported": false,
+      "support_status": "UNSUPPORTED_VIA_WAY",
+      "unsupported_reason": "Multi-segment via-way restriction not supported in via-node state expansion",
+      "raw_tags": {
+        "restriction": "no_u_turn",
+        "type": "restriction"
+      }
+    },
+    {
+      "relation_id": 17934034,
+      "from_way_id": 162583705,
+      "to_way_id": 1307247738,
+      "via_node_id": null,
+      "via_way_ids": [
+        1278402041
+      ],
+      "restriction_type": "no_u_turn",
+      "applicable_mode": "all",
+      "exempt_modes": [],
+      "is_conditional": false,
+      "is_supported": false,
+      "support_status": "UNSUPPORTED_VIA_WAY",
+      "unsupported_reason": "Multi-segment via-way restriction not supported in via-node state expansion",
+      "raw_tags": {
+        "restriction": "no_u_turn",
+        "type": "restriction"
+      }
+    },
+    {
+      "relation_id": 18654736,
+      "from_way_id": 1474602676,
+      "to_way_id": 1474602675,
+      "via_node_id": null,
+      "via_way_ids": [
+        760115260
+      ],
+      "restriction_type": "no_u_turn",
+      "applicable_mode": "all",
+      "exempt_modes": [],
+      "is_conditional": false,
+      "is_supported": false,
+      "support_status": "UNSUPPORTED_VIA_WAY",
+      "unsupported_reason": "Multi-segment via-way restriction not supported in via-node state expansion",
+      "raw_tags": {
+        "restriction": "no_u_turn",
+        "type": "restriction"
+      }
+    },
+    {
+      "relation_id": 18658837,
+      "from_way_id": 1479963422,
+      "to_way_id": 1150877185,
+      "via_node_id": null,
+      "via_way_ids": [
+        1133444480
+      ],
+      "restriction_type": "no_u_turn",
+      "applicable_mode": "all",
+      "exempt_modes": [],
+      "is_conditional": false,
+      "is_supported": false,
+      "support_status": "UNSUPPORTED_VIA_WAY",
+      "unsupported_reason": "Multi-segment via-way restriction not supported in via-node state expansion",
+      "raw_tags": {
+        "restriction": "no_u_turn",
+        "type": "restriction"
+      }
+    },
+    {
+      "relation_id": 18870500,
+      "from_way_id": 1369863036,
+      "to_way_id": 1369863037,
+      "via_node_id": null,
+      "via_way_ids": [
+        1369863031
+      ],
+      "restriction_type": "no_u_turn",
+      "applicable_mode": "all",
+      "exempt_modes": [],
+      "is_conditional": false,
+      "is_supported": false,
+      "support_status": "UNSUPPORTED_VIA_WAY",
+      "unsupported_reason": "Multi-segment via-way restriction not supported in via-node state expansion",
+      "raw_tags": {
+        "restriction": "no_u_turn",
+        "type": "restriction"
+      }
+    },
+    {
+      "relation_id": 18891643,
+      "from_way_id": 1540920276,
+      "to_way_id": 1540920277,
+      "via_node_id": null,
+      "via_way_ids": [
+        1092055284
+      ],
+      "restriction_type": "no_u_turn",
+      "applicable_mode": "all",
+      "exempt_modes": [],
+      "is_conditional": false,
+      "is_supported": false,
+      "support_status": "UNSUPPORTED_VIA_WAY",
+      "unsupported_reason": "Multi-segment via-way restriction not supported in via-node state expansion",
+      "raw_tags": {
+        "restriction": "no_u_turn",
+        "type": "restriction"
+      }
+    },
+    {
+      "relation_id": 18892287,
+      "from_way_id": 1371070563,
+      "to_way_id": 1371070564,
+      "via_node_id": null,
+      "via_way_ids": [
+        45921062
+      ],
+      "restriction_type": "no_u_turn",
+      "applicable_mode": "all",
+      "exempt_modes": [],
+      "is_conditional": false,
+      "is_supported": false,
+      "support_status": "UNSUPPORTED_VIA_WAY",
+      "unsupported_reason": "Multi-segment via-way restriction not supported in via-node state expansion",
+      "raw_tags": {
+        "restriction": "no_u_turn",
+        "type": "restriction"
+      }
+    },
+    {
+      "relation_id": 18896999,
+      "from_way_id": 1286973770,
+      "to_way_id": 1283606859,
+      "via_node_id": null,
+      "via_way_ids": [
+        1286973769
+      ],
+      "restriction_type": "no_right_turn",
+      "applicable_mode": "all",
+      "exempt_modes": [],
+      "is_conditional": false,
+      "is_supported": false,
+      "support_status": "UNSUPPORTED_VIA_WAY",
+      "unsupported_reason": "Multi-segment via-way restriction not supported in via-node state expansion",
+      "raw_tags": {
+        "restriction": "no_right_turn",
+        "type": "restriction"
+      }
+    },
+    {
+      "relation_id": 18909906,
+      "from_way_id": 1561673609,
+      "to_way_id": 1372647661,
+      "via_node_id": null,
+      "via_way_ids": [
+        793731191
+      ],
+      "restriction_type": "no_u_turn",
+      "applicable_mode": "all",
+      "exempt_modes": [],
+      "is_conditional": false,
+      "is_supported": false,
+      "support_status": "UNSUPPORTED_VIA_WAY",
+      "unsupported_reason": "Multi-segment via-way restriction not supported in via-node state expansion",
+      "raw_tags": {
+        "restriction": "no_u_turn",
+        "type": "restriction"
+      }
+    },
+    {
+      "relation_id": 18922593,
+      "from_way_id": 824818261,
+      "to_way_id": 1373661996,
+      "via_node_id": null,
+      "via_way_ids": [
+        355938968
+      ],
+      "restriction_type": "no_right_turn",
+      "applicable_mode": "all",
+      "exempt_modes": [],
+      "is_conditional": false,
+      "is_supported": false,
+      "support_status": "UNSUPPORTED_VIA_WAY",
+      "unsupported_reason": "Multi-segment via-way restriction not supported in via-node state expansion",
+      "raw_tags": {
+        "restriction": "no_right_turn",
+        "type": "restriction"
+      }
+    }
+  ],
+  "malformed_relations": [
+    {
+      "relation_id": 3394679,
+      "from_way_id": null,
+      "to_way_id": null,
+      "via_node_id": 1466495041,
+      "via_way_ids": [],
+      "restriction_type": "no_right_turn",
+      "applicable_mode": "all",
+      "exempt_modes": [],
+      "is_conditional": false,
+      "is_supported": false,
+      "support_status": "MALFORMED_RELATION",
+      "unsupported_reason": "Expected 1 from-way, 1 via-node, 1 to-way; got from=0, via_node=1, to=0",
+      "raw_tags": {
+        "restriction": "no_right_turn",
+        "type": "restriction"
+      }
+    },
+    {
+      "relation_id": 3544420,
+      "from_way_id": null,
+      "to_way_id": null,
+      "via_node_id": 248455447,
+      "via_way_ids": [],
+      "restriction_type": "no_straight_on",
+      "applicable_mode": "all",
+      "exempt_modes": [],
+      "is_conditional": false,
+      "is_supported": false,
+      "support_status": "MALFORMED_RELATION",
+      "unsupported_reason": "Expected 1 from-way, 1 via-node, 1 to-way; got from=0, via_node=1, to=0",
+      "raw_tags": {
+        "restriction": "no_straight_on",
+        "type": "restriction"
+      }
+    },
+    {
+      "relation_id": 15514703,
+      "from_way_id": null,
+      "to_way_id": null,
+      "via_node_id": 11930113697,
+      "via_way_ids": [],
+      "restriction_type": "no_right_turn",
+      "applicable_mode": "all",
+      "exempt_modes": [],
+      "is_conditional": false,
+      "is_supported": false,
+      "support_status": "MALFORMED_RELATION",
+      "unsupported_reason": "Expected 1 from-way, 1 via-node, 1 to-way; got from=0, via_node=1, to=0",
+      "raw_tags": {
+        "restriction": "no_right_turn",
+        "type": "restriction"
+      }
+    },
+    {
+      "relation_id": 15523050,
+      "from_way_id": null,
+      "to_way_id": null,
+      "via_node_id": 10291078963,
+      "via_way_ids": [],
+      "restriction_type": "no_right_turn",
+      "applicable_mode": "all",
+      "exempt_modes": [],
+      "is_conditional": false,
+      "is_supported": false,
+      "support_status": "MALFORMED_RELATION",
+      "unsupported_reason": "Expected 1 from-way, 1 via-node, 1 to-way; got from=0, via_node=1, to=0",
+      "raw_tags": {
+        "restriction": "no_right_turn",
+        "type": "restriction"
+      }
+    },
+    {
+      "relation_id": 15983087,
+      "from_way_id": null,
+      "to_way_id": null,
+      "via_node_id": 6410869389,
+      "via_way_ids": [],
+      "restriction_type": "no_right_turn",
+      "applicable_mode": "all",
+      "exempt_modes": [],
+      "is_conditional": false,
+      "is_supported": false,
+      "support_status": "MALFORMED_RELATION",
+      "unsupported_reason": "Expected 1 from-way, 1 via-node, 1 to-way; got from=0, via_node=1, to=0",
+      "raw_tags": {
+        "restriction": "no_right_turn",
+        "type": "restriction"
+      }
+    },
+    {
+      "relation_id": 16389885,
+      "from_way_id": null,
+      "to_way_id": null,
+      "via_node_id": 1124802840,
+      "via_way_ids": [],
+      "restriction_type": "no_straight_on",
+      "applicable_mode": "all",
+      "exempt_modes": [],
+      "is_conditional": false,
+      "is_supported": false,
+      "support_status": "MALFORMED_RELATION",
+      "unsupported_reason": "Expected 1 from-way, 1 via-node, 1 to-way; got from=0, via_node=1, to=0",
+      "raw_tags": {
+        "restriction": "no_straight_on",
+        "type": "restriction"
+      }
+    },
+    {
+      "relation_id": 16774252,
+      "from_way_id": null,
+      "to_way_id": null,
+      "via_node_id": 282774891,
+      "via_way_ids": [],
+      "restriction_type": "no_right_turn",
+      "applicable_mode": "all",
+      "exempt_modes": [],
+      "is_conditional": false,
+      "is_supported": false,
+      "support_status": "MALFORMED_RELATION",
+      "unsupported_reason": "Expected 1 from-way, 1 via-node, 1 to-way; got from=0, via_node=1, to=0",
+      "raw_tags": {
+        "restriction": "no_right_turn",
+        "type": "restriction"
+      }
+    },
+    {
+      "relation_id": 16934970,
+      "from_way_id": null,
+      "to_way_id": null,
+      "via_node_id": 8989801916,
+      "via_way_ids": [],
+      "restriction_type": "no_u_turn",
+      "applicable_mode": "all",
+      "exempt_modes": [],
+      "is_conditional": false,
+      "is_supported": false,
+      "support_status": "MALFORMED_RELATION",
+      "unsupported_reason": "Expected 1 from-way, 1 via-node, 1 to-way; got from=0, via_node=1, to=0",
+      "raw_tags": {
+        "restriction": "no_u_turn",
+        "type": "restriction"
+      }
+    },
+    {
+      "relation_id": 17841839,
+      "from_way_id": null,
+      "to_way_id": null,
+      "via_node_id": 11039672068,
+      "via_way_ids": [],
+      "restriction_type": "no_right_turn",
+      "applicable_mode": "all",
+      "exempt_modes": [],
+      "is_conditional": false,
+      "is_supported": false,
+      "support_status": "MALFORMED_RELATION",
+      "unsupported_reason": "Expected 1 from-way, 1 via-node, 1 to-way; got from=0, via_node=1, to=0",
+      "raw_tags": {
+        "restriction": "no_right_turn",
+        "type": "restriction"
+      }
+    },
+    {
+      "relation_id": 19008290,
+      "from_way_id": null,
+      "to_way_id": null,
+      "via_node_id": 3337869268,
+      "via_way_ids": [],
+      "restriction_type": "no_straight_on",
+      "applicable_mode": "all",
+      "exempt_modes": [],
+      "is_conditional": false,
+      "is_supported": false,
+      "support_status": "MALFORMED_RELATION",
+      "unsupported_reason": "Expected 1 from-way, 1 via-node, 1 to-way; got from=0, via_node=1, to=0",
+      "raw_tags": {
+        "restriction": "no_straight_on",
+        "type": "restriction"
+      }
+    }
+  ]
+}

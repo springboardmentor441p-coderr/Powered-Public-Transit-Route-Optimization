@@ -1,0 +1,16 @@
+{
+  "shape_status_counts": {
+    "COMPARED": 5656,
+    "INCOMPLETE_ROUTE_SKIPPED": 1607
+  },
+  "compared_patterns_count": 5656,
+  "shape_coverage_by_road_pct_median": 96.4,
+  "road_coverage_by_shape_pct_median": 95.05,
+  "median_deviation_m_median": 2.32,
+  "mean_deviation_m_median": 8.58,
+  "p95_deviation_m_median": 24.18,
+  "repeated_physical_distance_m_median": 4.99,
+  "patterns_with_large_gap": 4676,
+  "patterns_with_redundant_loop_or_backtrack": 2242,
+  "patterns_with_reversed_progression": 2209
+}

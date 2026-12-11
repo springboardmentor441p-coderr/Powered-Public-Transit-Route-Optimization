@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0.0",
+  "audit_timestamp_utc": "2026-12-01T05:52:45.684803+00:00",
+  "audited_directory": "outputs/restriction_aware_revalidation",
+  "source_fingerprints": {
+    "route_comparison_jsonl_sha256": "236106c9a0e61f05ac946afe9912104d42c70ac25b5e4279d836abaa6cac3f04",
+    "restriction_compliance_audit_jsonl_sha256": "6e5177d58c046668b3620f0ad0be07a16914a50e818c3bc13112b80cdac39c7f",
+    "updated_pattern_quality_index_jsonl_sha256": "0248eb0c3991c9440d684538c895a84111b25df958aa6a63ca456b03f5a23c7d",
+    "revalidation_summary_json_sha256": "3fbf51e89640839160418ff49e5c633b183419ea01474f7e4e06ccbb6b4374ae"
+  },
+  "all_reconciliations_passed": true,
+  "approval_decision": "PASS_WITH_LIMITATIONS"
+}

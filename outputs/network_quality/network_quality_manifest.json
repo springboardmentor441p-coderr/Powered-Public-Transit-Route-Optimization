@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0.0",
+  "processing_timestamp_utc": "2026-11-27T13:52:22.690487+00:00",
+  "dataset_fingerprint": "716c3339c1b216cea79c4b5c463e458baf44c5ed688c0fec5150767e9088ae58",
+  "population_fingerprint": "d02109f675cb95871b37a60b21699625ac9c5f1a202c2c7ee24171b6aaafe79f",
+  "qa_configuration_fingerprint": "3e79183e3e9f3782b70f005fac011a64a8089443db84676d774e22f4a17b7f82",
+  "source_output_fingerprints": {
+    "batch_results_jsonl_sha256": "a8265cb665e61d033149c6453025daf2e22b8abafe11e810d67f9047767b0ccb",
+    "batch_manifest_sha256": "f17a0899a726b40b33bed02a48f8961537bf2fc611b6b1526b1cc4c98b658555",
+    "stop_snap_results_sha256": "96f19e1860c8f436bcc0b77b5f819731fa8e246dc620eaa94b258519ea515874",
+    "terminal_access_results_sha256": "1e88ae8491f359ccc5efc5a39256849a5efccf88567cc51c1cdd4ac789f29409"
+  },
+  "reconciliation_totals": {
+    "total_extracted_urban_patterns": 7494,
+    "selected_valid_patterns": 7263,
+    "excluded_repeated_stop_patterns": 110,
+    "excluded_invalid_patterns": 121,
+    "reconciled_ok": true
+  },
+  "quality_control_decision_counts": {
+    "ACCEPT_FOR_NETWORK_EVALUATION": 3,
+    "ACCEPT_WITH_REVIEW_FLAG": 4662,
+    "HOLD_FOR_REMEDIATION": 2503,
+    "REJECT_INVALID_SOURCE_DATA": 95
+  }
+}

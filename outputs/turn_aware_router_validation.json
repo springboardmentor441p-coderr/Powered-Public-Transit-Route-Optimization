@@ -1,0 +1,153 @@
+{
+  "turn_restriction_summary": {
+    "total_restriction_relations": 443,
+    "supported_count": 229,
+    "unsupported_count": 214,
+    "via_node_count": 239,
+    "via_way_count": 204,
+    "conditional_or_mode_specific_count": 0,
+    "counts_by_support_status": {
+      "MALFORMED_RELATION": 10,
+      "SUPPORTED_VIA_NODE": 229,
+      "UNSUPPORTED_VIA_WAY": 204
+    },
+    "counts_by_restriction_type": {
+      "no_right_turn": 274,
+      "no_straight_on": 20,
+      "no_u_turn": 140,
+      "no_left_turn": 9
+    },
+    "counts_by_applicable_mode": {
+      "all": 443
+    },
+    "reconciled_ok": true
+  },
+  "peak_memory_mb": 3258.32,
+  "comparisons": [
+    {
+      "case_label": "bsk_to_btm",
+      "origin_id": "20623",
+      "destination_id": "20686",
+      "baseline_status": "SUCCESS",
+      "baseline_distance_m": 5869.0,
+      "baseline_edges": 186,
+      "baseline_runtime_ms": 476.948,
+      "turn_aware_status": "SUCCESS",
+      "turn_aware_distance_m": 5869.0,
+      "turn_aware_edges": 186,
+      "turn_aware_runtime_ms": 650.393,
+      "distance_delta_m": 0.0,
+      "blocked_transitions_count": 38,
+      "unsupported_restrictions_encountered": [
+        20947714,
+        21124824,
+        21124825,
+        21124826,
+        21124827,
+        21133245
+      ],
+      "warnings": [
+        "Path traverses 6 unsupported via-way/conditional restriction(s): [20947714, 21124824, 21124825, 21124826, 21124827, 21133245]"
+      ]
+    },
+    {
+      "case_label": "btm_to_bsk",
+      "origin_id": "20686",
+      "destination_id": "20623",
+      "baseline_status": "SUCCESS",
+      "baseline_distance_m": 4840.45,
+      "baseline_edges": 125,
+      "baseline_runtime_ms": 239.977,
+      "turn_aware_status": "SUCCESS",
+      "turn_aware_distance_m": 4840.45,
+      "turn_aware_edges": 125,
+      "turn_aware_runtime_ms": 376.921,
+      "distance_delta_m": 0.0,
+      "blocked_transitions_count": 22,
+      "unsupported_restrictions_encountered": [
+        19506343,
+        21124828,
+        21124829,
+        21133244
+      ],
+      "warnings": [
+        "Path traverses 4 unsupported via-way/conditional restriction(s): [19506343, 21124828, 21124829, 21133244]"
+      ]
+    },
+    {
+      "case_label": "bsk_to_depot6_indiranagara",
+      "origin_id": "20623",
+      "destination_id": "20741",
+      "baseline_status": "SUCCESS",
+      "baseline_distance_m": 11992.8,
+      "baseline_edges": 452,
+      "baseline_runtime_ms": 2836.37,
+      "turn_aware_status": "SUCCESS",
+      "turn_aware_distance_m": 11992.8,
+      "turn_aware_edges": 452,
+      "turn_aware_runtime_ms": 2366.238,
+      "distance_delta_m": 0.0,
+      "blocked_transitions_count": 136,
+      "unsupported_restrictions_encountered": [],
+      "warnings": []
+    },
+    {
+      "case_label": "depot16_to_depot6",
+      "origin_id": "20746",
+      "destination_id": "20741",
+      "baseline_status": "SUCCESS",
+      "baseline_distance_m": 12386.58,
+      "baseline_edges": 396,
+      "baseline_runtime_ms": 1692.855,
+      "turn_aware_status": "SUCCESS",
+      "turn_aware_distance_m": 12386.58,
+      "turn_aware_edges": 396,
+      "turn_aware_runtime_ms": 2892.235,
+      "distance_delta_m": 0.0,
+      "blocked_transitions_count": 139,
+      "unsupported_restrictions_encountered": [
+        18922593,
+        19608064,
+        20121928,
+        21305571
+      ],
+      "warnings": [
+        "Path traverses 4 unsupported via-way/conditional restriction(s): [18922593, 19608064, 20121928, 21305571]"
+      ]
+    },
+    {
+      "case_label": "bsk_to_kbs_non_routable",
+      "origin_id": "20623",
+      "destination_id": "20921_PF14",
+      "baseline_status": "NON_ROUTABLE_CONNECTOR",
+      "baseline_distance_m": 0.0,
+      "baseline_edges": 0,
+      "baseline_runtime_ms": 0.051,
+      "turn_aware_status": "NON_ROUTABLE_CONNECTOR",
+      "turn_aware_distance_m": 0.0,
+      "turn_aware_edges": 0,
+      "turn_aware_runtime_ms": 0.013,
+      "distance_delta_m": 0.0,
+      "blocked_transitions_count": 0,
+      "unsupported_restrictions_encountered": [],
+      "warnings": []
+    },
+    {
+      "case_label": "bsk_to_isolated_unreachable",
+      "origin_id": "20623",
+      "destination_id": "2107201486",
+      "baseline_status": "UNREACHABLE",
+      "baseline_distance_m": 0.0,
+      "baseline_edges": 0,
+      "baseline_runtime_ms": 16791.334,
+      "turn_aware_status": "UNREACHABLE",
+      "turn_aware_distance_m": 0.0,
+      "turn_aware_edges": 0,
+      "turn_aware_runtime_ms": 20704.546,
+      "distance_delta_m": 0.0,
+      "blocked_transitions_count": 205,
+      "unsupported_restrictions_encountered": [],
+      "warnings": []
+    }
+  ]
+}

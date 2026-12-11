@@ -1,0 +1,245 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 1060" width="1400" height="1060" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Roboto, sans-serif">
+  <defs>
+    <linearGradient id="bg-grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f8fafc" />
+      <stop offset="100%" stop-color="#eef2ff" />
+    </linearGradient>
+    <linearGradient id="hdr-grad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0f172a" />
+      <stop offset="55%" stop-color="#1e3a8a" />
+      <stop offset="100%" stop-color="#0369a1" />
+    </linearGradient>
+    <linearGradient id="accent-grad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0284c7" />
+      <stop offset="100%" stop-color="#2563eb" />
+    </linearGradient>
+    <filter id="card-shadow" x="-3%" y="-4%" width="106%" height="112%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.07" />
+    </filter>
+    <marker id="arr-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#1e3a8a" />
+    </marker>
+    <marker id="arr-sky" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0284c7" />
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#d97706" />
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1400" height="1060" fill="url(#bg-grad)" />
+
+  <!-- Subtle Grid Dots Pattern -->
+  <rect x="24" y="24" width="1352" height="1012" rx="18" fill="#ffffff" fill-opacity="0.72" stroke="#e2e8f0" stroke-width="1.5" />
+
+  <!-- Top Header -->
+  <rect x="48" y="44" width="1304" height="84" rx="14" fill="url(#hdr-grad)" filter="url(#card-shadow)" />
+  <text x="80" y="82" fill="#ffffff" font-size="25" font-weight="700" letter-spacing="0.4">RouteRanker</text>
+  <text x="246" y="82" fill="#7dd3fc" font-size="22" font-weight="300">|</text>
+  <text x="268" y="82" fill="#e2e8f0" font-size="18" font-weight="500">System Architecture</text>
+  <text x="80" y="108" fill="#94a3b8" font-size="12.5" font-weight="400">Bengaluru BMTC Transit Evaluation &amp; Restriction-Aware Route Optimization</text>
+
+  <!-- Compact Legend Pill inside Header -->
+  <rect x="920" y="61" width="408" height="48" rx="10" fill="#0f172a" fill-opacity="0.45" stroke="#38bdf8" stroke-opacity="0.3" stroke-width="1" />
+  <line x1="940" y1="85" x2="972" y2="85" stroke="#93c5fd" stroke-width="2.4" />
+  <text x="980" y="89" fill="#e2e8f0" font-size="11.5" font-weight="600">Data Pipeline</text>
+  <line x1="1074" y1="85" x2="1106" y2="85" stroke="#38bdf8" stroke-width="2.4" stroke-dasharray="5,3" />
+  <text x="1114" y="89" fill="#e2e8f0" font-size="11.5" font-weight="600">REST / GeoJSON</text>
+  <line x1="1222" y1="85" x2="1250" y2="85" stroke="#fbbf24" stroke-width="2.4" stroke-dasharray="2.5,3" />
+  <text x="1258" y="89" fill="#e2e8f0" font-size="11.5" font-weight="600">Artifacts</text>
+
+  <!-- ==================== ROW 1: DATA SOURCES ==================== -->
+  <text x="56" y="160" fill="#64748b" font-size="11" font-weight="700" letter-spacing="1.2">01 • DATA SOURCES</text>
+
+  <rect x="48" y="172" width="510" height="84" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" filter="url(#card-shadow)" />
+  <rect x="48" y="172" width="8" height="84" rx="4" fill="#1e3a8a" />
+  <text x="76" y="204" fill="#0f172a" font-size="15" font-weight="700">BMTC GTFS Transit Feed</text>
+  <rect x="76" y="218" width="126" height="24" rx="6" fill="#eff6ff" />
+  <text x="88" y="234" fill="#1d4ed8" font-size="11" font-weight="600">4,364 Active Routes</text>
+  <rect x="212" y="218" width="114" height="24" rx="6" fill="#eff6ff" />
+  <text x="224" y="234" fill="#1d4ed8" font-size="11" font-weight="600">9,669 Urban Stops</text>
+  <rect x="336" y="218" width="122" height="24" rx="6" fill="#eff6ff" />
+  <text x="348" y="234" fill="#1d4ed8" font-size="11" font-weight="600">57,256 Trips / Day</text>
+
+  <rect x="582" y="172" width="510" height="84" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" filter="url(#card-shadow)" />
+  <rect x="582" y="172" width="8" height="84" rx="4" fill="#1e3a8a" />
+  <text x="610" y="204" fill="#0f172a" font-size="15" font-weight="700">OpenStreetMap Bengaluru Extract</text>
+  <rect x="610" y="218" width="128" height="24" rx="6" fill="#f0f9ff" />
+  <text x="622" y="234" fill="#0369a1" font-size="11" font-weight="600">1.52M Road Nodes</text>
+  <rect x="748" y="218" width="136" height="24" rx="6" fill="#f0f9ff" />
+  <text x="760" y="234" fill="#0369a1" font-size="11" font-weight="600">3.15M Directed Edges</text>
+  <rect x="894" y="218" width="128" height="24" rx="6" fill="#f0f9ff" />
+  <text x="906" y="234" fill="#0369a1" font-size="11" font-weight="600">443 Turn Relations</text>
+
+  <!-- Connectors Row 1 -> Row 2 -->
+  <line x1="438" y1="256" x2="438" y2="298" stroke="#1e3a8a" stroke-width="2.2" marker-end="url(#arr-navy)" />
+  <line x1="837" y1="256" x2="837" y2="298" stroke="#1e3a8a" stroke-width="2.2" marker-end="url(#arr-navy)" />
+
+  <!-- ==================== ROW 2: INGESTION & NETWORK GRAPH ==================== -->
+  <text x="56" y="292" fill="#64748b" font-size="11" font-weight="700" letter-spacing="1.2">02 • INGESTION &amp; GEOSPATIAL GRAPH ENGINE</text>
+
+  <rect x="48" y="304" width="248" height="96" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" filter="url(#card-shadow)" />
+  <text x="68" y="334" fill="#0f172a" font-size="14" font-weight="700">Urban Filter &amp; Patterns</text>
+  <text x="68" y="356" fill="#475569" font-size="11.5">50 km Bengaluru Boundary</text>
+  <rect x="68" y="368" width="146" height="22" rx="5" fill="#f1f5f9" />
+  <text x="78" y="383" fill="#334155" font-size="10.5" font-weight="600">7,263 VALID Patterns</text>
+
+  <rect x="314" y="304" width="248" height="96" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" filter="url(#card-shadow)" />
+  <text x="334" y="334" fill="#0f172a" font-size="14" font-weight="700">Physical Road Graph</text>
+  <text x="334" y="356" fill="#475569" font-size="11.5">Bus-Access &amp; Oneway Rules</text>
+  <rect x="334" y="368" width="154" height="22" rx="5" fill="#f1f5f9" />
+  <text x="344" y="383" fill="#334155" font-size="10.5" font-weight="600">2.62M Bus Edges • 0.9945 SCC</text>
+
+  <rect x="580" y="304" width="248" height="96" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" filter="url(#card-shadow)" />
+  <text x="600" y="334" fill="#0f172a" font-size="14" font-weight="700">Stop Snapping &amp; Access</text>
+  <text x="600" y="356" fill="#475569" font-size="11.5">Road Snap + Terminal Gate</text>
+  <rect x="600" y="368" width="138" height="22" rx="5" fill="#f1f5f9" />
+  <text x="610" y="383" fill="#334155" font-size="10.5" font-weight="600">89.08% Stop Coverage</text>
+
+  <rect x="846" y="304" width="246" height="96" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" filter="url(#card-shadow)" />
+  <text x="866" y="334" fill="#0f172a" font-size="14" font-weight="700">Turn Restriction Engine</text>
+  <text x="866" y="356" fill="#475569" font-size="11.5">Edge-Aware State Machine</text>
+  <rect x="866" y="368" width="168" height="22" rx="5" fill="#f1f5f9" />
+  <text x="876" y="383" fill="#334155" font-size="10.5" font-weight="600">229 Via-Node + 186 Via-Way</text>
+
+  <!-- Connectors Row 2 -> Row 3 -->
+  <line x1="438" y1="400" x2="438" y2="442" stroke="#1e3a8a" stroke-width="2.2" marker-end="url(#arr-navy)" />
+  <line x1="704" y1="400" x2="704" y2="442" stroke="#1e3a8a" stroke-width="2.2" marker-end="url(#arr-navy)" />
+  <line x1="969" y1="400" x2="969" y2="442" stroke="#1e3a8a" stroke-width="2.2" marker-end="url(#arr-navy)" />
+
+  <!-- ==================== ROW 3: ROUTING, QUALITY & OPTIMIZATION ==================== -->
+  <text x="56" y="436" fill="#64748b" font-size="11" font-weight="700" letter-spacing="1.2">03 • ROUTING, EVALUATION &amp; OPTIMIZATION</text>
+
+  <rect x="48" y="448" width="334" height="106" rx="12" fill="#ffffff" stroke="#93c5fd" stroke-width="1.5" filter="url(#card-shadow)" />
+  <text x="70" y="478" fill="#0f172a" font-size="14.5" font-weight="700">Restriction-Aware Routing</text>
+  <text x="70" y="500" fill="#475569" font-size="11.5">Dijkstra • Yen's K-Shortest • Jaccard Diversity</text>
+  <rect x="70" y="514" width="136" height="24" rx="6" fill="#eff6ff" />
+  <text x="80" y="530" fill="#1d4ed8" font-size="10.5" font-weight="600">7,263 Revalidated</text>
+  <rect x="214" y="514" width="132" height="24" rx="6" fill="#eff6ff" />
+  <text x="224" y="530" fill="#1d4ed8" font-size="10.5" font-weight="600">336 Restr. Rerouted</text>
+
+  <rect x="402" y="448" width="334" height="106" rx="12" fill="#ffffff" stroke="#93c5fd" stroke-width="1.5" filter="url(#card-shadow)" />
+  <text x="424" y="478" fill="#0f172a" font-size="14.5" font-weight="700">Quality Gate &amp; Baseline KPIs</text>
+  <text x="424" y="500" fill="#475569" font-size="11.5">ACCEPT / REVIEW / HOLD / REJECT Audits</text>
+  <rect x="424" y="514" width="142" height="24" rx="6" fill="#ecfdf5" />
+  <text x="434" y="530" fill="#047857" font-size="10.5" font-weight="600">807,384.19 veh-km/day</text>
+  <rect x="574" y="514" width="136" height="24" rx="6" fill="#ecfdf5" />
+  <text x="584" y="530" fill="#047857" font-size="10.5" font-weight="600">78.78% Route Cov.</text>
+
+  <rect x="756" y="448" width="336" height="106" rx="12" fill="#ffffff" stroke="#93c5fd" stroke-width="1.5" filter="url(#card-shadow)" />
+  <text x="778" y="478" fill="#0f172a" font-size="14.5" font-weight="700">Network Optimizer &amp; Scenarios</text>
+  <text x="778" y="500" fill="#475569" font-size="11.5">O-D Alternatives + Baseline Scenario Deltas</text>
+  <rect x="778" y="514" width="138" height="24" rx="6" fill="#eff6ff" />
+  <text x="788" y="530" fill="#1d4ed8" font-size="10.5" font-weight="600">83.05 INR/km Proxy</text>
+  <rect x="924" y="514" width="142" height="24" rx="6" fill="#eff6ff" />
+  <text x="934" y="530" fill="#1d4ed8" font-size="10.5" font-weight="600">Scenario Comparison</text>
+
+  <!-- Connectors Row 3 -> Row 4 (API) -->
+  <line x1="350" y1="554" x2="350" y2="600" stroke="#0284c7" stroke-width="2.4" stroke-dasharray="5,3" marker-end="url(#arr-sky)" />
+  <line x1="569" y1="554" x2="569" y2="600" stroke="#0284c7" stroke-width="2.4" stroke-dasharray="5,3" marker-end="url(#arr-sky)" />
+  <line x1="924" y1="554" x2="924" y2="600" stroke="#0284c7" stroke-width="2.4" stroke-dasharray="5,3" marker-end="url(#arr-sky)" />
+
+  <!-- ==================== ROW 4: FASTAPI BACKEND ==================== -->
+  <text x="56" y="594" fill="#0369a1" font-size="11" font-weight="700" letter-spacing="1.2">04 • FASTAPI BACKEND (:8000/api/v1)</text>
+
+  <rect x="48" y="606" width="1044" height="106" rx="14" fill="#f0f9ff" stroke="#38bdf8" stroke-width="1.6" filter="url(#card-shadow)" />
+
+  <rect x="68" y="624" width="318" height="70" rx="10" fill="#ffffff" stroke="#bae6fd" stroke-width="1.2" />
+  <text x="86" y="650" fill="#0c4a6e" font-size="13.5" font-weight="700">ApplicationService</text>
+  <text x="86" y="672" fill="#475569" font-size="11">Shared Graph • Normal / Lazy Mode • Async Jobs</text>
+
+  <rect x="404" y="624" width="328" height="70" rx="10" fill="#ffffff" stroke="#bae6fd" stroke-width="1.2" />
+  <text x="422" y="650" fill="#0c4a6e" font-size="13.5" font-weight="700">Network &amp; Route Endpoints</text>
+  <text x="422" y="672" fill="#475569" font-size="11">/health • /dashboard • /network/* • /routes/*</text>
+
+  <rect x="750" y="624" width="322" height="70" rx="10" fill="#ffffff" stroke="#bae6fd" stroke-width="1.2" />
+  <text x="768" y="650" fill="#0c4a6e" font-size="13.5" font-weight="700">Optimization &amp; Scenarios API</text>
+  <text x="768" y="672" fill="#475569" font-size="11">/optimization/evaluate • /jobs/{id} • /scenarios/*</text>
+
+  <!-- Connector Row 4 -> Row 5 -->
+  <line x1="570" y1="712" x2="570" y2="758" stroke="#0284c7" stroke-width="2.6" stroke-dasharray="5,3" marker-end="url(#arr-sky)" />
+  <rect x="590" y="723" width="218" height="22" rx="11" fill="#0284c7" />
+  <text x="606" y="738" fill="#ffffff" font-size="10.5" font-weight="700">REST JSON &amp; GeoJSON (CORS)</text>
+
+  <!-- ==================== ROW 5: NEXT.JS FRONTEND ==================== -->
+  <text x="56" y="754" fill="#64748b" font-size="11" font-weight="700" letter-spacing="1.2">05 • NEXT.JS WEB APPLICATION (LOCALHOST:3000)</text>
+
+  <rect x="48" y="766" width="1044" height="106" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" filter="url(#card-shadow)" />
+
+  <rect x="68" y="784" width="154" height="70" rx="10" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.2" />
+  <text x="84" y="812" fill="#0f172a" font-size="13" font-weight="700">/ Dashboard</text>
+  <text x="84" y="832" fill="#64748b" font-size="11">KPIs &amp; Quality</text>
+
+  <rect x="234" y="784" width="154" height="70" rx="10" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.2" />
+  <text x="250" y="812" fill="#0f172a" font-size="13" font-weight="700">/explorer</text>
+  <text x="250" y="832" fill="#64748b" font-size="11">MapLibre GL JS</text>
+
+  <rect x="400" y="784" width="154" height="70" rx="10" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.2" />
+  <text x="416" y="812" fill="#0f172a" font-size="13" font-weight="700">/routes</text>
+  <text x="416" y="832" fill="#64748b" font-size="11">Route Inspector</text>
+
+  <rect x="566" y="784" width="164" height="70" rx="10" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1.2" />
+  <text x="582" y="812" fill="#1e3a8a" font-size="13" font-weight="700">/optimization</text>
+  <text x="582" y="832" fill="#3b82f6" font-size="11">O-D Alt Finder</text>
+
+  <rect x="742" y="784" width="160" height="70" rx="10" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.2" />
+  <text x="758" y="812" fill="#0f172a" font-size="13" font-weight="700">/scenarios</text>
+  <text x="758" y="832" fill="#64748b" font-size="11">Baseline Compare</text>
+
+  <rect x="914" y="784" width="158" height="70" rx="10" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.2" />
+  <text x="930" y="812" fill="#0f172a" font-size="13" font-weight="700">/reports</text>
+  <text x="930" y="832" fill="#64748b" font-size="11">Audits &amp; CSV</text>
+
+  <!-- Connector Row 5 -> Row 6 -->
+  <line x1="570" y1="872" x2="570" y2="914" stroke="#1e3a8a" stroke-width="2" marker-end="url(#arr-navy)" />
+
+  <!-- ==================== ROW 6: USERS ==================== -->
+  <rect x="210" y="920" width="720" height="74" rx="37" fill="#0f172a" filter="url(#card-shadow)" />
+  <text x="312" y="953" fill="#ffffff" font-size="14" font-weight="700">Transit Planners</text>
+  <text x="458" y="953" fill="#38bdf8" font-size="14">•</text>
+  <text x="482" y="953" fill="#ffffff" font-size="14" font-weight="700">Transport Engineers</text>
+  <text x="662" y="953" fill="#38bdf8" font-size="14">•</text>
+  <text x="686" y="953" fill="#ffffff" font-size="14" font-weight="700">Technical Reviewers</text>
+  <text x="404" y="976" fill="#94a3b8" font-size="11.5">Interactive Map Inspection • Scenario Evaluation • CSV Export</text>
+
+  <!-- ==================== RIGHT RAIL: PERSISTED STORES ==================== -->
+  <rect x="1128" y="172" width="224" height="700" rx="14" fill="#fffbeb" stroke="#fde68a" stroke-width="1.5" filter="url(#card-shadow)" />
+  <rect x="1128" y="172" width="224" height="44" rx="14" fill="#b45309" />
+  <rect x="1128" y="200" width="224" height="16" fill="#b45309" />
+  <text x="1158" y="199" fill="#ffffff" font-size="12.5" font-weight="700" letter-spacing="0.6">PERSISTED OUTPUTS</text>
+
+  <rect x="1146" y="236" width="188" height="92" rx="10" fill="#ffffff" stroke="#fcd34d" stroke-width="1.2" />
+  <text x="1162" y="262" fill="#92400e" font-size="12.5" font-weight="700">GTFS &amp; Graph Stores</text>
+  <text x="1162" y="284" fill="#475569" font-size="11">baseline_metrics.json</text>
+  <text x="1162" y="302" fill="#475569" font-size="11">corridor_graph.graphml</text>
+
+  <rect x="1146" y="346" width="188" height="92" rx="10" fill="#ffffff" stroke="#fcd34d" stroke-width="1.2" />
+  <text x="1162" y="372" fill="#92400e" font-size="12.5" font-weight="700">Road &amp; Snap Audits</text>
+  <text x="1162" y="394" fill="#475569" font-size="11">road_graph_summary.json</text>
+  <text x="1162" y="412" fill="#475569" font-size="11">stop_snap_results.csv</text>
+
+  <rect x="1146" y="456" width="188" height="92" rx="10" fill="#ffffff" stroke="#fcd34d" stroke-width="1.2" />
+  <text x="1162" y="482" fill="#92400e" font-size="12.5" font-weight="700">Revalidated Routes</text>
+  <text x="1162" y="504" fill="#475569" font-size="11">revalidated_routes.jsonl</text>
+  <text x="1162" y="522" fill="#475569" font-size="11">network_quality_index.csv</text>
+
+  <rect x="1146" y="566" width="188" height="92" rx="10" fill="#ffffff" stroke="#fcd34d" stroke-width="1.2" />
+  <text x="1162" y="592" fill="#92400e" font-size="12.5" font-weight="700">Baseline &amp; Scenarios</text>
+  <text x="1162" y="614" fill="#475569" font-size="11">baseline_metric_report.json</text>
+  <text x="1162" y="632" fill="#475569" font-size="11">scenarios/&lt;id&gt;.json</text>
+
+  <rect x="1146" y="676" width="188" height="92" rx="10" fill="#ffffff" stroke="#fcd34d" stroke-width="1.2" />
+  <text x="1162" y="702" fill="#92400e" font-size="12.5" font-weight="700">API Contract</text>
+  <text x="1162" y="724" fill="#475569" font-size="11">api_integration_contract.md</text>
+  <text x="1162" y="742" fill="#475569" font-size="11">OpenAPI 3.1 (/docs)</text>
+
+  <rect x="1146" y="786" width="188" height="68" rx="10" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.2" />
+  <text x="1162" y="814" fill="#78350f" font-size="11.5" font-weight="700">Validation Status</text>
+  <text x="1162" y="834" fill="#92400e" font-size="10.5">NOT_OPERATIONALLY_VALIDATED</text>
+
+  <!-- Store Connectors -->
+  <line x1="1092" y1="352" x2="1142" y2="282" stroke="#d97706" stroke-width="1.8" stroke-dasharray="3,3" marker-end="url(#arr-amber)" />
+  <line x1="1092" y1="500" x2="1142" y2="500" stroke="#d97706" stroke-width="1.8" stroke-dasharray="3,3" marker-end="url(#arr-amber)" />
+  <line x1="1092" y1="658" x2="1142" y2="612" stroke="#d97706" stroke-width="1.8" stroke-dasharray="3,3" marker-end="url(#arr-amber)" />
+</svg>

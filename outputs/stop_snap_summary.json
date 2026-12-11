@@ -1,0 +1,72 @@
+{
+  "crs": "EPSG:32643 (WGS 84 / UTM Zone 43N)",
+  "thresholds": {
+    "preferred_distance_m": 50.0,
+    "max_distance_m": 100.0,
+    "compatible_angle_deg": 45.0,
+    "marginal_angle_deg": 75.0
+  },
+  "reconciliation": {
+    "total_retained_stops": 9669,
+    "successfully_matched_stops": 9627,
+    "unmatched_stops": 42,
+    "high_confidence": 7401,
+    "medium_confidence": 2173,
+    "low_confidence": 53,
+    "reconciled_ok": true
+  },
+  "distance_distribution_matched": {
+    "min_m": 0.001,
+    "p25_m": 1.377,
+    "median_m": 2.904,
+    "mean_m": 4.361,
+    "p75_m": 5.018,
+    "p95_m": 10.61,
+    "max_m": 99.449,
+    "within_15m": 9367,
+    "within_50m": 9561,
+    "between_50m_and_100m": 66
+  },
+  "directional_compatibility_counts": {
+    "COMPATIBLE": 8117,
+    "UNKNOWN": 1492,
+    "INCOMPATIBLE": 7,
+    "MARGINAL": 34,
+    "UNMATCHED": 19
+  },
+  "direction_source_counts": {
+    "SHAPE_POLYLINE": 8175,
+    "AMBIGUOUS_SHAPES": 1490,
+    "STOP_SEQUENCE": 2,
+    "AMBIGUOUS_SEQUENCE": 2
+  },
+  "counts_by_road_classification": {
+    "primary": 1684,
+    "secondary": 2636,
+    "tertiary": 3506,
+    "trunk": 633,
+    "residential": 830,
+    "motorway": 72,
+    "primary_link": 26,
+    "unclassified": 148,
+    "trunk_link": 21,
+    "tertiary_link": 7,
+    "service": 44,
+    "secondary_link": 8,
+    "motorway_link": 11,
+    "platform": 1
+  },
+  "audit_flags": {
+    "stops_with_competing_candidates": 1109,
+    "stops_near_divided_carriageways": 3515,
+    "matched_stops_above_50m": 66,
+    "terminal_and_depot_candidates": 276
+  },
+  "performance": {
+    "indexed_road_segments": 2619851,
+    "processed_stops": 9669,
+    "index_construction_sec": 17.843,
+    "matching_duration_sec": 24.451,
+    "peak_memory_mb": 3620.39
+  }
+}

@@ -1,0 +1,618 @@
+{
+  "pilot_count": 4,
+  "complete_routes": 3,
+  "incomplete_routes": 1,
+  "peak_memory_mb": 3375.84,
+  "results": [
+    {
+      "pattern_id": "PAT_1030_1_d91c4e1fad",
+      "route_id": "1030",
+      "route_short_name": "143",
+      "direction_id": "1",
+      "trip_count": 73,
+      "stop_count": 10,
+      "integration_status": "COMPLETE_ROUTE",
+      "is_complete_route": true,
+      "endpoint_continuity_ok": true,
+      "total_segments": 9,
+      "successful_segments": 9,
+      "failed_segments": 0,
+      "total_road_distance_m": 5827.0,
+      "total_road_edges": 204,
+      "unsupported_restrictions_encountered": [
+        19229226
+      ],
+      "shape_comparison": {
+        "shape_id": "143 DOWN",
+        "status": "COMPARED",
+        "gtfs_shape_length_m": 5801.3,
+        "reconstructed_road_length_m": 5827.0,
+        "length_ratio": 1.0044,
+        "mean_deviation_m": 7.38,
+        "median_deviation_m": 2.11,
+        "p95_deviation_m": 35.4,
+        "max_deviation_m": 135.45
+      },
+      "runtime_ms": 330.11,
+      "warnings": [],
+      "failed_segment_details": [],
+      "unresolved_stops": [],
+      "segments_with_alternatives": [
+        {
+          "segment_index": 1,
+          "from_stop_id": "23672",
+          "to_stop_id": "35219",
+          "baseline_distance_m": 682.0,
+          "alternative_candidates_count": 3,
+          "alternative_distances_m": [
+            682.0,
+            809.12,
+            853.08
+          ],
+          "alternative_max_overlap": 0.3304
+        },
+        {
+          "segment_index": 2,
+          "from_stop_id": "35219",
+          "to_stop_id": "21126",
+          "baseline_distance_m": 716.23,
+          "alternative_candidates_count": 3,
+          "alternative_distances_m": [
+            716.23,
+            1042.19,
+            1060.82
+          ],
+          "alternative_max_overlap": 0.3864
+        },
+        {
+          "segment_index": 3,
+          "from_stop_id": "21126",
+          "to_stop_id": "35278",
+          "baseline_distance_m": 992.35,
+          "alternative_candidates_count": 3,
+          "alternative_distances_m": [
+            992.35,
+            1206.73,
+            1384.32
+          ],
+          "alternative_max_overlap": 0.3601
+        },
+        {
+          "segment_index": 5,
+          "from_stop_id": "23668",
+          "to_stop_id": "23999",
+          "baseline_distance_m": 781.31,
+          "alternative_candidates_count": 3,
+          "alternative_distances_m": [
+            781.31,
+            957.24,
+            1169.02
+          ],
+          "alternative_max_overlap": 0.6515
+        },
+        {
+          "segment_index": 8,
+          "from_stop_id": "21232",
+          "to_stop_id": "20940",
+          "baseline_distance_m": 560.82,
+          "alternative_candidates_count": 3,
+          "alternative_distances_m": [
+            560.82,
+            691.59,
+            697.63
+          ],
+          "alternative_max_overlap": 0.2902
+        }
+      ]
+    },
+    {
+      "pattern_id": "PAT_1007_0_81a726fc62",
+      "route_id": "1007",
+      "route_short_name": "G-3",
+      "direction_id": "0",
+      "trip_count": 85,
+      "stop_count": 31,
+      "integration_status": "COMPLETE_ROUTE",
+      "is_complete_route": true,
+      "endpoint_continuity_ok": true,
+      "total_segments": 30,
+      "successful_segments": 30,
+      "failed_segments": 0,
+      "total_road_distance_m": 22589.18,
+      "total_road_edges": 564,
+      "unsupported_restrictions_encountered": [
+        15542488,
+        18654736,
+        19149074,
+        19206210,
+        19206211,
+        19229116,
+        19229226,
+        21320440
+      ],
+      "shape_comparison": {
+        "shape_id": "G-3 UP",
+        "status": "COMPARED",
+        "gtfs_shape_length_m": 19220.1,
+        "reconstructed_road_length_m": 22589.18,
+        "length_ratio": 1.1753,
+        "mean_deviation_m": 3.71,
+        "median_deviation_m": 1.77,
+        "p95_deviation_m": 10.77,
+        "max_deviation_m": 125.3
+      },
+      "runtime_ms": 1031.68,
+      "warnings": [],
+      "failed_segment_details": [],
+      "unresolved_stops": [],
+      "segments_with_alternatives": [
+        {
+          "segment_index": 0,
+          "from_stop_id": "23657",
+          "to_stop_id": "23797",
+          "baseline_distance_m": 662.98,
+          "alternative_candidates_count": 3,
+          "alternative_distances_m": [
+            662.98,
+            834.84,
+            934.59
+          ],
+          "alternative_max_overlap": 0.4742
+        },
+        {
+          "segment_index": 5,
+          "from_stop_id": "35220",
+          "to_stop_id": "29448",
+          "baseline_distance_m": 696.56,
+          "alternative_candidates_count": 2,
+          "alternative_distances_m": [
+            696.56,
+            919.44
+          ],
+          "alternative_max_overlap": 0.5957
+        },
+        {
+          "segment_index": 6,
+          "from_stop_id": "29448",
+          "to_stop_id": "23802",
+          "baseline_distance_m": 568.11,
+          "alternative_candidates_count": 2,
+          "alternative_distances_m": [
+            568.11,
+            733.79
+          ],
+          "alternative_max_overlap": 0.7995
+        },
+        {
+          "segment_index": 10,
+          "from_stop_id": "21191",
+          "to_stop_id": "21275",
+          "baseline_distance_m": 707.3,
+          "alternative_candidates_count": 2,
+          "alternative_distances_m": [
+            707.3,
+            710.96
+          ],
+          "alternative_max_overlap": 0.2887
+        },
+        {
+          "segment_index": 14,
+          "from_stop_id": "20973",
+          "to_stop_id": "21138",
+          "baseline_distance_m": 1293.42,
+          "alternative_candidates_count": 2,
+          "alternative_distances_m": [
+            1293.42,
+            1304.59
+          ],
+          "alternative_max_overlap": 0.9111
+        },
+        {
+          "segment_index": 15,
+          "from_stop_id": "21138",
+          "to_stop_id": "20674",
+          "baseline_distance_m": 839.11,
+          "alternative_candidates_count": 3,
+          "alternative_distances_m": [
+            839.11,
+            1018.3,
+            1254.33
+          ],
+          "alternative_max_overlap": 0.3094
+        },
+        {
+          "segment_index": 17,
+          "from_stop_id": "39873",
+          "to_stop_id": "20783",
+          "baseline_distance_m": 712.86,
+          "alternative_candidates_count": 3,
+          "alternative_distances_m": [
+            712.86,
+            737.6,
+            1050.76
+          ],
+          "alternative_max_overlap": 0.4826
+        },
+        {
+          "segment_index": 18,
+          "from_stop_id": "20783",
+          "to_stop_id": "20950",
+          "baseline_distance_m": 852.52,
+          "alternative_candidates_count": 2,
+          "alternative_distances_m": [
+            852.52,
+            1169.7
+          ],
+          "alternative_max_overlap": 0.9432
+        },
+        {
+          "segment_index": 19,
+          "from_stop_id": "20950",
+          "to_stop_id": "39871",
+          "baseline_distance_m": 1387.22,
+          "alternative_candidates_count": 3,
+          "alternative_distances_m": [
+            1387.22,
+            1843.68,
+            2033.99
+          ],
+          "alternative_max_overlap": 0.3885
+        },
+        {
+          "segment_index": 21,
+          "from_stop_id": "21181",
+          "to_stop_id": "20840",
+          "baseline_distance_m": 1132.69,
+          "alternative_candidates_count": 3,
+          "alternative_distances_m": [
+            1132.69,
+            1182.88,
+            1668.26
+          ],
+          "alternative_max_overlap": 0.4134
+        },
+        {
+          "segment_index": 22,
+          "from_stop_id": "20840",
+          "to_stop_id": "39868",
+          "baseline_distance_m": 1002.28,
+          "alternative_candidates_count": 2,
+          "alternative_distances_m": [
+            1002.28,
+            1360.14
+          ],
+          "alternative_max_overlap": 0.6716
+        },
+        {
+          "segment_index": 24,
+          "from_stop_id": "22380",
+          "to_stop_id": "20934",
+          "baseline_distance_m": 3542.97,
+          "alternative_candidates_count": 3,
+          "alternative_distances_m": [
+            3542.97,
+            4413.93,
+            4926.21
+          ],
+          "alternative_max_overlap": 0.0628
+        }
+      ]
+    },
+    {
+      "pattern_id": "PAT_1007_1_2196f53d88",
+      "route_id": "1007",
+      "route_short_name": "G-3",
+      "direction_id": "1",
+      "trip_count": 72,
+      "stop_count": 33,
+      "integration_status": "COMPLETE_ROUTE",
+      "is_complete_route": true,
+      "endpoint_continuity_ok": true,
+      "total_segments": 32,
+      "successful_segments": 32,
+      "failed_segments": 0,
+      "total_road_distance_m": 20304.64,
+      "total_road_edges": 566,
+      "unsupported_restrictions_encountered": [
+        17402533,
+        17934034,
+        18922630,
+        19129365,
+        19229116,
+        19608256,
+        19974422,
+        20180295,
+        21133363,
+        21133364,
+        21439482
+      ],
+      "shape_comparison": {
+        "shape_id": "G-3 DOWN",
+        "status": "COMPARED",
+        "gtfs_shape_length_m": 20246.38,
+        "reconstructed_road_length_m": 20304.64,
+        "length_ratio": 1.0029,
+        "mean_deviation_m": 5.04,
+        "median_deviation_m": 3.32,
+        "p95_deviation_m": 13.78,
+        "max_deviation_m": 21.58
+      },
+      "runtime_ms": 480.78,
+      "warnings": [],
+      "failed_segment_details": [],
+      "unresolved_stops": [],
+      "segments_with_alternatives": [
+        {
+          "segment_index": 1,
+          "from_stop_id": "21282",
+          "to_stop_id": "23997",
+          "baseline_distance_m": 756.27,
+          "alternative_candidates_count": 2,
+          "alternative_distances_m": [
+            756.27,
+            976.78
+          ],
+          "alternative_max_overlap": 0.4841
+        },
+        {
+          "segment_index": 11,
+          "from_stop_id": "21090",
+          "to_stop_id": "39867",
+          "baseline_distance_m": 734.69,
+          "alternative_candidates_count": 3,
+          "alternative_distances_m": [
+            734.69,
+            808.15,
+            867.76
+          ],
+          "alternative_max_overlap": 0.5967
+        },
+        {
+          "segment_index": 13,
+          "from_stop_id": "20841",
+          "to_stop_id": "21182",
+          "baseline_distance_m": 1053.09,
+          "alternative_candidates_count": 3,
+          "alternative_distances_m": [
+            1053.09,
+            1067.07,
+            1311.63
+          ],
+          "alternative_max_overlap": 0.4044
+        },
+        {
+          "segment_index": 14,
+          "from_stop_id": "21182",
+          "to_stop_id": "39870",
+          "baseline_distance_m": 529.78,
+          "alternative_candidates_count": 2,
+          "alternative_distances_m": [
+            529.78,
+            567.34
+          ],
+          "alternative_max_overlap": 0.4787
+        },
+        {
+          "segment_index": 15,
+          "from_stop_id": "39870",
+          "to_stop_id": "20951",
+          "baseline_distance_m": 1101.66,
+          "alternative_candidates_count": 3,
+          "alternative_distances_m": [
+            1101.66,
+            1358.84,
+            1648.97
+          ],
+          "alternative_max_overlap": 0.2564
+        },
+        {
+          "segment_index": 16,
+          "from_stop_id": "20951",
+          "to_stop_id": "20784",
+          "baseline_distance_m": 839.52,
+          "alternative_candidates_count": 3,
+          "alternative_distances_m": [
+            839.52,
+            957.32,
+            1174.76
+          ],
+          "alternative_max_overlap": 0.4146
+        },
+        {
+          "segment_index": 17,
+          "from_stop_id": "20784",
+          "to_stop_id": "39872",
+          "baseline_distance_m": 793.2,
+          "alternative_candidates_count": 3,
+          "alternative_distances_m": [
+            793.2,
+            844.92,
+            1101.58
+          ],
+          "alternative_max_overlap": 0.4535
+        },
+        {
+          "segment_index": 19,
+          "from_stop_id": "20675",
+          "to_stop_id": "21143",
+          "baseline_distance_m": 842.55,
+          "alternative_candidates_count": 2,
+          "alternative_distances_m": [
+            842.55,
+            884.1
+          ],
+          "alternative_max_overlap": 0.1951
+        },
+        {
+          "segment_index": 21,
+          "from_stop_id": "20974",
+          "to_stop_id": "35646",
+          "baseline_distance_m": 683.88,
+          "alternative_candidates_count": 3,
+          "alternative_distances_m": [
+            683.88,
+            861.85,
+            962.99
+          ],
+          "alternative_max_overlap": 0.8334
+        },
+        {
+          "segment_index": 25,
+          "from_stop_id": "22990",
+          "to_stop_id": "35546",
+          "baseline_distance_m": 593.25,
+          "alternative_candidates_count": 3,
+          "alternative_distances_m": [
+            593.25,
+            713.83,
+            714.92
+          ],
+          "alternative_max_overlap": 0.6139
+        },
+        {
+          "segment_index": 26,
+          "from_stop_id": "35546",
+          "to_stop_id": "23892",
+          "baseline_distance_m": 674.3,
+          "alternative_candidates_count": 2,
+          "alternative_distances_m": [
+            674.3,
+            896.1
+          ],
+          "alternative_max_overlap": 0.6372
+        },
+        {
+          "segment_index": 28,
+          "from_stop_id": "23818",
+          "to_stop_id": "23670",
+          "baseline_distance_m": 622.59,
+          "alternative_candidates_count": 2,
+          "alternative_distances_m": [
+            622.59,
+            808.03
+          ],
+          "alternative_max_overlap": 0.4407
+        }
+      ]
+    },
+    {
+      "pattern_id": "PAT_1034_0_241c32ae1a",
+      "route_id": "1034",
+      "route_short_name": "96-B",
+      "direction_id": "0",
+      "trip_count": 13,
+      "stop_count": 13,
+      "integration_status": "INCOMPLETE_ROUTE",
+      "is_complete_route": false,
+      "endpoint_continuity_ok": false,
+      "total_segments": 12,
+      "successful_segments": 10,
+      "failed_segments": 2,
+      "total_road_distance_m": 0.0,
+      "total_road_edges": 0,
+      "unsupported_restrictions_encountered": [],
+      "shape_comparison": {
+        "shape_id": "96-B UP",
+        "status": "INCOMPLETE_ROUTE_SKIPPED",
+        "gtfs_shape_length_m": null,
+        "reconstructed_road_length_m": null,
+        "length_ratio": null,
+        "mean_deviation_m": null,
+        "median_deviation_m": null,
+        "p95_deviation_m": null,
+        "max_deviation_m": null
+      },
+      "runtime_ms": 328.99,
+      "warnings": [],
+      "failed_segment_details": [
+        {
+          "segment_index": 10,
+          "from": "24060",
+          "to": "35141",
+          "reason": "Destination stop 35141 unresolved/non-routable: Connector TERM_CONN_35141 is non-routable (classification=UNKNOWN_ACCESS)"
+        },
+        {
+          "segment_index": 11,
+          "from": "35141",
+          "to": "24062",
+          "reason": "Origin stop 35141 unresolved/non-routable: Connector TERM_CONN_35141 is non-routable (classification=UNKNOWN_ACCESS)"
+        }
+      ],
+      "unresolved_stops": [
+        {
+          "stop_id": "35141",
+          "stop_name": "Kamalanagara Old bus Stand",
+          "snap_status": "HIGH_CONFIDENCE",
+          "terminal_classification": "UNKNOWN_ACCESS",
+          "rejection_reason": "Connector TERM_CONN_35141 is non-routable (classification=UNKNOWN_ACCESS)"
+        }
+      ],
+      "segments_with_alternatives": [
+        {
+          "segment_index": 0,
+          "from_stop_id": "20921",
+          "to_stop_id": "35387",
+          "baseline_distance_m": 1244.34,
+          "alternative_candidates_count": 2,
+          "alternative_distances_m": [
+            1244.34,
+            1612.38
+          ],
+          "alternative_max_overlap": 0.5775
+        },
+        {
+          "segment_index": 4,
+          "from_stop_id": "31921",
+          "to_stop_id": "21506",
+          "baseline_distance_m": 507.54,
+          "alternative_candidates_count": 3,
+          "alternative_distances_m": [
+            507.54,
+            682.78,
+            757.36
+          ],
+          "alternative_max_overlap": 0.1734
+        },
+        {
+          "segment_index": 5,
+          "from_stop_id": "21506",
+          "to_stop_id": "21538",
+          "baseline_distance_m": 550.54,
+          "alternative_candidates_count": 3,
+          "alternative_distances_m": [
+            550.54,
+            587.76,
+            735.56
+          ],
+          "alternative_max_overlap": 0.2269
+        },
+        {
+          "segment_index": 6,
+          "from_stop_id": "21538",
+          "to_stop_id": "21496",
+          "baseline_distance_m": 757.94,
+          "alternative_candidates_count": 3,
+          "alternative_distances_m": [
+            757.94,
+            1063.3,
+            1098.41
+          ],
+          "alternative_max_overlap": 0.3353
+        },
+        {
+          "segment_index": 7,
+          "from_stop_id": "21496",
+          "to_stop_id": "20812",
+          "baseline_distance_m": 536.86,
+          "alternative_candidates_count": 3,
+          "alternative_distances_m": [
+            536.86,
+            687.46,
+            794.74
+          ],
+          "alternative_max_overlap": 0.3452
+        }
+      ]
+    }
+  ]
+}

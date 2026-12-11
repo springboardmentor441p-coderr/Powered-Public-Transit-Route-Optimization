@@ -1,0 +1,313 @@
+{
+  "scenario_id": "SCN_BENGALURU_PILOT",
+  "scenario_name": "Bengaluru_Pilot_Standard_Detour_1.5x",
+  "baseline_reference": "Task_3_6_6_Restriction_Aware_Revalidation",
+  "selected_pattern_ids": [
+    "CORR_BSK_TO_BTM",
+    "CORR_BTM_TO_BSK",
+    "CORR_BSK_TO_DEPOT6"
+  ],
+  "ranking_criteria": {
+    "detour_weight": 0.6,
+    "diversity_weight": 0.4,
+    "max_detour_ratio": 1.5
+  },
+  "proposals": [
+    {
+      "pattern_id": "CORR_BSK_TO_BTM",
+      "route_id": "UNKNOWN",
+      "route_short_name": "UNKNOWN",
+      "baseline_distance_m": 0.0,
+      "baseline_edge_count": 0,
+      "baseline_preserved": true,
+      "status": "INFEASIBLE",
+      "alternatives": [],
+      "best_alternative_id": null,
+      "baseline_ordered_nodes": [],
+      "baseline_ordered_edges": [],
+      "warnings": [],
+      "failure_reason": "Pattern 'CORR_BSK_TO_BTM' not found in Task 3.6.6 population."
+    },
+    {
+      "pattern_id": "CORR_BTM_TO_BSK",
+      "route_id": "UNKNOWN",
+      "route_short_name": "UNKNOWN",
+      "baseline_distance_m": 0.0,
+      "baseline_edge_count": 0,
+      "baseline_preserved": true,
+      "status": "INFEASIBLE",
+      "alternatives": [],
+      "best_alternative_id": null,
+      "baseline_ordered_nodes": [],
+      "baseline_ordered_edges": [],
+      "warnings": [],
+      "failure_reason": "Pattern 'CORR_BTM_TO_BSK' not found in Task 3.6.6 population."
+    },
+    {
+      "pattern_id": "CORR_BSK_TO_DEPOT6",
+      "route_id": "UNKNOWN",
+      "route_short_name": "UNKNOWN",
+      "baseline_distance_m": 0.0,
+      "baseline_edge_count": 0,
+      "baseline_preserved": true,
+      "status": "INFEASIBLE",
+      "alternatives": [],
+      "best_alternative_id": null,
+      "baseline_ordered_nodes": [],
+      "baseline_ordered_edges": [],
+      "warnings": [],
+      "failure_reason": "Pattern 'CORR_BSK_TO_DEPOT6' not found in Task 3.6.6 population."
+    }
+  ],
+  "evaluation_metrics": {
+    "generated_at_utc": "2026-12-08T13:03:19.952579+00:00",
+    "network_structure": {
+      "total_active_routes_represented": {
+        "name": "total_active_routes_represented",
+        "value": 0,
+        "unit": "routes",
+        "calculation_method": "Distinct route_ids with >=1 scheduled trip in urban GTFS patterns",
+        "source": "route_pattern_summary.json / pattern_revalidation_results.jsonl",
+        "limitations": "Excludes 18 inactive 0-trip routes retained by UrbanFilter",
+        "confidence_status": "VERIFIED"
+      },
+      "total_urban_stops": {
+        "name": "total_urban_stops",
+        "value": 0,
+        "unit": "stops",
+        "calculation_method": "STRICT_URBAN stops count",
+        "source": "baseline_metrics.json / stop_snap_results.csv",
+        "limitations": "155 stops remain non-routable (123 terminal, 32 low-confidence)",
+        "confidence_status": "VERIFIED"
+      },
+      "total_urban_trips": {
+        "name": "total_urban_trips",
+        "value": 0,
+        "unit": "trips/day",
+        "calculation_method": "Sum of trip_count across all extracted urban patterns",
+        "source": "route_pattern_summary.json",
+        "limitations": "Scheduled GTFS trips; does not reflect cancellations or actual AVL dispatches",
+        "confidence_status": "VERIFIED"
+      },
+      "total_route_patterns": {
+        "name": "total_route_patterns",
+        "value": 0,
+        "unit": "patterns",
+        "calculation_method": "7,263 VALID + 110 VALID_WITH_REPEATED_STOPS + 121 INVALID_INSUFFICIENT_STOPS",
+        "source": "route_pattern_summary.json",
+        "limitations": "Only the 7,263 VALID population was reconstructed in Task 3.6.6",
+        "confidence_status": "VERIFIED"
+      },
+      "road_network_nodes_and_edges": {
+        "name": "road_network_nodes_and_edges",
+        "value": {
+          "nodes": null,
+          "directed_edges": null,
+          "bus_accessible_edges": null
+        },
+        "unit": "count",
+        "calculation_method": "Physical directed MultiDiGraph constructed from Bengaluru OSM PBF",
+        "source": "road_graph_summary.json",
+        "limitations": "Static OSM snapshot; temporary road closures not modelled",
+        "confidence_status": "UNAVAILABLE"
+      },
+      "connected_components": {
+        "name": "connected_components",
+        "value": {
+          "road_weakly_connected": null,
+          "road_strongly_connected": null,
+          "transit_weakly_connected": null,
+          "transit_strongly_connected": null
+        },
+        "unit": "components",
+        "calculation_method": "NetworkX weakly and strongly connected component counts",
+        "source": "road_graph_summary.json & baseline_metrics.json",
+        "limitations": "Road graph includes non-bus service islands outside largest SCC",
+        "confidence_status": "PARTIAL_EVIDENCE"
+      },
+      "network_connectivity": {
+        "name": "network_connectivity",
+        "value": {
+          "road_largest_scc_node_ratio": null,
+          "transit_giant_wcc_ratio": null
+        },
+        "unit": "ratio",
+        "calculation_method": "Fraction of nodes belonging to largest strongly/weakly connected component",
+        "source": "road_graph_summary.json & baseline_metrics.json",
+        "limitations": "Topological connectivity only; does not imply operational bus accessibility",
+        "confidence_status": "PARTIAL_EVIDENCE"
+      },
+      "routes_with_incomplete_reconstruction": {
+        "name": "routes_with_incomplete_reconstruction",
+        "value": 0,
+        "unit": "patterns",
+        "calculation_method": "Count of VALID patterns with is_complete_route=False",
+        "source": "pattern_revalidation_results.jsonl",
+        "limitations": "Driven by 1,463 terminal-access blocks, 125 low-confidence snaps, 100 graph gaps",
+        "confidence_status": "VERIFIED"
+      }
+    },
+    "service_and_coverage": {
+      "scheduled_vehicle_kilometres_per_day": {
+        "name": "scheduled_vehicle_kilometres_per_day",
+        "value": 0.0,
+        "unit": "veh-km/day (SCHEDULED)",
+        "calculation_method": "Sum(reconstructed_distance_km * trip_count) across complete non-rejected VALID patterns",
+        "source": "pattern_revalidation_results.jsonl + updated_pattern_quality_index.jsonl",
+        "limitations": "Scheduled GTFS VKT only (NOT actual operated VKT); excludes incomplete/rejected/repeated-stop patterns",
+        "confidence_status": "PARTIAL_EVIDENCE"
+      },
+      "stop_coverage": {
+        "name": "stop_coverage",
+        "value": 0.0,
+        "unit": "percent",
+        "calculation_method": "Unique stops in complete non-rejected VALID patterns / total_urban_stops * 100",
+        "source": "pattern_revalidation_results.jsonl & baseline_metrics.json",
+        "limitations": "Stops served solely by incomplete or repeated-stop patterns are excluded from numerator",
+        "confidence_status": "VERIFIED"
+      },
+      "route_coverage": {
+        "name": "route_coverage",
+        "value": 0.0,
+        "unit": "percent",
+        "calculation_method": "Active routes with >=1 complete non-rejected VALID pattern / total_active_routes * 100",
+        "source": "pattern_revalidation_results.jsonl & route_pattern_summary.json",
+        "limitations": "Routes whose patterns are all incomplete are excluded from numerator",
+        "confidence_status": "VERIFIED"
+      },
+      "average_routes_per_stop": {
+        "name": "average_routes_per_stop",
+        "value": null,
+        "unit": "routes/stop",
+        "calculation_method": "Mean distinct routes serving each urban stop",
+        "source": "baseline_metrics.json",
+        "limitations": "Derived from Milestone 2 GTFS corridor graph",
+        "confidence_status": "UNAVAILABLE"
+      },
+      "route_overlap": {
+        "name": "route_overlap",
+        "value": 0.0,
+        "unit": "patterns/used_directed_edge",
+        "calculation_method": "Total directed edge traversals / distinct directed edges used across complete routes",
+        "source": "pattern_revalidation_results.jsonl",
+        "limitations": "Measures physical directed-edge sharing among complete VALID patterns",
+        "confidence_status": "VERIFIED"
+      },
+      "corridor_redundancy": {
+        "name": "corridor_redundancy",
+        "value": 0.0,
+        "unit": "percent_shared_edges",
+        "calculation_method": "Percentage of used directed edges traversed by >=2 complete VALID patterns",
+        "source": "pattern_revalidation_results.jsonl",
+        "limitations": "Excludes incomplete and repeated-stop patterns",
+        "confidence_status": "VERIFIED"
+      }
+    },
+    "geometry_and_efficiency": {
+      "route_circuity": {
+        "name": "route_circuity",
+        "value": {
+          "gtfs_chord_mean": null,
+          "gtfs_chord_median": null,
+          "road_to_shape_ratio_median": null,
+          "road_to_shape_ratio_mean": null
+        },
+        "unit": "ratio",
+        "calculation_method": "GTFS path-to-chord circuity and reconstructed road-to-shape length ratio",
+        "source": "baseline_metrics.json & pattern_revalidation_results.jsonl",
+        "limitations": "High road-to-shape ratios (>1.35) can indicate divided-arterial U-turn detours",
+        "confidence_status": "VERIFIED"
+      },
+      "route_length_distribution": {
+        "name": "route_length_distribution",
+        "value": {
+          "evaluated_complete_patterns": 0,
+          "mean_km": null,
+          "median_km": null,
+          "p95_km": null,
+          "max_km": null
+        },
+        "unit": "km",
+        "calculation_method": "Distribution of reconstructed_distance_m/1000 across complete non-rejected routes",
+        "source": "pattern_revalidation_results.jsonl",
+        "limitations": "Excludes 0 incomplete and 0 rejected source-geometry patterns",
+        "confidence_status": "VERIFIED"
+      },
+      "alternative_path_detour_ratios": {
+        "name": "alternative_path_detour_ratios",
+        "value": {
+          "count": 0,
+          "mean": null,
+          "max": null
+        },
+        "unit": "ratio",
+        "calculation_method": "alternative_distance_m / baseline_distance_m for generated feasible alternatives",
+        "source": "ControlledNetworkOptimizer",
+        "limitations": "Unavailable for baseline-only evaluation; populated when optimization scenarios are evaluated",
+        "confidence_status": "UNAVAILABLE"
+      },
+      "physical_corridor_diversity": {
+        "name": "physical_corridor_diversity",
+        "value": {
+          "evaluated_pairs": 0,
+          "mean_symmetric_overlap": null,
+          "mean_unique_corridor_fraction": null
+        },
+        "unit": "ratio",
+        "calculation_method": "1 - symmetric_corridor_overlap_ratio between baseline and proposed alternatives",
+        "source": "ControlledNetworkOptimizer",
+        "limitations": "Populated only for scenarios with generated alternative paths",
+        "confidence_status": "UNAVAILABLE"
+      }
+    },
+    "operational_indicators": {
+      "headway_statistics": {
+        "name": "headway_statistics",
+        "value": {
+          "average_peak_headway_min": null,
+          "average_offpeak_headway_min": null,
+          "routes_with_headways_calculated": null
+        },
+        "unit": "minutes",
+        "calculation_method": "Mean scheduled inter-departure headway from GTFS stop_times.txt",
+        "source": "baseline_metrics.json",
+        "limitations": "Reflects static GTFS timetable; does not reflect traffic bunching or missed trips",
+        "confidence_status": "UNAVAILABLE"
+      },
+      "aggregate_operating_cost_proxy": {
+        "name": "aggregate_operating_cost_proxy",
+        "value": 0.0,
+        "unit": "INR/day (PROXY)",
+        "calculation_method": "scheduled_vehicle_kilometres_per_day * 83.05 INR/km (BMTC FY 2024-25 CPKM)",
+        "source": "pattern_revalidation_results.jsonl + config.benchmark_cpkm_inr",
+        "limitations": "Statistical network-level proxy only; does not represent exact per-route fuel, crew, or deadhead cost",
+        "confidence_status": "STATISTICAL_PROXY"
+      }
+    },
+    "warnings": [
+      "All reconstructed routes carry operational_status=NOT_OPERATIONALLY_VALIDATED.",
+      "0 incomplete routes and 0 invalid-source-geometry routes excluded from VKT/length metrics."
+    ],
+    "limitations": [
+      "Scheduled VKT is derived from GTFS trip_count and reconstructed road lengths, not actual operated AVL telemetry.",
+      "No passenger demand, travel-time, or congestion data is present; no demand or speed claims are made."
+    ]
+  },
+  "changes_from_baseline": {
+    "patterns_evaluated": 3,
+    "patterns_with_diverse_alternatives": 0,
+    "mean_best_alternative_detour_ratio": null,
+    "mean_corridor_overlap_with_baseline": null,
+    "mean_best_alternative_distance_delta_m": null,
+    "baseline_network_mutated": false
+  },
+  "warnings": [
+    "Operational status remains NOT_OPERATIONALLY_VALIDATED."
+  ],
+  "limitations": [
+    "Local corridor-level optimization only; does not claim global network optimality.",
+    "No passenger demand or travel-time model is used."
+  ],
+  "created_at_utc": "2026-12-01T06:02:13.016096+00:00",
+  "status": "EVALUATED"
+}

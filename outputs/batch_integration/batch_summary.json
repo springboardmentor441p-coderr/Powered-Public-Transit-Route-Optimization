@@ -1,0 +1,57 @@
+{
+  "total_selected_population": 7263,
+  "persisted_results_count": 7263,
+  "pending_count": 0,
+  "is_batch_complete": true,
+  "complete_routes_count": 5684,
+  "incomplete_routes_count": 1579,
+  "complete_rate_pct": 78.26,
+  "total_reconstructed_distance_km": 124974.36,
+  "total_reconstructed_edges": 3597207,
+  "endpoint_stats": {
+    "total_resolved_endpoint_instances": 208796,
+    "total_unresolved_endpoint_instances": 1707,
+    "patterns_with_manual_review_endpoints": 7160
+  },
+  "validation_dimension_counts": {
+    "topology_status": {
+      "COMPLETE_TOPOLOGY": 5684,
+      "INCOMPLETE_TOPOLOGY": 1579
+    },
+    "endpoint_status": {
+      "ALL_ENDPOINTS_ROUTABLE": 5777,
+      "HAS_UNRESOLVED_ENDPOINTS": 1486
+    },
+    "geometry_status": {
+      "CONTINUOUS_WITH_BACKTRACK": 2229,
+      "CONTINUOUS_GEOMETRY": 3455,
+      "DISCONTINUOUS_OR_MISSING": 1579
+    },
+    "shape_alignment_status": {
+      "ALIGNED": 3470,
+      "PARTIAL_OR_DETOUR_ALIGNMENT": 1855,
+      "UNAVAILABLE": 1607,
+      "POOR_ALIGNMENT": 331
+    },
+    "restriction_status": {
+      "VIA_NODE_ENFORCED_WITH_UNSUPPORTED_VIA_WAY": 4946,
+      "VIA_NODE_ENFORCED_NO_UNSUPPORTED_HIT": 2317
+    },
+    "operational_status": {
+      "NOT_OPERATIONALLY_VALIDATED": 7263
+    }
+  },
+  "runtime_ms_stats": {
+    "mean": 5012.57,
+    "median": 307.53,
+    "p95": 4222.71,
+    "max": 28645285.1,
+    "total_pattern_ms": 36406319.49
+  },
+  "last_run_stats": {
+    "batches_executed_this_run": 3,
+    "patterns_processed_this_run": 638,
+    "elapsed_sec": 30270.93,
+    "peak_rss_mb": 3972.85
+  }
+}

@@ -3,6 +3,17 @@
 dataset/*.pbf
 dataset/*.osm
 dataset/*.osm.pbf
+dataset/processed/*.osm.pbf
+dataset/processed/
+dataset/**/*.osm.pbf
+*.osm.pbf
+*.pbf
+
+# Portable tools, tool downloads, and extraction scratch
+tools/
+*.conda
+*.tar.bz2
+*.exe
 
 # Raw GTFS source files — large text files; source of record is the transit agency
 dataset/bmtc/stop_times.txt
@@ -51,3 +62,19 @@ build/
 *.tmp
 *.bak
 scratch/
+*.log
+
+# ─── Environment Files ───────────────────────────────────────────────────────
+.env
+.env.*
+!/.env.example
+
+# ─── Playwright Test Artifacts ───────────────────────────────────────────────
+frontend/playwright-report/
+frontend/test-results/
+
+# ─── Large Generated Outputs (>100 MB GitHub Limit) ──────────────────────────
+outputs/restriction_aware_revalidation/pattern_revalidation_results.jsonl
+outputs/batch_integration/pattern_integration_results.jsonl
+outputs/restriction_aware_revalidation/pattern_geometry.geojsonl
+outputs/batch_integration/pattern_geometry.geojsonl

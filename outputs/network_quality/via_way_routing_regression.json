@@ -1,0 +1,304 @@
+{
+  "od_results": [
+    {
+      "case": "Banashankari_to_BTM",
+      "origin": "20623",
+      "destination": "20686",
+      "legacy_via_node_only": {
+        "status": "SUCCESS",
+        "distance_m": 5869.0,
+        "edge_count": 186,
+        "unsupported_hit": [
+          20947714,
+          21124824,
+          21124825,
+          21124826,
+          21124827,
+          21133245
+        ],
+        "runtime_ms": 907.537
+      },
+      "via_way_enforced": {
+        "status": "SUCCESS",
+        "distance_m": 5875.55,
+        "edge_count": 187,
+        "blocked_transitions": 90,
+        "unsupported_hit": [],
+        "cold_runtime_ms": 3742.473,
+        "warm_runtime_ms": 2071.772,
+        "edges_changed": true
+      },
+      "yens_k3": {
+        "candidates_found": 3,
+        "distances_m": [
+          5875.55,
+          5876.26,
+          5876.37
+        ],
+        "runtime_ms": 10643.689
+      },
+      "diverse_k3": {
+        "candidates_retained": 3,
+        "distances_m": [
+          5875.55,
+          7318.14,
+          7552.09
+        ],
+        "runtime_ms": 1971.573
+      }
+    },
+    {
+      "case": "BTM_to_Banashankari",
+      "origin": "20686",
+      "destination": "20623",
+      "legacy_via_node_only": {
+        "status": "SUCCESS",
+        "distance_m": 4840.45,
+        "edge_count": 125,
+        "unsupported_hit": [
+          19506343,
+          21124828,
+          21124829,
+          21133244
+        ],
+        "runtime_ms": 578.766
+      },
+      "via_way_enforced": {
+        "status": "SUCCESS",
+        "distance_m": 4840.45,
+        "edge_count": 125,
+        "blocked_transitions": 68,
+        "unsupported_hit": [],
+        "cold_runtime_ms": 498.33,
+        "warm_runtime_ms": 484.115,
+        "edges_changed": false
+      },
+      "yens_k3": {
+        "candidates_found": 3,
+        "distances_m": [
+          4840.45,
+          4851.2,
+          4856.11
+        ],
+        "runtime_ms": 1932.767
+      },
+      "diverse_k3": {
+        "candidates_retained": 3,
+        "distances_m": [
+          4840.45,
+          6152.49,
+          6535.18
+        ],
+        "runtime_ms": 996.65
+      }
+    },
+    {
+      "case": "BSK_PF1_to_BTM",
+      "origin": "20623_PF1",
+      "destination": "20686",
+      "legacy_via_node_only": {
+        "status": "SUCCESS",
+        "distance_m": 5869.0,
+        "edge_count": 186,
+        "unsupported_hit": [
+          20947714,
+          21124824,
+          21124825,
+          21124826,
+          21124827,
+          21133245
+        ],
+        "runtime_ms": 903.187
+      },
+      "via_way_enforced": {
+        "status": "SUCCESS",
+        "distance_m": 5875.55,
+        "edge_count": 187,
+        "blocked_transitions": 90,
+        "unsupported_hit": [],
+        "cold_runtime_ms": 986.5,
+        "warm_runtime_ms": 986.139,
+        "edges_changed": true
+      },
+      "yens_k3": {
+        "candidates_found": 3,
+        "distances_m": [
+          5875.55,
+          5876.26,
+          5876.37
+        ],
+        "runtime_ms": 8201.913
+      },
+      "diverse_k3": {
+        "candidates_retained": 3,
+        "distances_m": [
+          5875.55,
+          7318.14,
+          7552.09
+        ],
+        "runtime_ms": 1941.093
+      }
+    },
+    {
+      "case": "BTM_to_BSK_PF1",
+      "origin": "20686",
+      "destination": "20623_PF1",
+      "legacy_via_node_only": {
+        "status": "SUCCESS",
+        "distance_m": 4840.45,
+        "edge_count": 125,
+        "unsupported_hit": [
+          19506343,
+          21124828,
+          21124829,
+          21133244
+        ],
+        "runtime_ms": 582.75
+      },
+      "via_way_enforced": {
+        "status": "SUCCESS",
+        "distance_m": 4840.45,
+        "edge_count": 125,
+        "blocked_transitions": 68,
+        "unsupported_hit": [],
+        "cold_runtime_ms": 554.266,
+        "warm_runtime_ms": 482.384,
+        "edges_changed": false
+      },
+      "yens_k3": {
+        "candidates_found": 3,
+        "distances_m": [
+          4840.45,
+          4851.2,
+          4856.11
+        ],
+        "runtime_ms": 2085.294
+      },
+      "diverse_k3": {
+        "candidates_retained": 3,
+        "distances_m": [
+          4840.45,
+          6152.49,
+          6535.18
+        ],
+        "runtime_ms": 1003.917
+      }
+    },
+    {
+      "case": "BSK_to_Depot6",
+      "origin": "20623",
+      "destination": "20741",
+      "legacy_via_node_only": {
+        "status": "SUCCESS",
+        "distance_m": 11992.8,
+        "edge_count": 452,
+        "unsupported_hit": [],
+        "runtime_ms": 3926.068
+      },
+      "via_way_enforced": {
+        "status": "SUCCESS",
+        "distance_m": 11992.8,
+        "edge_count": 452,
+        "blocked_transitions": 250,
+        "unsupported_hit": [],
+        "cold_runtime_ms": 3615.122,
+        "warm_runtime_ms": 3610.809,
+        "edges_changed": false
+      },
+      "yens_k3": {
+        "candidates_found": 3,
+        "distances_m": [
+          11992.8,
+          12007.39,
+          12013.37
+        ],
+        "runtime_ms": 49481.48
+      },
+      "diverse_k3": {
+        "candidates_retained": 3,
+        "distances_m": [
+          11992.8,
+          13354.65,
+          13954.92
+        ],
+        "runtime_ms": 7204.317
+      }
+    }
+  ],
+  "pattern_results": [
+    {
+      "pattern_id": "PAT_1030_1_d91c4e1fad",
+      "route_short_name": "143",
+      "legacy": {
+        "status": "COMPLETE_ROUTE",
+        "distance_m": 5827.0,
+        "unsupported_hit": [
+          19229226
+        ],
+        "runtime_ms": 49.83
+      },
+      "via_way_enforced": {
+        "status": "COMPLETE_ROUTE",
+        "distance_m": 5827.0,
+        "unsupported_hit": [],
+        "runtime_ms": 53.67
+      }
+    },
+    {
+      "pattern_id": "PAT_1007_0_81a726fc62",
+      "route_short_name": "G-3",
+      "legacy": {
+        "status": "COMPLETE_ROUTE",
+        "distance_m": 22589.18,
+        "unsupported_hit": [
+          15542488,
+          18654736,
+          19149074,
+          19206210,
+          19206211,
+          19229116,
+          19229226,
+          21320440
+        ],
+        "runtime_ms": 208.5
+      },
+      "via_way_enforced": {
+        "status": "COMPLETE_ROUTE",
+        "distance_m": 22589.18,
+        "unsupported_hit": [],
+        "runtime_ms": 236.05
+      }
+    },
+    {
+      "pattern_id": "PAT_1007_1_2196f53d88",
+      "route_short_name": "G-3",
+      "legacy": {
+        "status": "COMPLETE_ROUTE",
+        "distance_m": 20304.64,
+        "unsupported_hit": [
+          17402533,
+          17934034,
+          18922630,
+          19129365,
+          19229116,
+          19608256,
+          19974422,
+          20180295,
+          21133363,
+          21133364,
+          21439482
+        ],
+        "runtime_ms": 80.97
+      },
+      "via_way_enforced": {
+        "status": "COMPLETE_ROUTE",
+        "distance_m": 20304.64,
+        "unsupported_hit": [
+          21439482
+        ],
+        "runtime_ms": 84.46
+      }
+    }
+  ],
+  "peak_rss_mb": 3860.09
+}

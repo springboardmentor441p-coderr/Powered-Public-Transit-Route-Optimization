@@ -1,0 +1,11 @@
+{
+  "batch_number": 31,
+  "total_selected": 7263,
+  "completed_count": 5684,
+  "failed_count": 1579,
+  "pending_count": 0,
+  "completion_pct": 100.0,
+  "peak_rss_mb": 3972.85,
+  "elapsed_sec": 30270.92,
+  "timestamp_utc": "2026-11-27T13:45:02.534124+00:00"
+}

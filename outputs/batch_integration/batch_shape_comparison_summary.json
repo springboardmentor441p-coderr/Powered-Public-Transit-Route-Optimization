@@ -1,0 +1,64 @@
+{
+  "shape_status_counts": {
+    "COMPARED": 5656,
+    "INCOMPLETE_ROUTE_SKIPPED": 1607
+  },
+  "compared_patterns_count": 5656,
+  "gtfs_shape_length_m": {
+    "mean": 23137.92,
+    "median": 19115.76,
+    "p95": 42754.44,
+    "max": 10446268.98
+  },
+  "reconstructed_road_length_m": {
+    "mean": 22095.89,
+    "median": 19678.5,
+    "p95": 45462.59,
+    "max": 86966.89
+  },
+  "shape_coverage_by_road_pct": {
+    "mean": 91.63,
+    "median": 96.4,
+    "p95": 100.0,
+    "max": 100.0
+  },
+  "road_coverage_by_shape_pct": {
+    "mean": 90.42,
+    "median": 95.1,
+    "p95": 100.0,
+    "max": 100.0
+  },
+  "mean_deviation_m": {
+    "mean": 44.03,
+    "median": 8.58,
+    "p95": 139.28,
+    "max": 3300.49
+  },
+  "median_deviation_m": {
+    "mean": 21.57,
+    "median": 2.32,
+    "p95": 5.54,
+    "max": 3541.04
+  },
+  "p95_deviation_m": {
+    "mean": 181.55,
+    "median": 23.77,
+    "p95": 870.37,
+    "max": 6142.33
+  },
+  "max_deviation_m": {
+    "mean": 372.92,
+    "median": 241.22,
+    "p95": 1307.26,
+    "max": 6698.88
+  },
+  "repeated_physical_distance_m": {
+    "mean": 270.28,
+    "median": 3.95,
+    "p95": 1329.41,
+    "max": 14370.73
+  },
+  "patterns_with_large_gap": 4672,
+  "patterns_with_redundant_loop_or_backtrack": 2229,
+  "patterns_with_reversed_progression": 2210
+}

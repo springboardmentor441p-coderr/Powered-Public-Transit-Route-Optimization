@@ -1,0 +1,160 @@
+{
+  "total_urban_stops": 9669,
+  "routable_endpoints": 9514,
+  "non_routable_endpoints": 155,
+  "reconciled_ok": true,
+  "manual_review_required_count": 2346,
+  "valid_road_snap_but_unresolved_terminal_count": 83,
+  "by_source_and_routable": {
+    "ROAD_SNAP|routable=False": 32,
+    "ROAD_SNAP|routable=True": 9326,
+    "TERMINAL_CONNECTOR|routable=False": 123,
+    "TERMINAL_CONNECTOR|routable=True": 188
+  },
+  "detailed_crosstab": [
+    {
+      "snap_status": "HIGH_CONFIDENCE",
+      "terminal_classification": null,
+      "routable": true,
+      "manual_review_required": false,
+      "valid_snap_unresolved_terminal": false,
+      "count": 7280
+    },
+    {
+      "snap_status": "HIGH_CONFIDENCE",
+      "terminal_classification": "POTENTIAL_ACCESS",
+      "routable": false,
+      "manual_review_required": true,
+      "valid_snap_unresolved_terminal": true,
+      "count": 26
+    },
+    {
+      "snap_status": "HIGH_CONFIDENCE",
+      "terminal_classification": "UNKNOWN_ACCESS",
+      "routable": false,
+      "manual_review_required": true,
+      "valid_snap_unresolved_terminal": true,
+      "count": 11
+    },
+    {
+      "snap_status": "HIGH_CONFIDENCE",
+      "terminal_classification": "VERIFIED_INTERNAL_ROAD",
+      "routable": true,
+      "manual_review_required": true,
+      "valid_snap_unresolved_terminal": false,
+      "count": 79
+    },
+    {
+      "snap_status": "HIGH_CONFIDENCE",
+      "terminal_classification": "VERIFIED_INTERNAL_ROAD",
+      "routable": true,
+      "manual_review_required": false,
+      "valid_snap_unresolved_terminal": false,
+      "count": 5
+    },
+    {
+      "snap_status": "LOW_CONFIDENCE",
+      "terminal_classification": null,
+      "routable": false,
+      "manual_review_required": false,
+      "valid_snap_unresolved_terminal": false,
+      "count": 32
+    },
+    {
+      "snap_status": "LOW_CONFIDENCE",
+      "terminal_classification": "POTENTIAL_ACCESS",
+      "routable": false,
+      "manual_review_required": true,
+      "valid_snap_unresolved_terminal": false,
+      "count": 5
+    },
+    {
+      "snap_status": "LOW_CONFIDENCE",
+      "terminal_classification": "VERIFIED_INTERNAL_ROAD",
+      "routable": true,
+      "manual_review_required": true,
+      "valid_snap_unresolved_terminal": false,
+      "count": 16
+    },
+    {
+      "snap_status": "MEDIUM_CONFIDENCE",
+      "terminal_classification": null,
+      "routable": true,
+      "manual_review_required": true,
+      "valid_snap_unresolved_terminal": false,
+      "count": 2046
+    },
+    {
+      "snap_status": "MEDIUM_CONFIDENCE",
+      "terminal_classification": "POTENTIAL_ACCESS",
+      "routable": false,
+      "manual_review_required": true,
+      "valid_snap_unresolved_terminal": true,
+      "count": 31
+    },
+    {
+      "snap_status": "MEDIUM_CONFIDENCE",
+      "terminal_classification": "UNKNOWN_ACCESS",
+      "routable": false,
+      "manual_review_required": true,
+      "valid_snap_unresolved_terminal": true,
+      "count": 15
+    },
+    {
+      "snap_status": "MEDIUM_CONFIDENCE",
+      "terminal_classification": "VERIFIED_ENTRANCE",
+      "routable": true,
+      "manual_review_required": true,
+      "valid_snap_unresolved_terminal": false,
+      "count": 1
+    },
+    {
+      "snap_status": "MEDIUM_CONFIDENCE",
+      "terminal_classification": "VERIFIED_ENTRANCE",
+      "routable": true,
+      "manual_review_required": false,
+      "valid_snap_unresolved_terminal": false,
+      "count": 1
+    },
+    {
+      "snap_status": "MEDIUM_CONFIDENCE",
+      "terminal_classification": "VERIFIED_INTERNAL_ROAD",
+      "routable": true,
+      "manual_review_required": true,
+      "valid_snap_unresolved_terminal": false,
+      "count": 74
+    },
+    {
+      "snap_status": "MEDIUM_CONFIDENCE",
+      "terminal_classification": "VERIFIED_INTERNAL_ROAD",
+      "routable": true,
+      "manual_review_required": false,
+      "valid_snap_unresolved_terminal": false,
+      "count": 5
+    },
+    {
+      "snap_status": "UNMATCHED",
+      "terminal_classification": "NO_ACCESS_EVIDENCE",
+      "routable": false,
+      "manual_review_required": true,
+      "valid_snap_unresolved_terminal": false,
+      "count": 11
+    },
+    {
+      "snap_status": "UNMATCHED",
+      "terminal_classification": "POTENTIAL_ACCESS",
+      "routable": false,
+      "manual_review_required": true,
+      "valid_snap_unresolved_terminal": false,
+      "count": 24
+    },
+    {
+      "snap_status": "UNMATCHED",
+      "terminal_classification": "VERIFIED_INTERNAL_ROAD",
+      "routable": true,
+      "manual_review_required": true,
+      "valid_snap_unresolved_terminal": false,
+      "count": 7
+    }
+  ]
+}

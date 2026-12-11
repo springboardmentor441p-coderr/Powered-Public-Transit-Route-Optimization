@@ -1,0 +1,30 @@
+{
+  "pattern_identity_definition": "(route_id, direction_id, tuple(ordered_stop_ids))",
+  "shape_id_role": "Retained as supporting metadata (excluded from primary pattern key to avoid fragmenting identical stop sequences)",
+  "total_trips_evaluated": 57256,
+  "trips_missing_stop_times": 0,
+  "total_unique_patterns": 7494,
+  "unique_routes_represented": 4364,
+  "validation_status_counts": {
+    "VALID": 7263,
+    "INVALID_INSUFFICIENT_STOPS": 121,
+    "VALID_WITH_REPEATED_STOPS": 110
+  },
+  "direction_id_counts": {
+    "0": 4050,
+    "1": 3444
+  },
+  "patterns_with_repeated_stops": 110,
+  "patterns_with_multiple_shapes": 0,
+  "patterns_without_shape": 0,
+  "stop_count_stats": {
+    "min": 1,
+    "max": 96,
+    "avg": 28.67
+  },
+  "trip_count_per_pattern_stats": {
+    "min": 1,
+    "max": 204,
+    "avg": 7.64
+  }
+}

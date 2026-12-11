@@ -1,0 +1,27 @@
+{
+  "scenario_id": "NSCN_e7c9df83",
+  "scenario_name": "E2E_Network_Scn_1796610865556",
+  "description": "Evaluate route modification or removal against baseline",
+  "baseline_version": "Task_3_6_6_Baseline",
+  "baseline_fingerprint": "2f070c79853a98caed28b59e1cee040a7c92707ccf5ccc1bc01963e568c4aed2",
+  "profile": "BALANCED",
+  "operations": [],
+  "constraints": {
+    "max_detour_ratio": 1.5,
+    "min_stop_coverage_ratio": 0.0,
+    "max_route_overlap_ratio": 1.0,
+    "min_connectivity_ratio": 0.0,
+    "min_geometry_quality_ratio": 0.0,
+    "require_turn_restriction_compliance": true,
+    "require_terminal_access": true
+  },
+  "status": "EVALUATED",
+  "evidence_quality": "SCHEDULE_AND_TOPOLOGY_DERIVED",
+  "created_at_utc": "2026-12-07T02:34:25.662043+00:00",
+  "warnings": [],
+  "limitations": [
+    "Metrics are derived from static GTFS schedules and OSM road topology, not observed operations.",
+    "Scheduled trips and schedule-derived VKT do not represent actual operated vehicle movement."
+  ],
+  "metadata": {}
+}

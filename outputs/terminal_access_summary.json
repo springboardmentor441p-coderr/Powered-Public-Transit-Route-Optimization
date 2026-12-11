@@ -1,0 +1,43 @@
+{
+  "crs": "EPSG:32643 (WGS 84 / UTM Zone 43N)",
+  "engineering_parameters": {
+    "internal_road_search_radius_m": 75.0,
+    "entrance_search_radius_m": 150.0,
+    "entrance_to_road_snap_radius_m": 30.0,
+    "public_road_search_radius_m": 250.0,
+    "max_routable_connector_length_m": 300.0,
+    "max_bfs_hops_to_public_road": 15
+  },
+  "reconciliation": {
+    "total_inspected_stops": 311,
+    "verified_internal_road": 186,
+    "verified_entrance": 2,
+    "total_verified_connections": 188,
+    "potential_access": 86,
+    "unknown_access": 26,
+    "no_access_evidence": 11,
+    "routable_connectors": 188,
+    "non_routable_records": 123,
+    "manual_review_required": 300,
+    "reconciled_ok": true
+  },
+  "routable_connector_distance_stats": {
+    "count": 188,
+    "min_m": 0.047,
+    "median_m": 13.61,
+    "mean_m": 21.327,
+    "max_m": 108.094
+  },
+  "all_evaluated_distance_stats": {
+    "count": 303,
+    "min_m": 0.001,
+    "median_m": 10.948,
+    "mean_m": 22.469,
+    "max_m": 224.342
+  },
+  "performance": {
+    "osm_entrances_indexed": 20856,
+    "processing_duration_sec": 14.359,
+    "peak_memory_mb": 5230.47
+  }
+}

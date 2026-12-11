@@ -1,0 +1,22 @@
+{
+  "total_valid_patterns_reconciled": 7263,
+  "no_duplicate_pattern_ids": true,
+  "quality_control_decision_counts": {
+    "ACCEPT_FOR_NETWORK_EVALUATION": 3,
+    "ACCEPT_WITH_REVIEW_FLAG": 4662,
+    "HOLD_FOR_REMEDIATION": 2503,
+    "REJECT_INVALID_SOURCE_DATA": 95
+  },
+  "geometry_classification_counts": {
+    "INSUFFICIENT_GEOMETRY_EVIDENCE": 1607,
+    "INVALID_SOURCE_GEOMETRY": 95,
+    "PASS": 646,
+    "PASS_WITH_REVIEW": 3991,
+    "SUSPECTED_RECONSTRUCTION_ERROR": 924
+  },
+  "topology_status_counts": {
+    "COMPLETE_TOPOLOGY": 5684,
+    "INCOMPLETE_TOPOLOGY": 1579
+  },
+  "operational_approval_status": "NOT_OPERATIONALLY_VALIDATED"
+}

@@ -1,0 +1,536 @@
+{
+  "algorithm": "yens_k_shortest_loopless_paths",
+  "config": {
+    "k": 3,
+    "max_detour_ratio": 1.5,
+    "max_candidate_distance_m": null,
+    "deduplication_policy": "EXACT_EDGE_SEQUENCE",
+    "max_spur_nodes_per_path": null,
+    "max_total_spur_searches": null,
+    "use_geodesic_astar": true
+  },
+  "peak_memory_mb": 3486.88,
+  "cases": [
+    {
+      "case_label": "bsk_to_btm",
+      "origin_id": "20623",
+      "destination_id": "20686",
+      "status": "SUCCESS",
+      "k_requested": 3,
+      "candidates_found": 3,
+      "spur_searches_executed": 372,
+      "initial_shortest_path_ms": 1129.831,
+      "total_runtime_ms": 9779.043,
+      "rejected_count": 6,
+      "rejected_sample": [
+        {
+          "total_distance_m": 6599.68,
+          "detour_ratio": 1.1245,
+          "reason": "duplicate_path_identity"
+        },
+        {
+          "total_distance_m": 6184.57,
+          "detour_ratio": 1.0538,
+          "reason": "duplicate_path_identity"
+        },
+        {
+          "total_distance_m": 5879.51,
+          "detour_ratio": 1.0018,
+          "reason": "duplicate_path_identity"
+        },
+        {
+          "total_distance_m": 5869.96,
+          "detour_ratio": 1.0002,
+          "reason": "duplicate_path_identity"
+        },
+        {
+          "total_distance_m": 5869.89,
+          "detour_ratio": 1.0002,
+          "reason": "duplicate_path_identity"
+        },
+        {
+          "total_distance_m": 5869.82,
+          "detour_ratio": 1.0001,
+          "reason": "duplicate_path_identity"
+        }
+      ],
+      "failure_reason": null,
+      "candidates": [
+        {
+          "candidate_id": "20623_to_20686_k1",
+          "rank": 1,
+          "total_distance_m": 5869.0,
+          "detour_ratio": 1.0,
+          "edge_count": 186,
+          "node_count": 187,
+          "distinct_osm_ways_count": 40,
+          "osm_way_ids_sample": [
+            173153088,
+            1148415191,
+            1364685639,
+            169121710,
+            27673609,
+            40633855,
+            28104729,
+            1148415187,
+            40633856,
+            1347260864,
+            1347255635,
+            1541228519,
+            780428218,
+            1541228523,
+            1416769968
+          ],
+          "restriction_completeness_status": "VIA_NODE_ENFORCED_UNSUPPORTED_VIA_WAY_ENCOUNTERED",
+          "unsupported_restrictions_encountered": [
+            20947714,
+            21124824,
+            21124825,
+            21124826,
+            21124827,
+            21133245
+          ],
+          "warnings": [
+            "Path traverses 6 unsupported via-way/conditional restriction(s): [20947714, 21124824, 21124825, 21124826, 21124827, 21133245]"
+          ],
+          "validity_status": "VALID"
+        },
+        {
+          "candidate_id": "20623_to_20686_k2",
+          "rank": 2,
+          "total_distance_m": 5869.71,
+          "detour_ratio": 1.0001,
+          "edge_count": 186,
+          "node_count": 187,
+          "distinct_osm_ways_count": 40,
+          "osm_way_ids_sample": [
+            173153088,
+            1148415191,
+            1364685639,
+            169121710,
+            27673609,
+            40633855,
+            28104740,
+            1148415187,
+            40633856,
+            1347260864,
+            1347255635,
+            1541228519,
+            780428218,
+            1541228523,
+            1416769968
+          ],
+          "restriction_completeness_status": "VIA_NODE_ENFORCED_UNSUPPORTED_VIA_WAY_ENCOUNTERED",
+          "unsupported_restrictions_encountered": [
+            20947714,
+            21124824,
+            21124825,
+            21124826,
+            21124827,
+            21133245
+          ],
+          "warnings": [
+            "Path traverses 6 unsupported via-way/conditional restriction(s): [20947714, 21124824, 21124825, 21124826, 21124827, 21133245]"
+          ],
+          "validity_status": "VALID"
+        },
+        {
+          "candidate_id": "20623_to_20686_k3",
+          "rank": 3,
+          "total_distance_m": 5869.82,
+          "detour_ratio": 1.0001,
+          "edge_count": 186,
+          "node_count": 187,
+          "distinct_osm_ways_count": 40,
+          "osm_way_ids_sample": [
+            173153088,
+            1148415191,
+            1364685639,
+            169121710,
+            27673609,
+            40633855,
+            28104724,
+            1148415187,
+            40633856,
+            1347260864,
+            1347255635,
+            1541228519,
+            780428218,
+            1541228523,
+            1416769968
+          ],
+          "restriction_completeness_status": "VIA_NODE_ENFORCED_UNSUPPORTED_VIA_WAY_ENCOUNTERED",
+          "unsupported_restrictions_encountered": [
+            20947714,
+            21124824,
+            21124825,
+            21124826,
+            21124827,
+            21133245
+          ],
+          "warnings": [
+            "Path traverses 6 unsupported via-way/conditional restriction(s): [20947714, 21124824, 21124825, 21124826, 21124827, 21133245]"
+          ],
+          "validity_status": "VALID"
+        }
+      ]
+    },
+    {
+      "case_label": "btm_to_bsk",
+      "origin_id": "20686",
+      "destination_id": "20623",
+      "status": "SUCCESS",
+      "k_requested": 3,
+      "candidates_found": 3,
+      "spur_searches_executed": 249,
+      "initial_shortest_path_ms": 502.284,
+      "total_runtime_ms": 2202.44,
+      "rejected_count": 28,
+      "rejected_sample": [
+        {
+          "total_distance_m": 5509.78,
+          "detour_ratio": 1.1383,
+          "reason": "duplicate_path_identity"
+        },
+        {
+          "total_distance_m": 5544.71,
+          "detour_ratio": 1.1455,
+          "reason": "duplicate_path_identity"
+        },
+        {
+          "total_distance_m": 5337.59,
+          "detour_ratio": 1.1027,
+          "reason": "duplicate_path_identity"
+        },
+        {
+          "total_distance_m": 4951.22,
+          "detour_ratio": 1.0229,
+          "reason": "duplicate_path_identity"
+        },
+        {
+          "total_distance_m": 5380.0,
+          "detour_ratio": 1.1115,
+          "reason": "duplicate_path_identity"
+        },
+        {
+          "total_distance_m": 5396.1,
+          "detour_ratio": 1.1148,
+          "reason": "duplicate_path_identity"
+        },
+        {
+          "total_distance_m": 5662.15,
+          "detour_ratio": 1.1698,
+          "reason": "duplicate_path_identity"
+        },
+        {
+          "total_distance_m": 4859.97,
+          "detour_ratio": 1.004,
+          "reason": "duplicate_path_identity"
+        },
+        {
+          "total_distance_m": 4994.06,
+          "detour_ratio": 1.0317,
+          "reason": "duplicate_path_identity"
+        },
+        {
+          "total_distance_m": 4903.42,
+          "detour_ratio": 1.013,
+          "reason": "duplicate_path_identity"
+        }
+      ],
+      "failure_reason": null,
+      "candidates": [
+        {
+          "candidate_id": "20686_to_20623_k1",
+          "rank": 1,
+          "total_distance_m": 4840.45,
+          "detour_ratio": 1.0,
+          "edge_count": 125,
+          "node_count": 126,
+          "distinct_osm_ways_count": 19,
+          "osm_way_ids_sample": [
+            1167293937,
+            1167293936,
+            1109915717,
+            1543206230,
+            1340248836,
+            237025639,
+            1360852898,
+            1392543571,
+            1456171262,
+            1456204167,
+            40633857,
+            1541228525,
+            1444554109,
+            1259589337,
+            1259589338
+          ],
+          "restriction_completeness_status": "VIA_NODE_ENFORCED_UNSUPPORTED_VIA_WAY_ENCOUNTERED",
+          "unsupported_restrictions_encountered": [
+            19506343,
+            21124828,
+            21124829,
+            21133244
+          ],
+          "warnings": [
+            "Path traverses 4 unsupported via-way/conditional restriction(s): [19506343, 21124828, 21124829, 21133244]"
+          ],
+          "validity_status": "VALID"
+        },
+        {
+          "candidate_id": "20686_to_20623_k2",
+          "rank": 2,
+          "total_distance_m": 4851.2,
+          "detour_ratio": 1.0022,
+          "edge_count": 124,
+          "node_count": 125,
+          "distinct_osm_ways_count": 20,
+          "osm_way_ids_sample": [
+            1167293937,
+            1167293936,
+            1109915717,
+            1543206230,
+            1340248836,
+            237025639,
+            1360852898,
+            1392543571,
+            1456171262,
+            1456204167,
+            40633857,
+            1422513620,
+            40633857,
+            1541228525,
+            1444554109
+          ],
+          "restriction_completeness_status": "VIA_NODE_ENFORCED_UNSUPPORTED_VIA_WAY_ENCOUNTERED",
+          "unsupported_restrictions_encountered": [
+            19506343,
+            21124828,
+            21124829,
+            21133244
+          ],
+          "warnings": [
+            "Path traverses 4 unsupported via-way/conditional restriction(s): [19506343, 21124828, 21124829, 21133244]"
+          ],
+          "validity_status": "VALID"
+        },
+        {
+          "candidate_id": "20686_to_20623_k3",
+          "rank": 3,
+          "total_distance_m": 4856.11,
+          "detour_ratio": 1.0032,
+          "edge_count": 127,
+          "node_count": 128,
+          "distinct_osm_ways_count": 21,
+          "osm_way_ids_sample": [
+            1167293937,
+            1167293936,
+            1109915717,
+            1543206230,
+            1340248836,
+            237025639,
+            1360852898,
+            1392543571,
+            1456171262,
+            1456204167,
+            780435845,
+            780435846,
+            40633857,
+            1541228525,
+            1444554109
+          ],
+          "restriction_completeness_status": "VIA_NODE_ENFORCED_UNSUPPORTED_VIA_WAY_ENCOUNTERED",
+          "unsupported_restrictions_encountered": [
+            19506343,
+            21124828,
+            21124829,
+            21133244
+          ],
+          "warnings": [
+            "Path traverses 4 unsupported via-way/conditional restriction(s): [19506343, 21124828, 21124829, 21133244]"
+          ],
+          "validity_status": "VALID"
+        }
+      ]
+    },
+    {
+      "case_label": "bsk_to_depot6_indiranagara",
+      "origin_id": "20623",
+      "destination_id": "20741",
+      "status": "SUCCESS",
+      "k_requested": 3,
+      "candidates_found": 3,
+      "spur_searches_executed": 913,
+      "initial_shortest_path_ms": 3521.536,
+      "total_runtime_ms": 65687.593,
+      "rejected_count": 71,
+      "rejected_sample": [
+        {
+          "total_distance_m": 12723.48,
+          "detour_ratio": 1.0609,
+          "reason": "duplicate_path_identity"
+        },
+        {
+          "total_distance_m": 12255.92,
+          "detour_ratio": 1.0219,
+          "reason": "duplicate_path_identity"
+        },
+        {
+          "total_distance_m": 12534.47,
+          "detour_ratio": 1.0452,
+          "reason": "duplicate_path_identity"
+        },
+        {
+          "total_distance_m": 12452.39,
+          "detour_ratio": 1.0383,
+          "reason": "duplicate_path_identity"
+        },
+        {
+          "total_distance_m": 12461.82,
+          "detour_ratio": 1.0391,
+          "reason": "duplicate_path_identity"
+        },
+        {
+          "total_distance_m": 12185.73,
+          "detour_ratio": 1.0161,
+          "reason": "duplicate_path_identity"
+        },
+        {
+          "total_distance_m": 12556.76,
+          "detour_ratio": 1.047,
+          "reason": "duplicate_path_identity"
+        },
+        {
+          "total_distance_m": 12027.34,
+          "detour_ratio": 1.0029,
+          "reason": "duplicate_path_identity"
+        },
+        {
+          "total_distance_m": 12111.47,
+          "detour_ratio": 1.0099,
+          "reason": "duplicate_path_identity"
+        },
+        {
+          "total_distance_m": 12137.21,
+          "detour_ratio": 1.012,
+          "reason": "duplicate_path_identity"
+        }
+      ],
+      "failure_reason": null,
+      "candidates": [
+        {
+          "candidate_id": "20623_to_20741_k1",
+          "rank": 1,
+          "total_distance_m": 11992.8,
+          "detour_ratio": 1.0,
+          "edge_count": 452,
+          "node_count": 453,
+          "distinct_osm_ways_count": 73,
+          "osm_way_ids_sample": [
+            173153088,
+            1148415191,
+            1148415190,
+            1148415193,
+            1219764578,
+            1283842676,
+            1219764571,
+            27554023,
+            28113227,
+            152162978,
+            23075313,
+            27672920,
+            1222891453,
+            23075309,
+            580772017
+          ],
+          "restriction_completeness_status": "VIA_NODE_ENFORCED_GLOBAL_UNSUPPORTED_EXIST",
+          "unsupported_restrictions_encountered": [],
+          "warnings": [],
+          "validity_status": "VALID"
+        },
+        {
+          "candidate_id": "20623_to_20741_k2",
+          "rank": 2,
+          "total_distance_m": 12007.08,
+          "detour_ratio": 1.0012,
+          "edge_count": 461,
+          "node_count": 462,
+          "distinct_osm_ways_count": 81,
+          "osm_way_ids_sample": [
+            173153088,
+            1148415191,
+            1148415190,
+            1148415193,
+            1219764578,
+            1283842676,
+            1219764571,
+            27554023,
+            28113227,
+            152162978,
+            23075313,
+            27672920,
+            1222891453,
+            23075309,
+            580772017
+          ],
+          "restriction_completeness_status": "VIA_NODE_ENFORCED_UNSUPPORTED_VIA_WAY_ENCOUNTERED",
+          "unsupported_restrictions_encountered": [
+            3544420,
+            20174949,
+            21015436,
+            21214218
+          ],
+          "warnings": [
+            "Path traverses 4 unsupported via-way/conditional restriction(s): [3544420, 20174949, 21015436, 21214218]"
+          ],
+          "validity_status": "VALID"
+        },
+        {
+          "candidate_id": "20623_to_20741_k3",
+          "rank": 3,
+          "total_distance_m": 12007.39,
+          "detour_ratio": 1.0012,
+          "edge_count": 452,
+          "node_count": 453,
+          "distinct_osm_ways_count": 74,
+          "osm_way_ids_sample": [
+            173153088,
+            1148415191,
+            1148415190,
+            1148415193,
+            1219764578,
+            1283842676,
+            1219764571,
+            27554023,
+            28113227,
+            152162978,
+            23075313,
+            27672920,
+            1222891453,
+            23075309,
+            580772017
+          ],
+          "restriction_completeness_status": "VIA_NODE_ENFORCED_GLOBAL_UNSUPPORTED_EXIST",
+          "unsupported_restrictions_encountered": [],
+          "warnings": [],
+          "validity_status": "VALID"
+        }
+      ]
+    },
+    {
+      "case_label": "bsk_to_kbs_non_routable",
+      "origin_id": "20623",
+      "destination_id": "20921_PF14",
+      "status": "NON_ROUTABLE_CONNECTOR",
+      "k_requested": 3,
+      "candidates_found": 0,
+      "spur_searches_executed": 0,
+      "initial_shortest_path_ms": 0.076,
+      "total_runtime_ms": 0.136,
+      "rejected_count": 0,
+      "rejected_sample": [],
+      "failure_reason": "Connector TERM_CONN_20921_PF14 is non-routable (classification=POTENTIAL_ACCESS)",
+      "candidates": []
+    }
+  ]
+}
